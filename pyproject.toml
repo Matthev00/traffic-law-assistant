@@ -1,0 +1,117 @@
+[project]
+name = "traffic-law-assistant"
+version = "0.0.1"
+description = "Polish traffic law and penalties assistant built on LLMs"
+authors = [{ name = "Mateusz Ostaszewski", email = "mateuszostaszewskififa@gmail.com" }]
+readme = "README.md"
+keywords = ["llm", "rag", "traffic-law"]
+requires-python = ">=3.15,<3.16"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "fastapi>=0.162.0",
+    "httpx>=0.28.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2",
+    "opentelemetry-sdk>=1.45.2",
+    "pydantic>=2.14.2",
+    "pydantic-ai-slim[openai]>=2.63.0",
+    "pydantic-settings>=2.16.2",
+    "qdrant-client>=1.20.0",
+    "rich>=15.0.0",
+    "typer>=0.27.3",
+    "uvicorn[standard]>=0.54.0",
+    "wandb>=0.31.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pre-commit>=4.5.1",
+    "deptry>=0.25.1",
+    "ty>=0.0.24",
+    "ruff>=0.15.7",
+    "anyio>=4.15.1",
+]
+
+[project.scripts]
+tla = "traffic_law_assistant.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/traffic_law_assistant"]
+
+[tool.ty.environment]
+python = "./.venv"
+python-version = "3.15"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py315"
+line-length = 120
+fix = true
+
+[tool.ruff.lint]
+select = [
+    # flake8-2020
+    "YTT",
+    # flake8-bandit
+    "S",
+    # flake8-bugbear
+    "B",
+    # flake8-builtins
+    "A",
+    # flake8-comprehensions
+    "C4",
+    # flake8-debugger
+    "T10",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+    # mccabe
+    "C90",
+    # pycodestyle
+    "E", "W",
+    # pyflakes
+    "F",
+    # pygrep-hooks
+    "PGH",
+    # pyupgrade
+    "UP",
+    # ruff
+    "RUF",
+    # tryceratops
+    "TRY",
+    # eradicate
+    "ERA",
+    # import outside top level
+    "PLC0415",
+]
+ignore = [
+    # LineTooLong
+    "E501",
+    # DoNotAssignLambda
+    "E731",
+    # RaiseVanillaArgs
+    "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "A002"]
+"scripts/*" = ["S603", "S607"]
+"src/traffic_law_assistant/benchmark/provenance.py" = ["S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["wandb"]
+
+[tool.ruff.format]
+preview = true
