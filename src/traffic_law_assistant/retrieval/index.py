@@ -1,6 +1,7 @@
 """Build Qdrant collections from chunk files and search them with BM25, dense vectors or both."""
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -25,6 +26,12 @@ SPARSE_FOR_MODE: dict[SearchMode, str | None] = {
 }
 COLLECTION_PREFIX = "chunks_"
 HYBRID_CANDIDATES = 50
+SIGN_FIELD = "sign_codes"
+SIGN_ID = re.compile(r"#([A-Z]{1,2}-\d+[a-z]?)$")
+SIGN_IN_QUESTION = (
+    re.compile(r"\b([ABCDEFGPST][A-Z]?)\s?-?\s?(\d{1,3})([a-z]?)\b"),
+    re.compile(r"\b([abcdefgpst][a-z]?)-(\d{1,3})([a-z]?)\b"),
+)
 
 
 @dataclass(frozen=True)
@@ -43,6 +50,32 @@ class Retriever(Protocol):
     def search(self, question: str, k: int) -> list[RetrievedChunk]:
         """Return up to k chunks, best first."""
         ...
+
+
+def sign_codes_in(question: str) -> list[str]:
+    """Find road sign codes in a question, written as `B-25`, `B25`, `B 25` or `b-25`.
+
+    >>> sign_codes_in("Co oznacza znak B25 i tabliczka T-23e?")
+    ['B-25', 'T-23e']
+    >>> sign_codes_in("czy b-25 dotyczy rowerów w wieku do 16 lat")
+    ['B-25']
+    >>> sign_codes_in("Art. 33 ust. 1b, rok 2026")
+    []
+    """
+    found: list[str] = []
+    for pattern in SIGN_IN_QUESTION:
+        for letters, number, suffix in pattern.findall(question):
+            found.append(f"{letters.upper()}-{number}{suffix.lower()}")
+    return list(dict.fromkeys(found))
+
+
+def chunk_sign_codes(source_ids: list[str]) -> list[str]:
+    """Return sign codes among a chunk's source ids.
+
+    >>> chunk_sign_codes(["zsd#par23.ust1", "zsd#B-25"])
+    ['B-25']
+    """
+    return [match.group(1) for source_id in source_ids if (match := SIGN_ID.search(source_id))]
 
 
 def uses_dense(mode: SearchMode) -> bool:
@@ -95,7 +128,9 @@ def build_collection(
             vectors[vector_name] = models.SparseVector(indices=indices, values=values)
         if dense:
             vectors[DENSE_VECTOR] = dense[point_id]
-        points.append(models.PointStruct(id=point_id, vector=vectors, payload=chunk))
+        payload = {**chunk, SIGN_FIELD: chunk_sign_codes(chunk["source_ids"])}
+        points.append(models.PointStruct(id=point_id, vector=vectors, payload=payload))
+    client.create_payload_index(name, field_name=SIGN_FIELD, field_schema=models.PayloadSchemaType.KEYWORD)
     for start in range(0, len(points), batch_size):
         client.upsert(collection_name=name, points=points[start : start + batch_size])
     return client.count(collection_name=name).count
@@ -116,7 +151,11 @@ def to_chunks(points: list[models.ScoredPoint]) -> list[RetrievedChunk]:
 
 
 class QdrantRetriever:
-    """Search in one Qdrant collection: BM25 (plain or lemmatized), dense, or BM25 and dense fused with RRF."""
+    """Search in one Qdrant collection: BM25 (plain or lemmatized), dense, or BM25 and dense fused with RRF.
+
+    With `sign_filter`, a sign code found in the question (e.g. `B-25`) first limits the search to chunks
+    describing that sign; the remaining places are filled by the normal search.
+    """
 
     def __init__(
         self,
@@ -124,6 +163,7 @@ class QdrantRetriever:
         collection: str,
         mode: SearchMode = "bm25",
         embedder: Embedder | None = None,
+        sign_filter: bool = False,
     ) -> None:
         if uses_dense(mode) and embedder is None:
             raise ValueError(f"search mode {mode!r} needs an embedder")
@@ -131,6 +171,7 @@ class QdrantRetriever:
         self.collection = collection
         self.mode = mode
         self.embedder = embedder
+        self.sign_filter = sign_filter
 
     def sparse_query(self, question: str) -> models.SparseVector | None:
         """Return the BM25 query vector for this mode, or None when there is none."""
@@ -147,27 +188,49 @@ class QdrantRetriever:
         return self.embedder.embed([question])[0]
 
     def search(self, question: str, k: int) -> list[RetrievedChunk]:
-        """Return the k best chunks for the question."""
+        """Return the k best chunks; sign chunks first when the sign filter is on and the question names a sign."""
+        codes = sign_codes_in(question) if self.sign_filter else []
+        if not codes:
+            return self.ranked(question, k)
+        only_signs = models.Filter(must=[models.FieldCondition(key=SIGN_FIELD, match=models.MatchAny(any=codes))])
+        found = self.ranked(question, k, only_signs)
+        seen = {chunk.text for chunk in found}
+        rest = [chunk for chunk in self.ranked(question, k + len(found)) if chunk.text not in seen]
+        return [*found, *rest][:k]
+
+    def ranked(self, question: str, k: int, query_filter: models.Filter | None = None) -> list[RetrievedChunk]:
+        """Return the k best chunks for the question, optionally only among chunks matching the filter."""
         sparse_name = SPARSE_FOR_MODE[self.mode]
         sparse = self.sparse_query(question)
         if not uses_dense(self.mode):
             if sparse is None or sparse_name is None:
                 return []
             response = self.client.query_points(
-                self.collection, query=sparse, using=sparse_name, limit=k, with_payload=True
+                self.collection, query=sparse, using=sparse_name, query_filter=query_filter, limit=k, with_payload=True
             )
         elif sparse is None or sparse_name is None:
             response = self.client.query_points(
-                self.collection, query=self.dense_query(question), using=DENSE_VECTOR, limit=k, with_payload=True
+                self.collection,
+                query=self.dense_query(question),
+                using=DENSE_VECTOR,
+                query_filter=query_filter,
+                limit=k,
+                with_payload=True,
             )
         else:
             response = self.client.query_points(
                 self.collection,
                 prefetch=[
-                    models.Prefetch(query=sparse, using=sparse_name, limit=HYBRID_CANDIDATES),
-                    models.Prefetch(query=self.dense_query(question), using=DENSE_VECTOR, limit=HYBRID_CANDIDATES),
+                    models.Prefetch(query=sparse, using=sparse_name, filter=query_filter, limit=HYBRID_CANDIDATES),
+                    models.Prefetch(
+                        query=self.dense_query(question),
+                        using=DENSE_VECTOR,
+                        filter=query_filter,
+                        limit=HYBRID_CANDIDATES,
+                    ),
                 ],
                 query=models.FusionQuery(fusion=models.Fusion.RRF),
+                query_filter=query_filter,
                 limit=k,
                 with_payload=True,
             )

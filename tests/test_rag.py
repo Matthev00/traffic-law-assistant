@@ -149,3 +149,42 @@ def test_lemmatized_bm25_matches_other_word_forms() -> None:
 
     assert "prd#art33.ust1b" not in {source_id for chunk in plain for source_id in chunk.source_ids}
     assert polish[0].source_ids == ("prd#art33.ust1b",)
+
+
+SIGN_CHUNKS = [
+    {
+        "text": "Znak B-25 „zakaz wyprzedzania” zabrania wyprzedzania pojazdów silnikowych.",
+        "embedding_text": "Znak B-25 zakaz wyprzedzania zabrania wyprzedzania pojazdów silnikowych.",
+        "legal_path": "Znaki > § 23 ust. 1",
+        "source_ids": ["zsd#par23.ust1", "zsd#B-25"],
+    },
+    {
+        "text": "Znak B-23 „zakaz zawracania” zabrania zawracania; znak oznacza zakaz.",
+        "embedding_text": "Znak B-23 zakaz zawracania zabrania zawracania; znak oznacza zakaz.",
+        "legal_path": "Znaki > § 22 ust. 1",
+        "source_ids": ["zsd#par22.ust1", "zsd#B-23"],
+    },
+    *CHUNKS[1:],
+]
+
+
+def test_sign_filter_puts_the_named_sign_first() -> None:
+    client = QdrantClient(":memory:")
+    build_collection(client, "chunks_test", SIGN_CHUNKS)
+    question = "Co oznacza znak B25?"
+
+    plain = QdrantRetriever(client, "chunks_test", "bm25").search(question, 2)
+    filtered = QdrantRetriever(client, "chunks_test", "bm25", sign_filter=True).search(question, 2)
+
+    assert plain[0].source_ids[-1] == "zsd#B-23"
+    assert filtered[0].source_ids[-1] == "zsd#B-25"
+    assert len(filtered) == 2
+
+
+def test_unknown_sign_falls_back_to_normal_search() -> None:
+    client = QdrantClient(":memory:")
+    build_collection(client, "chunks_test", SIGN_CHUNKS)
+
+    results = QdrantRetriever(client, "chunks_test", "bm25", sign_filter=True).search("Co oznacza znak B-99?", 2)
+
+    assert len(results) == 2

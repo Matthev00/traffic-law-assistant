@@ -16,6 +16,10 @@ PARAGRAPH = re.compile(rf"^\[?{NUMBER}\.\s+(.*)$")
 POINT = re.compile(rf"^\[?{NUMBER}\)\s+(.*)$")
 LETTER = re.compile(r"^\[?([a-z]{1,2})\)\s+(.*)$")
 END_MARKERS = ("Załączniki do", "Załącznik nr", "Załącznik do")
+PAGE_HEADER = re.compile(r"^Dziennik Ustaw\s*[\u2013-]\s*\d+\s*[\u2013-]\s*Poz\.\s*\d+")
+SIGNATURE = re.compile(
+    r"(?:Minister|Prezes Rady Ministrów|Prezydent Rzeczypospolitej Polskiej)[^:\n]{0,100}:\s*(?:wz\.\s*)?[A-ZŁŚŻ]\."
+)
 HYPHENATION = re.compile(r"(\w) ?-\n(\w)")
 WORD = re.compile(r"\w+")
 
@@ -251,9 +255,15 @@ def parse_act_text(
     started = False
     for raw_line in repair_split_words(text).splitlines():
         line = clean_line(raw_line)
-        if not line:
+        if not line or PAGE_HEADER.match(line):
             continue
         if started and line.startswith(END_MARKERS):
+            break
+        signature = SIGNATURE.search(line) if started else None
+        if signature is not None:
+            line = line[: signature.start()].strip()
+            if line and not read_markers(state, line) and state.current is not None:
+                state.current.lines.append(line)
             break
         if read_group(state, line) or read_markers(state, line):
             started = True

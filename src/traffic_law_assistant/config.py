@@ -63,6 +63,7 @@ class QdrantSettings(_EnvSettings):
     top_k: int = 5
     search: SearchMode = "bm25"
     embed_model: str = "bge-m3"
+    sign_filter: bool = False
 
 
 class WandbSettings(_EnvSettings):

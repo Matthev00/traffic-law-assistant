@@ -63,12 +63,14 @@ class RagAssistant:
             "top_k": self.top_k,
             "search": self.search_mode,
             "embed_model": settings.qdrant.embed_model if uses_dense(self.search_mode) else None,
+            "sign_filter": settings.qdrant.sign_filter,
         }
         self.retriever = retriever or QdrantRetriever(
             QdrantClient(url=settings.qdrant.url),
             self.collection,
             self.search_mode,
             build_embedder(settings) if uses_dense(self.search_mode) else None,
+            settings.qdrant.sign_filter,
         )
         self._agent: Agent[None, TrafficAnswer] = Agent(
             model or build_model(self.profile, settings),

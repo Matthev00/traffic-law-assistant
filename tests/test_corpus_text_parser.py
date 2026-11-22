@@ -115,3 +115,22 @@ def test_text_units_work_with_structural_chunking() -> None:
         "prd#art45.ust1.pkt2.lita",
         "prd#art45.ust1.pkt2.litb",
     )
+
+
+EWID_TEXT = """Na podstawie art. 17 ust. 7 ustawy zarządza się, co następuje:
+§ 3. 1. Liczba punktów jest określona w załączniku nr 1 do rozporządzenia.
+Dziennik Ustaw \u2013 2 \u2013  Poz. 724
+2. Jeżeli kierujący dopuścił się jednym czynem dwóch naruszeń, wpisuje się wszystkie.
+§ 12. Rozporządzenie wchodzi w życie z dniem 3 czerwca 2026 r.Minister Spraw Wewnętrznych i Administracji: wz. C. Mroczek
+Dziennik Ustaw \u2013 7 \u2013  Poz. 724
+LICZBA PUNKTÓW ODPOWIADAJĄCYCH NARUSZENIU
+1) tego nie powinno być
+"""
+
+
+def test_page_headers_and_text_after_signature_are_dropped() -> None:
+    units = parse_act_text(EWID_TEXT, "ewid", "Ewidencja", top_kind=UnitType.SECTION)
+
+    assert [unit.source_id for unit in units] == ["ewid#par3.ust1", "ewid#par3.ust2", "ewid#par12"]
+    assert units[-1].text == "§ 12. Rozporządzenie wchodzi w życie z dniem 3 czerwca 2026 r."
+    assert "Dziennik Ustaw" not in " ".join(unit.text for unit in units)

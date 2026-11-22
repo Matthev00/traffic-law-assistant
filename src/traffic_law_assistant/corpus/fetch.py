@@ -28,6 +28,7 @@ class ActSource:
     with_signs: bool = False
     uses_sections: bool = False
     text_url: str = ""
+    min_font_size: float = 11.0
 
 
 ACTS: tuple[ActSource, ...] = (
@@ -50,6 +51,7 @@ ACTS: tuple[ActSource, ...] = (
         "Rozporządzenie w sprawie ewidencji kierujących",
         prefer_html=False,
         uses_sections=True,
+        min_font_size=9.5,
     ),
 )
 

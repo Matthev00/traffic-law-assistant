@@ -16,3 +16,7 @@ for chunking in recursive structural; do
       uv run tla eval run --stage "$stage" --models "$MODEL" "${LIMIT_ARGS[@]}"
   done
 done
+
+echo "=== e2-structural-hybrid_pl-filter (top-10) ==="
+QDRANT_COLLECTION="chunks_structural" QDRANT_TOP_K=10 QDRANT_SEARCH="hybrid_pl" QDRANT_SIGN_FILTER=true \
+  uv run tla eval run --stage "e2-structural-hybrid_pl-filter" --models "$MODEL" "${LIMIT_ARGS[@]}"

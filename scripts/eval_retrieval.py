@@ -29,6 +29,7 @@ def main(
     ),
     golden: Annotated[Path, typer.Option(help="Golden set file.")] = Path("benchmark/golden_v1.jsonl"),
     show_misses: Annotated[bool, typer.Option(help="List questions whose expected place is not in the top 5.")] = False,
+    filters: Annotated[str, typer.Option(help="Sign filter settings to compare: off, on or off,on.")] = "off",
     log_wandb: Annotated[bool, typer.Option("--wandb", help="Also send the table to W&B as one run.")] = False,
 ) -> None:
     """Search every golden question for each chunking and search mode and print a comparison table."""
@@ -38,13 +39,22 @@ def main(
     embedder = build_embedder(settings) if any(uses_dense(mode) for mode in modes) else None
     questions = load_golden(golden)
     k_values = [int(value) for value in ks.split(",")]
-    columns = ["Chunking", "Search", "Questions", *[f"recall@{k}" for k in k_values], "MRR", "chars@5", "chars@10"]
+    columns = [
+        "Chunking",
+        "Search",
+        "Sign filter",
+        "Questions",
+        *[f"recall@{k}" for k in k_values],
+        "MRR",
+        "chars@5",
+        "chars@10",
+    ]
     table = Table(*columns)
     rows: list[list[str | float | int]] = []
     for chunking in (name.strip() for name in chunkings.split(",")):
         acts = {chunk["act_id"] for chunk in load_chunks(chunks_dir / f"{chunking}.jsonl")}
-        for mode in modes:
-            retriever = QdrantRetriever(client, collection_name(chunking), mode, embedder)
+        for mode, sign_filter in ((mode, flag == "on") for mode in modes for flag in filters.split(",")):
+            retriever = QdrantRetriever(client, collection_name(chunking), mode, embedder, sign_filter)
             cases: list[RetrievalCase] = []
             context_5: list[int] = []
             context_10: list[int] = []
@@ -63,6 +73,7 @@ def main(
             row: list[str | float | int] = [
                 chunking,
                 mode,
+                "on" if sign_filter else "off",
                 int(summary["retrieval_n"]),
                 *[round(summary[f"recall@{k}"], 3) for k in k_values],
                 round(summary["mrr"], 3),
@@ -79,7 +90,7 @@ def main(
             name=f"e2-retrieval__{golden.stem.removeprefix('golden_')}",
             group="e2-retrieval",
             job_type="retrieval",
-            config={"golden": str(golden), "chunkings": chunkings, "searches": searches, "ks": ks},
+            config={"golden": str(golden), "chunkings": chunkings, "searches": searches, "filters": filters, "ks": ks},
             mode=settings.wandb.mode,
         ) as tracker:
             wandb_columns: list[str | int] = [*columns]

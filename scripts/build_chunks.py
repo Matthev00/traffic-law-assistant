@@ -32,7 +32,7 @@ def parse_act(path: Path, act: ActSource) -> list[LegalUnit]:
     if path.suffix == ".html":
         return parse_act_html(path.read_text(encoding="utf-8"), act.act_id, act.title, act.with_signs)
     top_kind = UnitType.SECTION if act.uses_sections else UnitType.ARTICLE
-    return parse_act_text(pdf_body_text(path), act.act_id, act.title, act.with_signs, top_kind)
+    return parse_act_text(pdf_body_text(path, act.min_font_size), act.act_id, act.title, act.with_signs, top_kind)
 
 
 def missing_ids(expected: list[str], chunks: list[Chunk]) -> list[str]:
