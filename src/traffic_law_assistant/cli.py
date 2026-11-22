@@ -7,7 +7,7 @@ from typing import Annotated
 
 import typer
 import uvicorn
-from pydantic_ai.exceptions import UnexpectedModelBehavior
+from pydantic_ai.exceptions import AgentRunError
 from rich.console import Console
 from rich.table import Table
 
@@ -70,8 +70,8 @@ def ask(
         response = asyncio.run(
             build_assistant(settings, parse_mode(mode) or settings.assistant.mode, model).answer(question)
         )
-    except UnexpectedModelBehavior as error:
-        console.print(f"[red]The model returned no valid answer:[/] {error}")
+    except AgentRunError as error:
+        console.print(f"[red]The model returned no valid answer or the model server failed:[/] {error}")
         raise typer.Exit(code=1) from error
     console.print(response.output.answer)
     if response.output.points is not None:

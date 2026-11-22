@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
@@ -11,8 +12,9 @@ from traffic_law_assistant.agents.bare import BareAssistant
 from traffic_law_assistant.benchmark.compare import compare_runs
 from traffic_law_assistant.benchmark.dataset import golden_label, load_golden
 from traffic_law_assistant.benchmark.report import load_run, save_run
-from traffic_law_assistant.benchmark.runner import run_benchmark, run_name
+from traffic_law_assistant.benchmark.runner import run_benchmark, run_name, score_question
 from traffic_law_assistant.config import Settings
+from traffic_law_assistant.schemas import AssistantResponse
 
 REPOSITORY_GOLDEN = Path(__file__).parents[1] / "benchmark" / "golden_v1.jsonl"
 
@@ -71,3 +73,17 @@ def test_repository_golden_set_is_valid() -> None:
     assert len(questions) == 40
     assert len({question.id for question in questions}) == 40
     assert sum(question.expected.refusal for question in questions) == 5
+
+
+class FailingServerAssistant(BareAssistant):
+    async def answer(self, question: str) -> AssistantResponse:
+        raise ModelHTTPError(status_code=500, model_name="m", body={"message": "bad tool call"})
+
+
+@pytest.mark.anyio
+async def test_model_server_error_fails_the_question_instead_of_the_run(settings, speeding_question) -> None:
+    result = await score_question(FailingServerAssistant(settings), speeding_question)
+
+    assert not result.passed
+    assert result.error is not None
+    assert "500" in result.error

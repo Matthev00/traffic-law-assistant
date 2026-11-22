@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from pydantic_ai.exceptions import UnexpectedModelBehavior
+from pydantic_ai.exceptions import AgentRunError
 
 from traffic_law_assistant.agents.base import Assistant
 from traffic_law_assistant.benchmark.dataset import GoldenQuestion, golden_hash, golden_label
@@ -53,7 +53,7 @@ async def score_question(assistant: Assistant, question: GoldenQuestion) -> Ques
     result = QuestionResult(id=question.id, question=question.question, reference=question.answer)
     try:
         response = await assistant.answer(question.question)
-    except UnexpectedModelBehavior as error:
+    except AgentRunError as error:
         return result.model_copy(update={"error": str(error)})
     return result.model_copy(
         update={
