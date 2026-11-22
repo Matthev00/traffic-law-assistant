@@ -46,6 +46,18 @@ ACTS: tuple[ActSource, ...] = (
         text_url="https://eli.gov.pl/api/acts/DU/1997/602/text/U/D19970602Lj.pdf",
     ),
     ActSource(
+        "ukp",
+        "DU/2025/1226",
+        "Ustawa o kierujących pojazdami",
+        text_url="https://eli.gov.pl/api/acts/DU/2025/1226/text/U/D20251226Lj.pdf",
+    ),
+    ActSource(
+        "kw",
+        "DU/1971/114",
+        "Kodeks wykroczeń",
+        text_url="https://eli.gov.pl/api/acts/DU/1971/114/text/U/D19710114Lj.pdf",
+    ),
+    ActSource(
         "ewid",
         "DU/2026/724",
         "Rozporządzenie w sprawie ewidencji kierujących",
