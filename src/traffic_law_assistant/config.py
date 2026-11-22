@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 OutputMode = Literal["tool", "native", "prompted"]
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high"]
 WandbMode = Literal["online", "offline", "disabled"]
+SearchMode = Literal["bm25", "bm25_pl", "dense", "hybrid", "hybrid_pl"]
 
 
 class ModelProfile(BaseModel):
@@ -58,6 +59,10 @@ class QdrantSettings(_EnvSettings):
     model_config = SettingsConfigDict(env_prefix="QDRANT_", env_file=".env", extra="ignore")
 
     url: str = "http://localhost:6333"
+    collection: str = "chunks_recursive"
+    top_k: int = 5
+    search: SearchMode = "bm25"
+    embed_model: str = "bge-m3"
 
 
 class WandbSettings(_EnvSettings):

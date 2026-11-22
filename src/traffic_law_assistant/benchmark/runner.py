@@ -26,7 +26,7 @@ def run_name(stage: str, profile: str, prompt_version: str, golden_path: Path) -
 def build_config(assistant: Assistant, settings: Settings, stage: str, golden_path: Path) -> dict[str, Any]:
     """Collect everything needed to reproduce a run."""
     base_url = settings.base_url(assistant.profile)
-    return {
+    config: dict[str, Any] = {
         "stage": stage,
         "profile": assistant.profile_name,
         "model": assistant.profile.model_dump(),
@@ -38,6 +38,10 @@ def build_config(assistant: Assistant, settings: Settings, stage: str, golden_pa
         "golden": {"path": str(golden_path), "sha256": golden_hash(golden_path)},
         "git_commit": git_commit(),
     }
+    retrieval = getattr(assistant, "retrieval_settings", None)
+    if retrieval is not None:
+        config["retrieval"] = retrieval
+    return config
 
 
 async def score_question(assistant: Assistant, question: GoldenQuestion) -> QuestionResult:

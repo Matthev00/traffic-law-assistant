@@ -12,12 +12,14 @@ from rich.console import Console
 from rich.table import Table
 
 from traffic_law_assistant.agents.bare import BareAssistant
+from traffic_law_assistant.agents.rag import RagAssistant
 from traffic_law_assistant.benchmark.compare import compare_runs, print_comparison
 from traffic_law_assistant.benchmark.dataset import GoldenQuestion, load_golden
 from traffic_law_assistant.benchmark.report import QuestionResult, load_run, print_summary, save_run
 from traffic_law_assistant.benchmark.runner import run_benchmark
 from traffic_law_assistant.benchmark.wandb_logger import log_run
 from traffic_law_assistant.config import MODEL_PROFILES, Settings, get_settings
+from traffic_law_assistant.corpus.citations import describe_source_id
 from traffic_law_assistant.doctor import run_checks
 from traffic_law_assistant.prompts.registry import register_new_prompts
 from traffic_law_assistant.schemas import DISCLAIMER
@@ -33,14 +35,24 @@ app.add_typer(prompts_app, name="prompts")
 console = Console()
 
 ProfileOption = Annotated[str | None, typer.Option("--model", "-m", help="Model profile.")]
+RAG_STAGE_PREFIX = "e2"
+
+
+def make_assistant(settings: Settings, profile: str | None, rag: bool) -> BareAssistant | RagAssistant:
+    """Return the RAG assistant or the bare one."""
+    return RagAssistant(settings, profile) if rag else BareAssistant(settings, profile)
 
 
 @app.command()
-def ask(question: str, model: ProfileOption = None) -> None:
+def ask(
+    question: str,
+    model: ProfileOption = None,
+    rag: Annotated[bool, typer.Option("--rag", help="Search the legal acts before answering.")] = False,
+) -> None:
     """Ask the assistant a question."""
     configure_tracing(get_settings().wandb)
     try:
-        response = asyncio.run(BareAssistant(get_settings(), model).answer(question))
+        response = asyncio.run(make_assistant(get_settings(), model, rag).answer(question))
     except UnexpectedModelBehavior as error:
         console.print(f"[red]The model returned no valid answer:[/] {error}")
         raise typer.Exit(code=1) from error
@@ -49,6 +61,8 @@ def ask(question: str, model: ProfileOption = None) -> None:
         console.print(f"Points: {response.output.points}")
     if response.output.fine_pln is not None:
         console.print(f"Fine: {response.output.fine_pln} PLN")
+    if response.output.citations:
+        console.print(f"Citations: {'; '.join(describe_source_id(item) for item in response.output.citations)}")
     console.print(f"[dim]{response.model_profile} · {response.prompt.version} · {response.latency_s:.1f}s[/]")
     console.print(f"[dim]{DISCLAIMER}[/]")
 
@@ -86,7 +100,7 @@ def _show_progress(result: QuestionResult) -> None:
 
 
 def _run_profile(settings: Settings, profile: str, stage: str, golden: Path, questions: list[GoldenQuestion]) -> None:
-    assistant = BareAssistant(settings, profile)
+    assistant = make_assistant(settings, profile, stage.startswith(RAG_STAGE_PREFIX))
     run = asyncio.run(run_benchmark(assistant, questions, settings, stage, golden, _show_progress))
     path = save_run(run, settings.benchmark.results_dir)
     print_summary(run, console)

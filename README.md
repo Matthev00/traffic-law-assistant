@@ -86,6 +86,10 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `LLM_TIMEOUT_S` | `300.0` | Limit czasu jednego żądania |
 | `LLM_OUTPUT_RETRIES` | `2` | Ponowienia przy błędnym structured output |
 | `QDRANT_URL` | `http://localhost:6333` | Adres Qdranta |
+| `QDRANT_COLLECTION` | `chunks_recursive` | Kolekcja z chunkami dla RAG, np. `chunks_structural` |
+| `QDRANT_TOP_K` | `5` | Liczba fragmentów wklejanych do promptu |
+| `QDRANT_SEARCH` | `bm25` | Wyszukiwanie: `bm25`, `bm25_pl` (z lematyzacją), `dense`, `hybrid` albo `hybrid_pl` (BM25 i dense połączone przez RRF) |
+| `QDRANT_EMBED_MODEL` | `bge-m3` | Model embeddingów serwowany pod `LLM_BASE_URL`, np. w Ollamie |
 | `WANDB_ENTITY` | `IDM-26Z` | Właściciel runów |
 | `WANDB_PROJECT` | `traffic-law-assistant` | Projekt W&B |
 | `WANDB_MODE` | `online` | `online`, `offline` albo `disabled` |
