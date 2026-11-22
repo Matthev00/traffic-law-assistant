@@ -10,7 +10,7 @@ from rich.console import Console
 from rich.table import Table
 
 from traffic_law_assistant.benchmark.dataset import load_golden
-from traffic_law_assistant.benchmark.retrieval import RetrievalCase, indexed_expectations, is_hit, summarize_retrieval
+from traffic_law_assistant.benchmark.retrieval import RetrievalCase, is_hit, summarize_retrieval
 from traffic_law_assistant.config import SearchMode, get_settings
 from traffic_law_assistant.retrieval.embeddings import build_embedder
 from traffic_law_assistant.retrieval.index import QdrantRetriever, collection_name, load_chunks, uses_dense
@@ -52,7 +52,9 @@ def main(
     table = Table(*columns)
     rows: list[list[str | float | int]] = []
     for chunking in (name.strip() for name in chunkings.split(",")):
-        acts = {chunk["act_id"] for chunk in load_chunks(chunks_dir / f"{chunking}.jsonl")}
+        indexed_ids = {
+            source_id for chunk in load_chunks(chunks_dir / f"{chunking}.jsonl") for source_id in chunk["source_ids"]
+        }
         for mode, sign_filter in ((mode, flag == "on") for mode in modes for flag in filters.split(",")):
             retriever = QdrantRetriever(client, collection_name(chunking), mode, embedder, sign_filter)
             cases: list[RetrievalCase] = []
@@ -60,7 +62,8 @@ def main(
             context_10: list[int] = []
             for question in questions:
                 found = retriever.search(question.question, max(k_values))
-                case = RetrievalCase(indexed_expectations(question.source_ids, acts), [c.source_ids for c in found])
+                expected = [place for place in question.source_ids if is_hit(indexed_ids, place)]
+                case = RetrievalCase(expected, [c.source_ids for c in found])
                 cases.append(case)
                 context_5.append(sum(len(chunk.text) for chunk in found[:5]))
                 context_10.append(sum(len(chunk.text) for chunk in found[:10]))
