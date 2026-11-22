@@ -1,0 +1,945 @@
+[
+  {
+    "code": "A01",
+    "section": "A",
+    "description": "Naruszenie, w wyniku kt\u00f3rego czyn zosta\u0142 zakwalifikowany jako przest\u0119pstwo (art. 173, 174, 177, 178b, 178c, 178d, 180a, 244 lub 355 k.k.)",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "A02",
+    "section": "A",
+    "description": "Naruszenie powoduj\u0105ce zagro\u017cenie bezpiecze\u0144stwa w ruchu drogowym, kt\u00f3rego nast\u0119pstwem by\u0142o naruszenie czynno\u015bci narz\u0105du cia\u0142a lub rozstr\u00f3j zdrowia",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "A03",
+    "section": "A",
+    "description": "Kierowanie pojazdem mechanicznym w stanie po u\u017cyciu alkoholu lub podobnie dzia\u0142aj\u0105cego \u015brodka",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "A04",
+    "section": "A",
+    "description": "Nieudzielenie pomocy ofiarom wypadku",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "A05",
+    "section": "A",
+    "description": "Kierowanie pojazdem mechanicznym w stanie nietrze\u017awo\u015bci lub pod wp\u0142ywem \u015brodka odurzaj\u0105cego",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "A06",
+    "section": "A",
+    "description": "Naruszenie powoduj\u0105ce zagro\u017cenie bezpiecze\u0144stwa w ruchu drogowym, w kt\u00f3rym nie dosz\u0142o do naruszenia czynno\u015bci narz\u0105du cia\u0142a oraz rozstroju zdrowia",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "A07",
+    "section": "A",
+    "description": "Naruszenie powoduj\u0105ce zagro\u017cenie bezpiecze\u0144stwa innej osoby pope\u0142nione poza drog\u0105 publiczn\u0105, stref\u0105 zamieszkania i stref\u0105 ruchu",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "A08",
+    "section": "A",
+    "description": "Naruszenie powoduj\u0105ce tamowanie lub utrudnienie ruchu na drodze publicznej, w strefie zamieszkania lub strefie ruchu",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "A09",
+    "section": "A",
+    "description": "U\u017cywanie pojazdu w spos\u00f3b zagra\u017caj\u0105cy bezpiecze\u0144stwu osoby znajduj\u0105cej si\u0119 w poje\u017adzie lub poza nim",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "A10",
+    "section": "A",
+    "description": "Celowe wprowadzenie pojazdu mechanicznego w po\u015blizg lub doprowadzenie do utraty styczno\u015bci z nawierzchni\u0105 chocia\u017cby jednego z k\u00f3\u0142 pojazdu",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "A11",
+    "section": "A",
+    "description": "Spowodowanie zagro\u017cenia bezpiecze\u0144stwa w ruchu drogowym, w nast\u0119pstwie naruszenia okre\u015blonego kodem A 10",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "B01",
+    "section": "B",
+    "description": "Omijanie pojazdu, kt\u00f3ry jecha\u0142 w tym samym kierunku, lecz zatrzyma\u0142 si\u0119 w celu ust\u0105pienia pierwsze\u0144stwa pieszemu",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "B02",
+    "section": "B",
+    "description": "Wyprzedzanie pojazdu na przej\u015bciu dla pieszych, na kt\u00f3rym ruch nie jest kierowany, lub bezpo\u015brednio przed tym przej\u015bciem",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "B03",
+    "section": "B",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa pieszemu znajduj\u0105cemu si\u0119 na przej\u015bciu dla pieszych albo wchodz\u0105cemu na to przej\u015bcie",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "B04",
+    "section": "B",
+    "description": "Niezatrzymanie pojazdu w razie przechodzenia przez jezdni\u0119 osoby niepe\u0142nosprawnej, u\u017cywaj\u0105cej specjalnego znaku, lub osoby o widocznej ograniczonej sprawno\u015bci ruchowej w celu umo\u017cliwienia jej przej\u015bcia",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "B05",
+    "section": "B",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa przez kieruj\u0105cego pojazdem, kt\u00f3ry skr\u0119ca w drog\u0119 poprzeczn\u0105, pieszemu przechodz\u0105cemu na skrzy\u017cowaniu przez jezdni\u0119 drogi, na kt\u00f3r\u0105 wje\u017cd\u017ca",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "B06",
+    "section": "B",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa pieszemu przy cofaniu pojazdem",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "B07",
+    "section": "B",
+    "description": "Naruszenie zakazu jazdy wzd\u0142u\u017c po drodze dla pieszych lub przej\u015bciu dla pieszych",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "B08",
+    "section": "B",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa pieszemu przy przeje\u017cd\u017caniu przez drog\u0119 dla pieszych lub drog\u0119 dla pieszych i rower\u00f3w albo podczas jazdy po placu, na kt\u00f3rym ruch pieszych i pojazd\u00f3w odbywa si\u0119 po tej samej powierzchni",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "B09",
+    "section": "B",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa pieszemu przez kieruj\u0105cego pojazdem podczas w\u0142\u0105czania si\u0119 do ruchu",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "B10",
+    "section": "B",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa pieszemu przez kieruj\u0105cego pojazdem w strefie zamieszkania",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "B11",
+    "section": "B",
+    "description": "Naruszenie zakazu rozdzielania kolumny pieszych",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "B12",
+    "section": "B",
+    "description": "Naruszenie obowi\u0105zku zatrzymania pojazdu w takim miejscu i na taki czas, aby na przystanku umo\u017cliwi\u0107 pieszym swobodny dost\u0119p do pojazdu komunikacji publicznej lub na drog\u0119 dla pieszych lub drog\u0119 dla pieszych i rower\u00f3w, je\u017celi przystanek nie jest wyposa\u017cony w wysepk\u0119 dla pasa\u017cer\u00f3w",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "C01",
+    "section": "C",
+    "description": "Niezastosowanie si\u0119, w celu unikni\u0119cia kontroli, do sygna\u0142u osoby uprawnionej do kontroli ruchu drogowego, nakazuj\u0105cego zatrzymanie pojazdu",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "C02",
+    "section": "C",
+    "description": "Niezastosowanie si\u0119 do: sygna\u0142\u00f3w \u015bwietlnych",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "C03",
+    "section": "C",
+    "description": "Niezastosowanie si\u0119 do: sygna\u0142\u00f3w i polece\u0144 podawanych przez osoby uprawnione do kierowania ruchem drogowym",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "C04",
+    "section": "C",
+    "description": "Niezastosowanie si\u0119 do: sygna\u0142\u00f3w i polece\u0144 dawanych przez osoby uprawnione do kontroli ruchu drogowego",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "C05",
+    "section": "C",
+    "description": "Niezatrzymanie pojazdu przed sygnalizatorem S-2 przez kieruj\u0105cego pojazdem skr\u0119caj\u0105cym (zawracaj\u0105cym) w kierunku wskazanym zielon\u0105 strza\u0142k\u0105",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "C06",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-2 \u201ezakaz wjazdu\u201d",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "C07",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-1 \u201ezakaz ruchu w obu kierunkach\u201d",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "C08",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-21 \u201ezakaz skr\u0119cania w lewo\u201d lub B-22 \u201ezakaz skr\u0119cania w prawo\u201d",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "C09",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: C-1 do C-12 \u201enakaz jazdy ...\u201d",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "C10",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: D-11 \u201epocz\u0105tek pasa ruchu dla autobus\u00f3w\u201d, D-12 \u201epas ruchu dla autobus\u00f3w\u201d, F-10 \u201ekierunki na pasach ruchu\u201d, F-11 \u201ekierunki na pasie ruchu\u201d, F-15 \u201eniesymetryczny podzia\u0142 jezdni dla przeciwnych kierunk\u00f3w ruchu\u201d, F-18 \u201eprzeciwny kierunek dla okre\u015blonych pojazd\u00f3w\u201d, F-19 \u201epas ruchu dla okre\u015blonych pojazd\u00f3w\u201d",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "C11",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: P-8a do P-8c \u201estrza\u0142ka kierunkowa \u2026\u201d",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "C12",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: P-4 \u201elinia podw\u00f3jna ci\u0105g\u0142a\u201d",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "C13",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-31 \u201epierwsze\u0144stwo dla nadje\u017cd\u017caj\u0105cych z przeciwka\u201d",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "C14",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-3 do B-7 \u201ezakaz wjazdu ...\u201d",
+    "points": 3,
+    "points_from": []
+  },
+  {
+    "code": "C15",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-13 do B-19 \u201ezakaz wjazdu ...\u201d",
+    "points": 2,
+    "points_from": []
+  },
+  {
+    "code": "C16",
+    "section": "C",
+    "description": "Niezatrzymanie pojazdu w zwi\u0105zku ze znakiem B-20 \u201estop\u201d",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "C17",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: D-18 \u201eparking\u201d lub D-18b \u201eparking zadaszony\u201d, z umieszczon\u0105 pod znakiem tabliczk\u0105 T-29, albo D-18a \u201eparking \u2013 miejsce zastrze\u017cone\u201d, z umieszczon\u0105 pod znakiem tabliczk\u0105 T-29",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "C18",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: P-18 \u201estanowisko postojowe\u201d i P-24 \u201emiejsce dla pojazdu osoby niepe\u0142nosprawnej\u201d albo P-20 \u201ekoperta\u201d i P-24 \u201emiejsce dla pojazdu osoby niepe\u0142nosprawnej\u201d, umieszczonego samodzielnie bez znaku pionowego D-18, D-18a lub D-18b",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "C19",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do znak\u00f3w: B-35 \u201ezakaz postoju\u201d, B-36 \u201ezakaz zatrzymywania si\u0119\u201d, B-37 \u201ezakaz postoju w dni nieparzyste\u201d, B-38 \u201ezakaz postoju w dni parzyste\u201d lub B-39 \u201estrefa ograniczonego postoju\u201d",
+    "points": 1,
+    "points_from": []
+  },
+  {
+    "code": "C20",
+    "section": "C",
+    "description": "Niestosowanie si\u0119 do pozosta\u0142ych, niewyszczeg\u00f3lnionych w niniejszym katalogu znak\u00f3w i sygna\u0142\u00f3w drogowych, z wy\u0142\u0105czeniem znak\u00f3w dotycz\u0105cych zatrzymania i postoju pojazd\u00f3w",
+    "points": 1,
+    "points_from": []
+  },
+  {
+    "code": "D01",
+    "section": "D",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa lub miejsca innemu pojazdowi lub osobie poruszaj\u0105cej si\u0119 przy u\u017cyciu urz\u0105dzenia wspomagaj\u0105cego ruch",
+    "points": null,
+    "points_from": [
+      "A02",
+      "A06",
+      "A08"
+    ]
+  },
+  {
+    "code": "D02",
+    "section": "D",
+    "description": "Nieu\u0142atwienie przejazdu pojazdowi uprzywilejowanemu",
+    "points": null,
+    "points_from": [
+      "A02",
+      "A06",
+      "A08"
+    ]
+  },
+  {
+    "code": "D03",
+    "section": "D",
+    "description": "Naruszenie zakazu zawracania",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "D04",
+    "section": "D",
+    "description": "Naruszenie zakazu zawracania na autostradzie albo na drodze ekspresowej",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "D05",
+    "section": "D",
+    "description": "Niesygnalizowanie lub b\u0142\u0119dne sygnalizowanie zamiaru zmiany kierunku jazdy lub pasa ruchu albo niezaprzestanie sygnalizowania po wykonaniu manewru",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "D06",
+    "section": "D",
+    "description": "Nieust\u0105pienie pierwsze\u0144stwa przejazdu innemu pojazdowi",
+    "points": null,
+    "points_from": [
+      "A02",
+      "A06",
+      "A08"
+    ]
+  },
+  {
+    "code": "E01",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: o wi\u0119cej ni\u017c 70 km/h",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "E02",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 61 do 70 km/h",
+    "points": 14,
+    "points_from": []
+  },
+  {
+    "code": "E03",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 51 do 60 km/h",
+    "points": 13,
+    "points_from": []
+  },
+  {
+    "code": "E04",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 41 do 50 km/h",
+    "points": 11,
+    "points_from": []
+  },
+  {
+    "code": "E05",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 31 do 40 km/h",
+    "points": 9,
+    "points_from": []
+  },
+  {
+    "code": "E06",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 26 do 30 km/h",
+    "points": 7,
+    "points_from": []
+  },
+  {
+    "code": "E07",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 21 do 25 km/h",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "E08",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 16 do 20 km/h",
+    "points": 3,
+    "points_from": []
+  },
+  {
+    "code": "E09",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: od 11 do 15 km/h",
+    "points": 2,
+    "points_from": []
+  },
+  {
+    "code": "E10",
+    "section": "E",
+    "description": "Przekroczenie dopuszczalnej pr\u0119dko\u015bci: do 10 km/h",
+    "points": 1,
+    "points_from": []
+  },
+  {
+    "code": "E11",
+    "section": "E",
+    "description": "Niezachowanie minimalnego odst\u0119pu od poprzedzaj\u0105cego pojazdu podczas przejazdu autostrad\u0105 albo drog\u0105 ekspresow\u0105 lub podczas przejazdu tunelem o d\u0142ugo\u015bci przekraczaj\u0105cej 500 m poza obszarem zabudowanym",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "F01",
+    "section": "F",
+    "description": "Wyprzedzanie pojazdu z niew\u0142a\u015bciwej strony",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "F02",
+    "section": "F",
+    "description": "Naruszenie zakazu wyprzedzania pojazdu: na przeje\u017adzie dla rowerzyst\u00f3w i bezpo\u015brednio przed nim, z wyj\u0105tkiem przejazdu, na kt\u00f3rym ruch jest kierowany",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F03",
+    "section": "F",
+    "description": "Naruszenie zakazu wyprzedzania pojazdu: silnikowego jad\u0105cego po jezdni przy doje\u017cd\u017caniu do wierzcho\u0142ka wzniesienia",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F04",
+    "section": "F",
+    "description": "Naruszenie zakazu wyprzedzania pojazdu: silnikowego jad\u0105cego po jezdni na zakr\u0119cie oznaczonym znakami ostrzegawczymi",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F05",
+    "section": "F",
+    "description": "Naruszenie zakazu wyprzedzania pojazdu: silnikowego jad\u0105cego po jezdni na skrzy\u017cowaniu, z wyj\u0105tkiem skrzy\u017cowania o ruchu okr\u0119\u017cnym lub na kt\u00f3rym ruch jest kierowany",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F06",
+    "section": "F",
+    "description": "Naruszenie zakazu wyprzedzania pojazdu: na przeje\u017adzie kolejowym i bezpo\u015brednio przed nim",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F07",
+    "section": "F",
+    "description": "Naruszenie zakazu wyprzedzania pojazdu: przy przeje\u017cd\u017caniu przez tory tramwajowe lub bezpo\u015brednio przed nimi, z wyj\u0105tkiem skrzy\u017cowania lub przejazdu tramwajowego, na kt\u00f3rym ruch jest kierowany",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F08",
+    "section": "F",
+    "description": "Niestosowanie si\u0119 do znaku B-25 lub B-26 \u201ezakaz wyprzedzania\u201d",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "F09",
+    "section": "F",
+    "description": "Wyprzedzanie pojazdu uprzywilejowanego na obszarze zabudowanym",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "F10",
+    "section": "F",
+    "description": "Zwi\u0119kszanie pr\u0119dko\u015bci przez kieruj\u0105cego pojazdem wyprzedzanym",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "F11",
+    "section": "F",
+    "description": "Wyprzedzanie bez zachowania bezpiecznego odst\u0119pu od wyprzedzanego pojazdu lub uczestnika ruchu",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "F12",
+    "section": "F",
+    "description": "Naruszenie przez kieruj\u0105cego pojazdem kategorii N2 lub N3* zakazu wyprzedzania pojazdu samochodowego na autostradzie i drodze ekspresowej o wy\u0142\u0105cznie dw\u00f3ch pasach ruchu przeznaczonych dla danego kierunku jazdy",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "G01",
+    "section": "G",
+    "description": "Niestosowanie si\u0119 podczas jazdy do obowi\u0105zku u\u017cywania wymaganych przepisami \u015bwiate\u0142: od zmierzchu do \u015bwitu",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "G02",
+    "section": "G",
+    "description": "Niestosowanie si\u0119 podczas jazdy do obowi\u0105zku u\u017cywania wymaganych przepisami \u015bwiate\u0142: w warunkach zmniejszonej przejrzysto\u015bci powietrza",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "G03",
+    "section": "G",
+    "description": "Niestosowanie si\u0119 podczas jazdy do obowi\u0105zku u\u017cywania wymaganych przepisami \u015bwiate\u0142: w okresie od \u015bwitu do zmierzchu",
+    "points": 2,
+    "points_from": []
+  },
+  {
+    "code": "G04",
+    "section": "G",
+    "description": "Niestosowanie si\u0119 podczas jazdy do obowi\u0105zku u\u017cywania wymaganych przepisami \u015bwiate\u0142: w tunelu, niezale\u017cnie od pory doby",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "G05",
+    "section": "G",
+    "description": "Naruszenie warunk\u00f3w dopuszczalno\u015bci u\u017cywania \u015bwiate\u0142 przeciwmg\u0142owych: przednich",
+    "points": 2,
+    "points_from": []
+  },
+  {
+    "code": "G06",
+    "section": "G",
+    "description": "Naruszenie warunk\u00f3w dopuszczalno\u015bci u\u017cywania \u015bwiate\u0142 przeciwmg\u0142owych: tylnych",
+    "points": 2,
+    "points_from": []
+  },
+  {
+    "code": "G07",
+    "section": "G",
+    "description": "Pozostawienie pojazdu bez wymaganego przepisami o\u015bwietlenia",
+    "points": 3,
+    "points_from": []
+  },
+  {
+    "code": "G08",
+    "section": "G",
+    "description": "Korzystanie ze \u015bwiate\u0142 drogowych w spos\u00f3b niezgodny z przepisami",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "H01",
+    "section": "H",
+    "description": "Naruszenie zakazu cofania: na drodze ekspresowej lub autostradzie",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "H02",
+    "section": "H",
+    "description": "Naruszenie zakazu cofania: w tunelu, na mo\u015bcie lub wiadukcie",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "H03",
+    "section": "H",
+    "description": "Omijanie pojazdu sygnalizuj\u0105cego zamiar skr\u0119cenia w lewo z jego lewej strony",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "H04",
+    "section": "H",
+    "description": "Kierowanie pojazdem pomimo braku dopuszczenia pojazdu do ruchu",
+    "points": 3,
+    "points_from": []
+  },
+  {
+    "code": "H05",
+    "section": "H",
+    "description": "Nieuprawnione umieszczanie w poje\u017adzie lub na nim urz\u0105dze\u0144 stanowi\u0105cych obowi\u0105zkowe wyposa\u017cenie pojazdu uprzywilejowanego, wysy\u0142aj\u0105cych sygna\u0142y \u015bwietlne w postaci niebieskich lub czerwonych \u015bwiate\u0142 b\u0142yskowych albo sygna\u0142 d\u017awi\u0119kowy o zmiennym tonie",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H06",
+    "section": "H",
+    "description": "Naruszenie obowi\u0105zku \u201ejazdy prawostronnej\u201d",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "H07",
+    "section": "H",
+    "description": "Naruszenie obowi\u0105zku korzystania z pas\u00f3w bezpiecze\u0144stwa przez kieruj\u0105cego pojazdem",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H08",
+    "section": "H",
+    "description": "Naruszenie przez kieruj\u0105cego pojazdem obowi\u0105zku u\u017cywania kasku ochronnego odpowiadaj\u0105cego w\u0142a\u015bciwym warunkom technicznym",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H09",
+    "section": "H",
+    "description": "Naruszenie zakazu korzystania podczas jazdy z telefonu wymagaj\u0105cego trzymania s\u0142uchawki lub mikrofonu w r\u0119ku przez kieruj\u0105cego pojazdem",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "H10",
+    "section": "H",
+    "description": "Naruszenie zakazu: obje\u017cd\u017cania opuszczonych zap\u00f3r lub p\u00f3\u0142zap\u00f3r oraz wje\u017cd\u017cania na przejazd, je\u015bli opuszczanie ich zosta\u0142o rozpocz\u0119te lub podnoszenie ich nie zosta\u0142o zako\u0144czone",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "H11",
+    "section": "H",
+    "description": "Naruszenie zakazu: wje\u017cd\u017cania na przeje\u017adzie kolejowym za sygnalizator przy sygnale czerwonym, czerwonym migaj\u0105cym lub dw\u00f3ch na przemian migaj\u0105cych sygna\u0142ach czerwonych lub za inne urz\u0105dzenie nadaj\u0105ce te sygna\u0142y",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "H12",
+    "section": "H",
+    "description": "Naruszenie zakazu: wje\u017cd\u017cania na przejazd kolejowy, je\u015bli po jego drugiej stronie nie ma miejsca do kontynuowania jazdy",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "H13",
+    "section": "H",
+    "description": "Naruszenie zakazu: wje\u017cd\u017cania na skrzy\u017cowanie, je\u015bli na skrzy\u017cowaniu lub za nim nie ma miejsca do kontynuowania jazdy",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "H14",
+    "section": "H",
+    "description": "Zakrywanie (zas\u0142anianie) \u015bwiate\u0142 oraz urz\u0105dze\u0144 sygnalizacyjnych, tablic rejestracyjnych lub innych wymaganych tablic albo znak\u00f3w, kt\u00f3re powinny by\u0107 widoczne",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "H15",
+    "section": "H",
+    "description": "Ozdabianie tablic rejestracyjnych oraz umieszczanie z przodu lub z ty\u0142u pojazdu znak\u00f3w, napis\u00f3w lub przedmiot\u00f3w ograniczaj\u0105cych czytelno\u015b\u0107 tych tablic",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H16",
+    "section": "H",
+    "description": "Wje\u017cd\u017canie mi\u0119dzy jad\u0105ce w kolumnie rowery, w\u00f3zki rowerowe lub hulajnogi elektryczne albo pojazdy uprzywilejowane oraz pojazdy jednostek podporz\u0105dkowanych Ministrowi Obrony Narodowej",
+    "points": 2,
+    "points_from": []
+  },
+  {
+    "code": "H17",
+    "section": "H",
+    "description": "Ci\u0105gni\u0119cie za pojazdem kieruj\u0105cego hulajnog\u0105 elektryczn\u0105 lub urz\u0105dzeniem transportu osobistego, osoby poruszaj\u0105cej si\u0119 przy u\u017cyciu urz\u0105dzenia wspomagaj\u0105cego ruch, osoby na sankach lub innym podobnym urz\u0105dzeniu, zwierz\u0119cia lub \u0142adunku",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "H18",
+    "section": "H",
+    "description": "Zatrzymanie pojazdu: na przej\u015bciu dla pieszych lub na przeje\u017adzie dla rowerzyst\u00f3w oraz w odleg\u0142o\u015bci mniejszej ni\u017c 10 m przed tym przej\u015bciem lub przejazdem, albo w odleg\u0142o\u015bci 10 m za tym przej\u015bciem lub przejazdem na drodze dwukierunkowej o dw\u00f3ch pasach ruchu",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H19",
+    "section": "H",
+    "description": "Zatrzymanie pojazdu: na przeje\u017adzie kolejowym lub tramwajowym, na skrzy\u017cowaniu oraz w odleg\u0142o\u015bci mniejszej ni\u017c 10 m od przejazdu lub skrzy\u017cowania",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H20",
+    "section": "H",
+    "description": "Zatrzymanie pojazdu: w tunelu, na mo\u015bcie lub na wiadukcie",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H21",
+    "section": "H",
+    "description": "Kierowanie pojazdem mechanicznym, nie maj\u0105c do tego uprawnienia",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "H22",
+    "section": "H",
+    "description": "Naruszenie przez kieruj\u0105cego pojazdem zakazu korzystania z drogi przejazdu pojazdu uprzywilejowanego utworzonej przez kieruj\u0105cych innymi pojazdami w warunkach zwi\u0119kszonego nat\u0119\u017cenia ruchu utrudniaj\u0105cego swobodny przejazd pojazdu uprzywilejowanego w celu umo\u017cliwienia swobodnego przejazdu tego pojazdu",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "H23",
+    "section": "H",
+    "description": "Jazda autostrad\u0105 lub drog\u0105 ekspresow\u0105 w kierunku przeciwnym ni\u017c wynikaj\u0105cy z ustawy lub znak\u00f3w drogowych",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "H24",
+    "section": "H",
+    "description": "Zajmowanie wi\u0119cej ni\u017c jednego pasa, je\u017celi na jezdni s\u0105 wyznaczone pasy ruchu",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "H25",
+    "section": "H",
+    "description": "Naruszenie przez kieruj\u0105cego pojazdem zakazu wje\u017cd\u017cania na przejazd tramwajowy, je\u015bli po jego drugiej stronie nie ma miejsca do kontynuowania jazdy",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H26",
+    "section": "H",
+    "description": "Omijanie pojazdu oczekuj\u0105cego na otwarcie ruchu przez przejazd kolejowy (tramwajowy) w sytuacji, w kt\u00f3rej wymaga\u0142o to wjechania na cz\u0119\u015b\u0107 jezdni przeznaczon\u0105 dla przeciwnego kierunku ruchu",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H27",
+    "section": "H",
+    "description": "Wje\u017cd\u017canie na pas mi\u0119dzy jezdniami",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "H28",
+    "section": "H",
+    "description": "Naruszenie przepis\u00f3w okre\u015blaj\u0105cych warunki oraz zakazy zatrzymywania lub postoju, z wyj\u0105tkiem naruszenia okre\u015blonego kodami H 18 \u2013 H 20",
+    "points": 1,
+    "points_from": []
+  },
+  {
+    "code": "H29",
+    "section": "H",
+    "description": "Naruszenie przez kieruj\u0105cego pojazdem kategorii N2 lub N3* lub zespo\u0142em pojazd\u00f3w o d\u0142ugo\u015bci ponad 7 m na autostradzie lub drodze ekspresowej o trzech lub wi\u0119cej wyznaczonych pasach ruchu na jezdni w jednym kierunku obowi\u0105zku korzystania wy\u0142\u0105cznie z dw\u00f3ch pas\u00f3w ruchu przeznaczonych dla danego kierunku, znajduj\u0105cych si\u0119 najbli\u017cej prawej kraw\u0119dzi jezdni",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "J01",
+    "section": "J",
+    "description": "Przewo\u017cenie jednego dziecka w poje\u017adzie w spos\u00f3b niezgodny z przepisami",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "J02",
+    "section": "J",
+    "description": "Przewo\u017cenie dwojga dzieci w poje\u017adzie w spos\u00f3b niezgodny z przepisami",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "J03",
+    "section": "J",
+    "description": "Przewo\u017cenie wi\u0119cej ni\u017c dwojga dzieci w poje\u017adzie w spos\u00f3b niezgodny z przepisami",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "J04",
+    "section": "J",
+    "description": "Przewo\u017cenie pasa\u017cera niezgodnie z przepisami o korzystaniu z pas\u00f3w bezpiecze\u0144stwa lub u\u017cywaniu kask\u00f3w ochronnych",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "J05",
+    "section": "J",
+    "description": "Przewo\u017cenie wi\u0119cej ni\u017c jednego pasa\u017cera niezgodnie z przepisami o korzystaniu z pas\u00f3w bezpiecze\u0144stwa lub u\u017cywaniu kask\u00f3w ochronnych",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "J06",
+    "section": "J",
+    "description": "Naruszenie przepis\u00f3w dotycz\u0105cych przewozu dzieci lub m\u0142odzie\u017cy przez: kieruj\u0105cego pojazdem przewo\u017c\u0105cym dzieci lub m\u0142odzie\u017c oraz autobusem szkolnym",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "J07",
+    "section": "J",
+    "description": "Naruszenie przepis\u00f3w dotycz\u0105cych przewozu dzieci lub m\u0142odzie\u017cy przez: kieruj\u0105cego innym pojazdem",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "J08",
+    "section": "J",
+    "description": "Naruszenie przepis\u00f3w dotycz\u0105cych przewozu os\u00f3b niepe\u0142nosprawnych przez: kieruj\u0105cego pojazdem przewo\u017c\u0105cym osoby niepe\u0142nosprawne",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "J09",
+    "section": "J",
+    "description": "Naruszenie przepis\u00f3w dotycz\u0105cych przewozu os\u00f3b niepe\u0142nosprawnych przez: kieruj\u0105cego innym pojazdem",
+    "points": 4,
+    "points_from": []
+  },
+  {
+    "code": "J10",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 1 osob\u0119",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "J11",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 2 osoby",
+    "points": 7,
+    "points_from": []
+  },
+  {
+    "code": "J12",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 3 osoby",
+    "points": 8,
+    "points_from": []
+  },
+  {
+    "code": "J13",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 4 osoby",
+    "points": 9,
+    "points_from": []
+  },
+  {
+    "code": "J14",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 5 os\u00f3b",
+    "points": 10,
+    "points_from": []
+  },
+  {
+    "code": "J15",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 6 os\u00f3b",
+    "points": 11,
+    "points_from": []
+  },
+  {
+    "code": "J16",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 7 os\u00f3b",
+    "points": 12,
+    "points_from": []
+  },
+  {
+    "code": "J17",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 8 os\u00f3b",
+    "points": 13,
+    "points_from": []
+  },
+  {
+    "code": "J18",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 9 os\u00f3b",
+    "points": 14,
+    "points_from": []
+  },
+  {
+    "code": "J19",
+    "section": "J",
+    "description": "Przew\u00f3z os\u00f3b pojazdem nieprzeznaczonym lub nieprzystosowanym do tego celu b\u0105d\u017a w liczbie przekraczaj\u0105cej liczb\u0119 miejsc okre\u015blonych w dowodzie rejestracyjnym, je\u017celi liczba os\u00f3b przewo\u017conych w niew\u0142a\u015bciwy spos\u00f3b wynosi: 10 os\u00f3b lub wi\u0119cej",
+    "points": 15,
+    "points_from": []
+  },
+  {
+    "code": "J20",
+    "section": "J",
+    "description": "Naruszenie warunk\u00f3w przewozu konwojent\u00f3w, dru\u017cyn roboczych lub os\u00f3b wykonuj\u0105cych czynno\u015bci \u0142adunkowe w przyczepie ci\u0105gni\u0119tej przez ci\u0105gnik rolniczy, je\u017celi: liczba os\u00f3b przekracza 5",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "J21",
+    "section": "J",
+    "description": "Naruszenie warunk\u00f3w przewozu konwojent\u00f3w, dru\u017cyn roboczych lub os\u00f3b wykonuj\u0105cych czynno\u015bci \u0142adunkowe w przyczepie ci\u0105gni\u0119tej przez ci\u0105gnik rolniczy, je\u017celi: osoby znajduj\u0105 si\u0119 pomi\u0119dzy \u0142adunkiem a przedni\u0105 \u015bcian\u0105 przyczepy",
+    "points": 6,
+    "points_from": []
+  },
+  {
+    "code": "J22",
+    "section": "J",
+    "description": "Naruszenie warunk\u00f3w przewozu os\u00f3b w przyczepie",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "J23",
+    "section": "J",
+    "description": "Naruszenie warunk\u00f3w dopuszczalno\u015bci przewozu os\u00f3b samochodem ci\u0119\u017carowym poza kabin\u0105 kierowcy",
+    "points": 5,
+    "points_from": []
+  },
+  {
+    "code": "J24",
+    "section": "J",
+    "description": "Przewo\u017cenie osoby w stanie nietrze\u017awo\u015bci, stanie po u\u017cyciu alkoholu lub \u015brodka dzia\u0142aj\u0105cego podobnie do alkoholu na motorowerze albo motocyklu poza bocznym w\u00f3zkiem",
+    "points": 10,
+    "points_from": []
+  }
+]
