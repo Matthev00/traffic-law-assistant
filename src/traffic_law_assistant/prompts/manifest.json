@@ -4,5 +4,8 @@
   },
   "rag": {
     "v1": "f950873dea831080593656dbf64f1c4afcf64b8f7114b5cfa9e12d4e68f4cbd6"
+  },
+  "rag_tools": {
+    "v1": "87ed3b1b1f928c5d0f1a58999c17089f09c4d49b90fb71bbdd1408f7c6e6c59f"
   }
 }

@@ -11,6 +11,7 @@ OutputMode = Literal["tool", "native", "prompted"]
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high"]
 WandbMode = Literal["online", "offline", "disabled"]
 SearchMode = Literal["bm25", "bm25_pl", "dense", "hybrid", "hybrid_pl"]
+AssistantMode = Literal["e1", "e2", "e3"]
 
 
 class ModelProfile(BaseModel):
@@ -94,6 +95,14 @@ class PromptSettings(_EnvSettings):
     version: str | None = None
 
 
+class AssistantSettings(_EnvSettings):
+    """Which assistant answers: e1 the model alone, e2 with retrieval, e3 with retrieval and tariff tools."""
+
+    model_config = SettingsConfigDict(env_prefix="ASSISTANT_", env_file=".env", extra="ignore")
+
+    mode: AssistantMode = "e3"
+
+
 class Settings(BaseModel):
     """All application settings."""
 
@@ -102,6 +111,7 @@ class Settings(BaseModel):
     wandb: WandbSettings = Field(default_factory=WandbSettings)
     benchmark: BenchmarkSettings = Field(default_factory=BenchmarkSettings)
     prompt: PromptSettings = Field(default_factory=PromptSettings)
+    assistant: AssistantSettings = Field(default_factory=AssistantSettings)
 
     def profile(self, name: str | None = None) -> ModelProfile:
         """Return a model profile, defaulting to `LLM_PROFILE`."""

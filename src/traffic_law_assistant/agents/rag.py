@@ -42,6 +42,8 @@ def format_context(question: str, chunks: Sequence[RetrievedChunk]) -> str:
 class RagAssistant:
     """Assistant that answers from the top-k chunks found by BM25."""
 
+    prompt_name = PROMPT_NAME
+
     def __init__(
         self,
         settings: Settings,
@@ -51,7 +53,7 @@ class RagAssistant:
     ) -> None:
         self.profile_name = profile_name or settings.llm.profile
         self.profile = settings.profile(self.profile_name)
-        prompt = load_prompt(PROMPT_NAME, settings.prompt.version)
+        prompt = load_prompt(self.prompt_name, settings.prompt.version)
         self.prompt_ref = prompt.ref
         self.prompt_path = prompt.path
         self.top_k = settings.qdrant.top_k

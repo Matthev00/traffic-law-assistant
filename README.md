@@ -98,6 +98,7 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `BENCHMARK_GOLDEN_PATH` | `benchmark/golden_v1.jsonl` | Plik benchmarku |
 | `BENCHMARK_RESULTS_DIR` | `benchmark/results` | Wyniki JSON |
 | `PROMPT_VERSION` | ostatnia wersja | Wersja promptu, np. `v1` |
+| `ASSISTANT_MODE` | `e3` | Wariant asystenta: `e1` sam model, `e2` z RAG, `e3` z RAG i narzędziami taryfikatora |
 
 Klucz W&B zapisuje `wandb login`, więc nie ma go w ustawieniach projektu.
 
@@ -118,7 +119,7 @@ make eval
 ```
 
 ```bash
-make eval-all STAGE=e0-bare
+make eval-all STAGE=e1-bare
 ```
 
 ```bash

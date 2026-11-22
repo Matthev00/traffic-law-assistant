@@ -72,6 +72,9 @@ def offense_points(
     return combine_offenses(codes, repeat_offense, first_year_driver, points_already)
 
 
+TOOL_NAMES = ("speeding_penalty", "find_offenses", "offense_points")
+
+
 def register_tariff_tools(agent: Agent[Any, Any]) -> None:
     """Give the agent the three tariff tools."""
     agent.tool_plain(speeding_penalty)

@@ -5,8 +5,9 @@ import re
 from traffic_law_assistant.corpus.fetch import ACTS
 
 ACT_TITLES = {act.act_id: act.title for act in ACTS}
-PART_LABELS = {"art": "art.", "par": "§", "ust": "ust.", "pkt": "pkt", "lit": "lit."}
-PART = re.compile(r"(art|par|ust|pkt|lit)([0-9a-z_]+)")
+PART_LABELS = {"art": "art.", "par": "§", "ust": "ust.", "pkt": "pkt", "lit": "lit.", "zal": "załącznik nr"}
+PART = re.compile(r"(art|par|ust|pkt|lit|zal)([0-9a-z_]+)")
+OFFENSE_CODE = re.compile(r"[A-K]\d{2}")
 SIGN = re.compile(r"[A-Z]{1,2}-\d+[a-z]?")
 
 
@@ -19,6 +20,8 @@ def describe_source_id(source_id: str) -> str:
     'znak B-25 (Rozporządzenie w sprawie znaków i sygnałów drogowych)'
     >>> describe_source_id("zsd#par23.ust1")
     '§ 23 ust. 1 (Rozporządzenie w sprawie znaków i sygnałów drogowych)'
+    >>> describe_source_id("ewid#zal1.B02")
+    'załącznik nr 1 kod B02 (Rozporządzenie w sprawie ewidencji kierujących)'
     >>> describe_source_id("art. 5 kodeksu")
     'art. 5 kodeksu'
     """
@@ -30,6 +33,9 @@ def describe_source_id(source_id: str) -> str:
         return f"znak {place} ({title})"
     words = []
     for part in place.split("."):
+        if OFFENSE_CODE.fullmatch(part):
+            words.append(f"kod {part}")
+            continue
         match = PART.fullmatch(part)
         if match is None:
             return source_id

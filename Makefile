@@ -1,7 +1,7 @@
 Q ?=
 ARGS ?=
 PROFILES ?= bielik-q4,bielik-q8,qwen-9b-q4,qwen-9b-q8
-STAGE ?= e0-bare
+STAGE ?= e3-tools
 COMPOSE ?= $(shell docker compose version >/dev/null 2>&1 && echo "docker compose" || echo docker-compose)
 
 .PHONY: install

@@ -41,6 +41,9 @@ def build_config(assistant: Assistant, settings: Settings, stage: str, golden_pa
     retrieval = getattr(assistant, "retrieval_settings", None)
     if retrieval is not None:
         config["retrieval"] = retrieval
+    tools = getattr(assistant, "tool_names", None)
+    if tools is not None:
+        config["tools"] = tools
     return config
 
 

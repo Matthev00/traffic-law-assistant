@@ -11,14 +11,13 @@ from pydantic_ai.exceptions import UnexpectedModelBehavior
 from rich.console import Console
 from rich.table import Table
 
-from traffic_law_assistant.agents.bare import BareAssistant
-from traffic_law_assistant.agents.rag import RagAssistant
+from traffic_law_assistant.agents.factory import DEFAULT_STAGES, build_assistant, mode_for_stage
 from traffic_law_assistant.benchmark.compare import compare_runs, print_comparison
 from traffic_law_assistant.benchmark.dataset import GoldenQuestion, load_golden
 from traffic_law_assistant.benchmark.report import QuestionResult, load_run, print_summary, save_run
 from traffic_law_assistant.benchmark.runner import run_benchmark
 from traffic_law_assistant.benchmark.wandb_logger import log_run
-from traffic_law_assistant.config import MODEL_PROFILES, Settings, get_settings
+from traffic_law_assistant.config import MODEL_PROFILES, AssistantMode, Settings, get_settings
 from traffic_law_assistant.corpus.citations import describe_source_id
 from traffic_law_assistant.doctor import run_checks
 from traffic_law_assistant.prompts.registry import register_new_prompts
@@ -35,24 +34,42 @@ app.add_typer(prompts_app, name="prompts")
 console = Console()
 
 ProfileOption = Annotated[str | None, typer.Option("--model", "-m", help="Model profile.")]
-RAG_STAGE_PREFIX = "e2"
+ModeOption = Annotated[
+    str | None,
+    typer.Option(
+        "--mode", help="e1 model alone, e2 with retrieval, e3 with retrieval and tools. Default: ASSISTANT_MODE."
+    ),
+]
+MODES: tuple[AssistantMode, ...] = ("e1", "e2", "e3")
 
 
-def make_assistant(settings: Settings, profile: str | None, rag: bool) -> BareAssistant | RagAssistant:
-    """Return the RAG assistant or the bare one."""
-    return RagAssistant(settings, profile) if rag else BareAssistant(settings, profile)
+def parse_mode(value: str | None) -> AssistantMode | None:
+    """Check the --mode value.
+
+    >>> parse_mode("e2"), parse_mode(None)
+    ('e2', None)
+    """
+    for mode in MODES:
+        if value == mode:
+            return mode
+    if value is None:
+        return None
+    raise typer.BadParameter(f"Mode must be one of: {', '.join(MODES)}")
 
 
 @app.command()
 def ask(
     question: str,
     model: ProfileOption = None,
-    rag: Annotated[bool, typer.Option("--rag", help="Search the legal acts before answering.")] = False,
+    mode: ModeOption = None,
 ) -> None:
     """Ask the assistant a question."""
-    configure_tracing(get_settings().wandb)
+    settings = get_settings()
+    configure_tracing(settings.wandb)
     try:
-        response = asyncio.run(make_assistant(get_settings(), model, rag).answer(question))
+        response = asyncio.run(
+            build_assistant(settings, parse_mode(mode) or settings.assistant.mode, model).answer(question)
+        )
     except UnexpectedModelBehavior as error:
         console.print(f"[red]The model returned no valid answer:[/] {error}")
         raise typer.Exit(code=1) from error
@@ -99,8 +116,10 @@ def _show_progress(result: QuestionResult) -> None:
     console.print(f"[dim]{result.id}[/] {outcome} ({result.latency_s:.1f}s)")
 
 
-def _run_profile(settings: Settings, profile: str, stage: str, golden: Path, questions: list[GoldenQuestion]) -> None:
-    assistant = make_assistant(settings, profile, stage.startswith(RAG_STAGE_PREFIX))
+def _run_profile(
+    settings: Settings, profile: str, mode: AssistantMode, stage: str, golden: Path, questions: list[GoldenQuestion]
+) -> None:
+    assistant = build_assistant(settings, mode, profile)
     run = asyncio.run(run_benchmark(assistant, questions, settings, stage, golden, _show_progress))
     path = save_run(run, settings.benchmark.results_dir)
     print_summary(run, console)
@@ -113,7 +132,10 @@ def _run_profile(settings: Settings, profile: str, stage: str, golden: Path, que
 @eval_app.command("run")
 def eval_run(
     models: Annotated[str | None, typer.Option(help="Comma-separated profiles.")] = None,
-    stage: Annotated[str, typer.Option(help="Stage, for example e0-bare.")] = "e0-bare",
+    stage: Annotated[
+        str | None, typer.Option(help="Stage name, for example e2-structural; its prefix picks the mode.")
+    ] = None,
+    mode: ModeOption = None,
     limit: Annotated[int | None, typer.Option(help="Limit the number of questions.")] = None,
     golden: Annotated[Path | None, typer.Option(help="Golden set file.")] = None,
 ) -> None:
@@ -122,8 +144,11 @@ def eval_run(
     configure_tracing(settings.wandb)
     path = golden or settings.benchmark.golden_path
     questions = load_golden(path)[:limit]
+    chosen = parse_mode(mode) or mode_for_stage(stage, settings.assistant.mode)
+    name = stage or DEFAULT_STAGES[chosen]
+    console.print(f"[dim]Mode {chosen}, stage {name}[/]")
     for profile in (models or settings.llm.profile).split(","):
-        _run_profile(settings, profile.strip(), stage, path, questions)
+        _run_profile(settings, profile.strip(), chosen, name, path, questions)
 
 
 @eval_app.command("compare")
