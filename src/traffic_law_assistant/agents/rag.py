@@ -6,13 +6,12 @@ from time import perf_counter
 
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
-from qdrant_client import QdrantClient
 
 from traffic_law_assistant.agents.models import build_model, build_model_settings, build_output_spec
 from traffic_law_assistant.config import Settings
 from traffic_law_assistant.prompts.registry import load_prompt
 from traffic_law_assistant.retrieval.embeddings import build_embedder
-from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChunk, Retriever, uses_dense
+from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChunk, Retriever, qdrant_client, uses_dense
 from traffic_law_assistant.schemas import AssistantResponse, TokenUsage, TrafficAnswer
 
 PROMPT_NAME = "rag"
@@ -66,7 +65,7 @@ class RagAssistant:
             "sign_filter": settings.qdrant.sign_filter,
         }
         self.retriever = retriever or QdrantRetriever(
-            QdrantClient(url=settings.qdrant.url),
+            qdrant_client(settings.qdrant.url),
             self.collection,
             self.search_mode,
             build_embedder(settings) if uses_dense(self.search_mode) else None,

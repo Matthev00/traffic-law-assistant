@@ -5,7 +5,6 @@ from typing import Annotated, cast
 
 import typer
 import wandb
-from qdrant_client import QdrantClient
 from rich.console import Console
 from rich.table import Table
 
@@ -13,7 +12,13 @@ from traffic_law_assistant.benchmark.dataset import load_golden
 from traffic_law_assistant.benchmark.retrieval import RetrievalCase, is_hit, summarize_retrieval
 from traffic_law_assistant.config import SearchMode, get_settings
 from traffic_law_assistant.retrieval.embeddings import build_embedder
-from traffic_law_assistant.retrieval.index import QdrantRetriever, collection_name, load_chunks, uses_dense
+from traffic_law_assistant.retrieval.index import (
+    QdrantRetriever,
+    collection_name,
+    load_chunks,
+    qdrant_client,
+    uses_dense,
+)
 
 console = Console()
 
@@ -34,7 +39,7 @@ def main(
 ) -> None:
     """Search every golden question for each chunking and search mode and print a comparison table."""
     settings = get_settings()
-    client = QdrantClient(url=settings.qdrant.url)
+    client = qdrant_client(settings.qdrant.url)
     modes = [cast(SearchMode, mode.strip()) for mode in searches.split(",")]
     embedder = build_embedder(settings) if any(uses_dense(mode) for mode in modes) else None
     questions = load_golden(golden)

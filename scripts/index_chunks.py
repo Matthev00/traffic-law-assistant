@@ -4,12 +4,17 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from qdrant_client import QdrantClient
 from rich.console import Console
 
 from traffic_law_assistant.config import get_settings
 from traffic_law_assistant.retrieval.embeddings import build_embedder
-from traffic_law_assistant.retrieval.index import QdrantRetriever, build_collection, collection_name, load_chunks
+from traffic_law_assistant.retrieval.index import (
+    QdrantRetriever,
+    build_collection,
+    collection_name,
+    load_chunks,
+    qdrant_client,
+)
 
 console = Console()
 
@@ -24,7 +29,7 @@ def main(
 ) -> None:
     """Rebuild collections from `data/chunks/<chunking>.jsonl` and show the top results for a test query."""
     settings = get_settings()
-    client = QdrantClient(url=settings.qdrant.url)
+    client = qdrant_client(settings.qdrant.url)
     embedder = build_embedder(settings) if dense else None
     for chunking in (name.strip() for name in chunkings.split(",")):
         name = collection_name(chunking)

@@ -26,6 +26,7 @@ SPARSE_FOR_MODE: dict[SearchMode, str | None] = {
 }
 COLLECTION_PREFIX = "chunks_"
 HYBRID_CANDIDATES = 50
+QDRANT_TIMEOUT_S = 120
 SIGN_FIELD = "sign_codes"
 SIGN_ID = re.compile(r"#([A-Z]{1,2}-\d+[a-z]?)$")
 SIGN_IN_QUESTION = (
@@ -76,6 +77,11 @@ def chunk_sign_codes(source_ids: list[str]) -> list[str]:
     ['B-25']
     """
     return [match.group(1) for source_id in source_ids if (match := SIGN_ID.search(source_id))]
+
+
+def qdrant_client(url: str) -> QdrantClient:
+    """Return a Qdrant client that waits long enough when the machine is busy running the models."""
+    return QdrantClient(url=url, timeout=QDRANT_TIMEOUT_S)
 
 
 def uses_dense(mode: SearchMode) -> bool:
