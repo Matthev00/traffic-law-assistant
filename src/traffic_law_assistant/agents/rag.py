@@ -7,8 +7,8 @@ from time import perf_counter
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
-from traffic_law_assistant.agents.models import build_model, build_model_settings, build_output_spec
-from traffic_law_assistant.config import Settings
+from traffic_law_assistant.agents.models import OutputSpec, build_model, build_model_settings, build_output_spec
+from traffic_law_assistant.config import ModelProfile, Settings
 from traffic_law_assistant.prompts.registry import load_prompt
 from traffic_law_assistant.retrieval.embeddings import build_embedder
 from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChunk, Retriever, qdrant_client, uses_dense
@@ -75,11 +75,15 @@ class RagAssistant:
         )
         self._agent: Agent[None, TrafficAnswer] = Agent(
             model or build_model(self.profile, settings),
-            output_type=build_output_spec(self.profile),
+            output_type=self.output_spec(self.profile),
             instructions=prompt.text,
             model_settings=build_model_settings(self.profile, settings),
             retries={"output": settings.llm.output_retries},
         )
+
+    def output_spec(self, profile: ModelProfile) -> OutputSpec:
+        """Return how the structured answer is obtained; the profile decides by default."""
+        return build_output_spec(profile)
 
     async def answer(self, question: str) -> AssistantResponse:
         """Search, answer from the fragments and record the cost."""

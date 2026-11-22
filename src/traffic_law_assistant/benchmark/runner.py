@@ -44,6 +44,7 @@ def build_config(assistant: Assistant, settings: Settings, stage: str, golden_pa
     tools = getattr(assistant, "tool_names", None)
     if tools is not None:
         config["tools"] = tools
+        config["output_mode"] = getattr(assistant, "output_mode", assistant.profile.output_mode)
     return config
 
 

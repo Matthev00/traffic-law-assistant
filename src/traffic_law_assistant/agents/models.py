@@ -8,6 +8,7 @@ from traffic_law_assistant.config import ModelProfile, Settings
 from traffic_law_assistant.schemas import TrafficAnswer
 
 OUTPUT_TOOL_NAME = "final_result"
+OutputSpec = ToolOutput[TrafficAnswer] | NativeOutput[TrafficAnswer] | PromptedOutput[TrafficAnswer]
 
 
 def build_model(profile: ModelProfile, settings: Settings) -> OpenAIChatModel:
@@ -31,9 +32,7 @@ def build_model_settings(profile: ModelProfile, settings: Settings) -> OpenAICha
     return model_settings
 
 
-def build_output_spec(
-    profile: ModelProfile,
-) -> ToolOutput[TrafficAnswer] | NativeOutput[TrafficAnswer] | PromptedOutput[TrafficAnswer]:
+def build_output_spec(profile: ModelProfile) -> OutputSpec:
     """Select how structured output is obtained from a profile."""
     match profile.output_mode:
         case "tool":

@@ -1,9 +1,7 @@
 """Tests of the E3 assistant and of choosing the assistant for a stage, with a fake model and retriever."""
 
-import json
-
 import pytest
-from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from traffic_law_assistant.agents.factory import DEFAULT_STAGES, mode_for_stage
@@ -32,7 +30,7 @@ async def test_tool_assistant_takes_points_from_the_tool(settings) -> None:
             "points": result["points"],
             "citations": result["source_ids"],
         }
-        return ModelResponse(parts=[TextPart(json.dumps(payload))])
+        return ModelResponse(parts=[ToolCallPart("final_result", payload)])
 
     assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
 
@@ -42,6 +40,7 @@ async def test_tool_assistant_takes_points_from_the_tool(settings) -> None:
     assert "ewid#zal1.H09" in response.output.citations
     assert response.prompt.name == "rag_tools"
     assert {"speeding_penalty", "find_offenses", "offense_points"} <= set(offered)
+    assert assistant.output_mode == "tool"
     assert assistant.tool_names == ["speeding_penalty", "find_offenses", "offense_points"]
 
 
