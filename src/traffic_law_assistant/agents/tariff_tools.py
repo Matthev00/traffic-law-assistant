@@ -5,7 +5,7 @@ from typing import Any
 from pydantic import BaseModel
 from pydantic_ai import Agent
 
-from traffic_law_assistant.tariff.combine import CombinedPenalty, combine_offenses
+from traffic_law_assistant.tariff.combine import CombinedPenalty, combine_offenses, fine_range
 from traffic_law_assistant.tariff.offenses import search_offenses
 from traffic_law_assistant.tariff.speeding import Area, SpeedingPenalty, calculate_speeding
 
@@ -17,6 +17,7 @@ class OffenseMatch(BaseModel):
     description: str
     points: int | None
     fine_pln: int | None
+    fine_range_pln: list[int] | None
 
 
 def speeding_penalty(
@@ -49,7 +50,11 @@ def find_offenses(description: str) -> list[OffenseMatch]:
     """
     return [
         OffenseMatch(
-            code=offense.code, description=offense.description, points=offense.points, fine_pln=offense.fine_pln
+            code=offense.code,
+            description=offense.description,
+            points=offense.points,
+            fine_pln=offense.fine_pln,
+            fine_range_pln=fine_range(offense),
         )
         for offense in search_offenses(description)
     ]

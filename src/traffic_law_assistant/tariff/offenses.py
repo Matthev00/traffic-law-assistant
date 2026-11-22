@@ -11,7 +11,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from traffic_law_assistant.retrieval.polish import polish_lemma
-from traffic_law_assistant.tariff.fines import OFFENSE_FINES
+from traffic_law_assistant.tariff.fines import fine_for
 
 CATALOG_PATH = Path(__file__).with_name("offenses_ewid.json")
 CODE_PATTERN = re.compile(r"^([A-K])0?(\d{1,2})$")
@@ -46,9 +46,12 @@ class Offense(BaseModel):
     description: str
     points: int | None = Field(description="Penalty points; None when the code takes the points of another code.")
     points_from: list[str] = Field(default_factory=list, description="Codes whose points this code takes.")
-    fine_pln: int | None = None
+    fine_pln: int | None = Field(default=None, description="Mandate fine when the tariff gives one amount.")
+    fine_min_pln: int | None = None
+    fine_max_pln: int | None = None
     repeat_fine_pln: int | None = None
     fine_basis: str | None = None
+    fine_source_id: str | None = None
 
     @property
     def source_id(self) -> str:
@@ -72,9 +75,16 @@ def load_catalog(path: Path = CATALOG_PATH) -> dict[str, Offense]:
     """Read the catalog built by `scripts/build_offense_catalog.py` and attach the fines."""
     catalog: dict[str, Offense] = {}
     for row in json.loads(path.read_text(encoding="utf-8")):
-        fine = OFFENSE_FINES.get(row["code"])
+        fine = fine_for(row["code"])
         if fine is not None:
-            row |= {"fine_pln": fine.fine_pln, "repeat_fine_pln": fine.repeat_fine_pln, "fine_basis": fine.basis}
+            row |= {
+                "fine_pln": fine.fine_pln,
+                "fine_min_pln": fine.fine_min_pln,
+                "fine_max_pln": fine.fine_max_pln,
+                "repeat_fine_pln": fine.repeat_fine_pln,
+                "fine_basis": fine.basis,
+                "fine_source_id": fine.source_id,
+            }
         catalog[row["code"]] = Offense.model_validate(row)
     return catalog
 

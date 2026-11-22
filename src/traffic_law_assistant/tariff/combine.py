@@ -28,7 +28,9 @@ class CountedOffense(BaseModel):
     counted: bool
     rule: str | None
     fine_pln: int | None
+    fine_range_pln: list[int] | None
     source_id: str
+    fine_source_id: str | None
 
 
 class CombinedPenalty(BaseModel):
@@ -117,7 +119,9 @@ def combine_offenses(
             counted=code not in dropped,
             rule=dropped.get(code),
             fine_pln=offense.repeat_fine_pln if repeat_offense else offense.fine_pln,
+            fine_range_pln=fine_range(offense),
             source_id=offense.source_id,
+            fine_source_id=offense.fine_source_id,
         )
         for code, offense in offenses.items()
     ]
@@ -136,9 +140,18 @@ def combine_offenses(
         license_withdrawal_possible=points_already + total > limit,
         rules_applied=sorted(set(dropped.values())),
         source_ids=sorted(
-            {row.source_id for row in rows} | {f"ewid#par3.{rule_id(rule)}" for rule in dropped.values()}
+            {row.source_id for row in rows}
+            | {row.fine_source_id for row in rows if row.fine_source_id}
+            | {f"ewid#par3.{rule_id(rule)}" for rule in dropped.values()}
         ),
     )
+
+
+def fine_range(offense: Offense) -> list[int] | None:
+    """Return [min, max] when the tariff lets the officer choose the amount."""
+    if offense.fine_min_pln is None or offense.fine_max_pln is None or offense.fine_min_pln == offense.fine_max_pln:
+        return None
+    return [offense.fine_min_pln, offense.fine_max_pln]
 
 
 def fine_note(rows: list[CountedOffense]) -> str | None:
@@ -147,8 +160,11 @@ def fine_note(rows: list[CountedOffense]) -> str | None:
         return None
     if len(rows) > 1:
         return "Several offenses in one act: the officer sets one fine; the amounts of each offense are listed."
+    if rows[0].fine_range_pln is not None:
+        low, high = rows[0].fine_range_pln
+        return f"The tariff gives a range of {low}-{high} PLN; the officer chooses the amount."
     if rows[0].fine_pln is None:
-        return "The fine for this code is not in the tariff table of the tool."
+        return "The tariff has no fixed mandate fine for this code; it may depend on another offense or a court."
     return None
 
 
