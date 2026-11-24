@@ -1,10 +1,13 @@
 """Data contracts shared by assistants, the API and the benchmark."""
 
+import re
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 DISCLAIMER = "This answer is informational and is not legal advice."
+EMPTY_NUMBERS = frozenset({"", "none", "null", "brak", "-", "n/a"})
+NUMBER_WITH_UNIT = re.compile(r"(\d[\d ]*)\s*(?:zł|zl|pln|pkt|punkt\w*)?")
 
 
 class AnswerStatus(StrEnum):
@@ -26,6 +29,23 @@ class TrafficAnswer(BaseModel):
     )
     fine_pln: int | None = Field(default=None, description="A single fine amount in PLN, if the question asks for it")
     citations: list[str] = Field(default_factory=list, description="Legal bases used in the answer")
+
+    @field_validator("points", "fine_pln", mode="before")
+    @classmethod
+    def read_number(cls, value: object) -> object:
+        """Accept a missing number written as text and a number written with its unit.
+
+        >>> answer = TrafficAnswer(status="answered", answer="10 pkt", points="10 pkt", fine_pln="")
+        >>> answer.points, answer.fine_pln
+        (10, None)
+        """
+        if not isinstance(value, str):
+            return value
+        text = value.strip().casefold()
+        if text in EMPTY_NUMBERS:
+            return None
+        match = NUMBER_WITH_UNIT.fullmatch(text)
+        return int(match.group(1).replace(" ", "")) if match else value
 
 
 class PromptRef(BaseModel):

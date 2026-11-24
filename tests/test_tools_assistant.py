@@ -2,7 +2,7 @@
 
 import pytest
 from pydantic_ai.exceptions import ModelHTTPError
-from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from traffic_law_assistant.agents.factory import DEFAULT_STAGES, mode_for_stage
@@ -74,7 +74,7 @@ async def test_server_error_is_retried_with_another_seed(settings) -> None:
 
     assert response.output.answer == "50 km/h"
     assert seeds == [42, 43]
-    assert assistant.run_limits == {"request_limit": 8, "server_error_retries": 2}
+    assert assistant.run_limits == {"request_limit": 8, "server_error_retries": 2, "text_fallback": True}
 
 
 @pytest.mark.anyio
@@ -90,3 +90,31 @@ async def test_client_errors_are_not_retried(settings) -> None:
     with pytest.raises(ModelHTTPError):
         await assistant.answer("Jaki limit w mieście?")
     assert len(calls) == 1
+
+
+@pytest.mark.anyio
+async def test_answer_tool_reads_an_empty_fine_and_points_with_a_unit(settings) -> None:
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        payload = {"status": "answered", "answer": "10 punktów", "points": "10 pkt", "fine_pln": ""}
+        return ModelResponse(parts=[ToolCallPart("final_result", payload)])
+
+    assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
+
+    response = await assistant.answer("Wiozłem dwoje dzieci bez fotelików. Ile punktów?")
+
+    assert (response.output.points, response.output.fine_pln) == (10, None)
+    assert response.usage.requests == 1
+
+
+@pytest.mark.anyio
+async def test_plain_text_becomes_the_answer_when_the_tool_is_never_used(settings) -> None:
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        return ModelResponse(parts=[TextPart("Nie wolno przecinać linii podwójnej ciągłej (zsd#par86.ust5).")])
+
+    assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
+
+    response = await assistant.answer("Czy wolno przeciąć podwójną ciągłą?")
+
+    assert response.output.answer.startswith("Nie wolno")
+    assert response.output.citations == ["zsd#par86.ust5"]
+    assert response.usage.requests == settings.llm.output_retries + 1

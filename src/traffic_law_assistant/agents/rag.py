@@ -2,10 +2,12 @@
 
 import asyncio
 from collections.abc import Sequence
+from dataclasses import dataclass
 from time import perf_counter
 
-from pydantic_ai import Agent, AgentRunResult
+from pydantic_ai import Agent
 from pydantic_ai.models import Model
+from pydantic_ai.usage import RunUsage
 
 from traffic_law_assistant.agents.models import OutputSpec, build_model, build_model_settings, build_output_spec
 from traffic_law_assistant.config import ModelProfile, Settings
@@ -16,6 +18,19 @@ from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChun
 from traffic_law_assistant.schemas import AssistantResponse, TokenUsage, TrafficAnswer
 
 PROMPT_NAME = "rag"
+
+
+@dataclass(frozen=True)
+class AgentAnswer:
+    """Answer of one model run with its token usage."""
+
+    output: TrafficAnswer
+    usage: TokenUsage
+
+
+def token_usage(usage: RunUsage) -> TokenUsage:
+    """Copy the token counts of a run."""
+    return TokenUsage(input_tokens=usage.input_tokens, output_tokens=usage.output_tokens, requests=usage.requests)
 
 
 def format_context(question: str, chunks: Sequence[RetrievedChunk]) -> str:
@@ -97,23 +112,19 @@ class RagAssistant:
         """Return how the structured answer is obtained; the profile decides by default."""
         return build_output_spec(profile)
 
-    async def run_agent(self, prompt: str) -> AgentRunResult[TrafficAnswer]:
+    async def run_agent(self, prompt: str) -> AgentAnswer:
         """Ask the model once."""
-        return await self._agent.run(prompt)
+        result = await self._agent.run(prompt)
+        return AgentAnswer(result.output, token_usage(result.usage))
 
     async def answer(self, question: str) -> AssistantResponse:
         """Search, answer from the fragments and record the cost."""
         started = perf_counter()
         chunks = await asyncio.to_thread(self.retriever.search, question, self.top_k)
         result = await self.run_agent(format_context(question, chunks))
-        usage = result.usage
         return AssistantResponse(
             output=result.output,
-            usage=TokenUsage(
-                input_tokens=usage.input_tokens,
-                output_tokens=usage.output_tokens,
-                requests=usage.requests,
-            ),
+            usage=result.usage,
             latency_s=perf_counter() - started,
             model_profile=self.profile_name,
             prompt=self.prompt_ref,
