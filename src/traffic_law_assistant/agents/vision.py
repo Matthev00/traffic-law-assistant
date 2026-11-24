@@ -12,6 +12,7 @@ from pydantic_ai.models import Model
 from traffic_law_assistant.agents.models import build_model, build_model_settings
 from traffic_law_assistant.config import Settings
 from traffic_law_assistant.prompts.registry import load_prompt
+from traffic_law_assistant.signs.catalog import search_signs
 
 PROMPT_NAME = "vision"
 SIGN_CODE = re.compile(r"^([A-Za-z])\s*-?\s*(\d{1,2})\s*([a-zA-Z]?)$")
@@ -23,6 +24,7 @@ class SignReading(BaseModel):
 
     code: str | None = Field(description="Sign code such as B-25, or empty when no sign can be recognized.")
     description: str = Field(description="Short description of the sign: shape, colour, symbol, number.")
+    meaning: str = Field(default="", description="What the sign tells the driver, in a few Polish words.")
     confidence: Literal["high", "low"] = "low"
 
 
@@ -54,6 +56,11 @@ def question_with_sign(question: str, reading: SignReading) -> str:
     if code is None:
         return f"{question}\n(Na zdjęciu nie udało się rozpoznać znaku. Opis: {reading.description})"
     return f"{question}\n(Na zdjęciu jest znak {code}: {reading.description})"
+
+
+def sign_from_description(reading: SignReading, limit: int = 3) -> list[str]:
+    """Return the codes whose catalog entries best match what the model wrote about the sign, best first."""
+    return [sign.code for sign in search_signs(f"{reading.description} {reading.meaning}", limit)]
 
 
 def media_type(path: Path) -> str:

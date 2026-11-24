@@ -102,6 +102,7 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `BENCHMARK_RESULTS_DIR` | `benchmark/results` | Wyniki JSON |
 | `PROMPT_VERSION` | ostatnia wersja | Wersja promptu, np. `v1` |
 | `ASSISTANT_MODE` | `e3` | Wariant asystenta: `e1` sam model, `e2` z RAG, `e3` z RAG i narzędziami taryfikatora |
+| `ASSISTANT_SIGN_TOOL` | `false` | `true`: w `e3` model dostaje też `find_sign`, które zamienia opis znaku słowami na jego kod |
 
 Klucz W&B zapisuje `wandb login`, więc nie ma go w ustawieniach projektu.
 

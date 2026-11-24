@@ -11,6 +11,7 @@ from pydantic_ai.usage import UsageLimits
 
 from traffic_law_assistant.agents.models import OUTPUT_TOOL_NAME, OutputSpec
 from traffic_law_assistant.agents.rag import AgentAnswer, RagAssistant, token_usage
+from traffic_law_assistant.agents.sign_tools import SIGN_TOOL_NAME, register_sign_tool
 from traffic_law_assistant.agents.tariff_tools import TOOL_NAMES, register_tariff_tools
 from traffic_law_assistant.config import ModelProfile, Settings
 from traffic_law_assistant.retrieval.index import Retriever
@@ -68,6 +69,9 @@ class ToolAssistant(RagAssistant):
         super().__init__(settings, profile_name, model, retriever)
         register_tariff_tools(self._agent)
         self.tool_names = list(TOOL_NAMES)
+        if settings.assistant.sign_tool:
+            register_sign_tool(self._agent)
+            self.tool_names.append(SIGN_TOOL_NAME)
         self.seed = settings.llm.seed
         self.run_limits = {
             "request_limit": REQUEST_LIMIT,

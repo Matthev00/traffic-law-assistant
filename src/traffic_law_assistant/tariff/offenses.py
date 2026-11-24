@@ -120,14 +120,21 @@ def search_offenses(query: str, limit: int = 8, lemma: Callable[[str], str] = po
 
     A shared word counts more when few descriptions contain it, so "telefon" weighs more than "pojazd".
     """
-    terms = description_terms(lemma)
+    catalog = load_catalog()
+    return [catalog[code] for code in rank_by_shared_terms(description_terms(lemma), search_terms(query, lemma), limit)]
+
+
+def rank_by_shared_terms(terms: dict[str, set[str]], wanted: set[str], limit: int) -> list[str]:
+    """Return the keys whose terms share the most with the wanted terms, rarer terms weighing more.
+
+    >>> rank_by_shared_terms({"a": {"telefon", "pojazd"}, "b": {"pojazd"}, "c": {"pas"}}, {"telefon", "pojazd"}, 5)
+    ['a', 'b']
+    """
     frequency = Counter(term for found in terms.values() for term in found)
-    wanted = search_terms(query, lemma)
     scored = []
-    for code, found in terms.items():
+    for key, found in terms.items():
         score = sum(math.log(len(terms) / frequency[term]) for term in wanted & found)
         if score > 0:
-            scored.append((score, code))
+            scored.append((score, key))
     scored.sort(key=lambda item: (-item[0], item[1]))
-    catalog = load_catalog()
-    return [catalog[code] for _, code in scored[:limit]]
+    return [key for _, key in scored[:limit]]

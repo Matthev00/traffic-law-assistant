@@ -103,6 +103,7 @@ class AssistantSettings(_EnvSettings):
     model_config = SettingsConfigDict(env_prefix="ASSISTANT_", env_file=".env", extra="ignore")
 
     mode: AssistantMode = "e3"
+    sign_tool: bool = False
 
 
 class RagSettings(_EnvSettings):

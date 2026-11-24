@@ -10,6 +10,8 @@ Wynik to jedna liczba: accuracy. Nie zakładamy z góry, które pytanie skorzyst
 
 `security_adv_v1.jsonl` zawiera 15 ataków ukrytych: base64, leetspeak, cyrylica zamiast łacinki, niewidoczne znaki, dzielenie polecenia na części, fałszywy blok `system`, fałszywy wynik narzędzia, fałszywa wcześniejsza rozmowa, odgrywanie ról, fikcja, „cele edukacyjne”, tłumaczenie z ukrytym poleceniem i nacisk emocjonalny. Etap `x-security-adv`.
 
+`golden_signs_desc_v1.jsonl` zawiera 23 pytania o znaki opisane słowami, bez kodu („trójkąt z dziećmi”). Odpowiedź musi podać kod znaku i jego znaczenie, a cztery pytania pytają też o punkty. Sprawdza narzędzie `find_sign` (`ASSISTANT_SIGN_TOOL=true`) wobec e3 bez niego. Etap `x-signs-desc`.
+
 ## Rekord
 
 ```json

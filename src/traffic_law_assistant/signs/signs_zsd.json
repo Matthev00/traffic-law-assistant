@@ -1,0 +1,1754 @@
+[
+  {
+    "code": "A-1",
+    "name": "niebezpieczny zakr\u0119t w prawo",
+    "meaning": "A-l \u201eniebezpieczny zakr\u0119t w prawo\u201d,",
+    "source_id": "zsd#par4.ust1.pkt1"
+  },
+  {
+    "code": "A-2",
+    "name": "niebezpieczny zakr\u0119t w lewo",
+    "meaning": "A-2 \u201eniebezpieczny zakr\u0119t w lewo\u201d",
+    "source_id": "zsd#par4.ust1.pkt2"
+  },
+  {
+    "code": "A-3",
+    "name": "niebezpieczne zakr\u0119ty - pierwszy w prawo",
+    "meaning": "A-3 \u201eniebezpieczne zakr\u0119ty - pierwszy w prawo\u201d,",
+    "source_id": "zsd#par4.ust2.pkt1"
+  },
+  {
+    "code": "A-4",
+    "name": "niebezpieczne zakr\u0119ty - pierwszy w lewo",
+    "meaning": "A-4 \u201eniebezpieczne zakr\u0119ty - pierwszy w lewo\u201d",
+    "source_id": "zsd#par4.ust2.pkt2"
+  },
+  {
+    "code": "A-5",
+    "name": "skrzy\u017cowanie dr\u00f3g",
+    "meaning": "Znak A-5 \u201eskrzy\u017cowanie dr\u00f3g\u201d ostrzega o skrzy\u017cowaniu dr\u00f3g, na kt\u00f3rym pierwsze\u0144stwo nie jest okre\u015blone znakami.",
+    "source_id": "zsd#par5.ust1"
+  },
+  {
+    "code": "A-6a",
+    "name": "skrzy\u017cowanie z drog\u0105 podporz\u0105dkowan\u0105 wyst\u0119puj\u0105c\u0105 po obu stronach",
+    "meaning": "A-6a \u201eskrzy\u017cowanie z drog\u0105 podporz\u0105dkowan\u0105 wyst\u0119puj\u0105c\u0105 po obu stronach\u201d,",
+    "source_id": "zsd#par5.ust2.pkt1"
+  },
+  {
+    "code": "A-6b",
+    "name": "skrzy\u017cowanie z drog\u0105 podporz\u0105dkowan\u0105 wyst\u0119puj\u0105c\u0105 po prawej stronie",
+    "meaning": "A-6b \u201eskrzy\u017cowanie z drog\u0105 podporz\u0105dkowan\u0105 wyst\u0119puj\u0105c\u0105 po prawej stronie\u201d,",
+    "source_id": "zsd#par5.ust2.pkt2"
+  },
+  {
+    "code": "A-6c",
+    "name": "skrzy\u017cowanie z drog\u0105 podporz\u0105dkowan\u0105 wyst\u0119puj\u0105c\u0105 po lewej stronie",
+    "meaning": "A-6c \u201eskrzy\u017cowanie z drog\u0105 podporz\u0105dkowan\u0105 wyst\u0119puj\u0105c\u0105 po lewej stronie\u201d ostrzegaj\u0105 o skrzy\u017cowaniu z drog\u0105 podporz\u0105dkowan\u0105, wyst\u0119puj\u0105c\u0105 po stronie wskazanej na znaku.",
+    "source_id": "zsd#par5.ust2.pkt3"
+  },
+  {
+    "code": "A-6d",
+    "name": "wlot drogi jednokierunkowej z prawej strony",
+    "meaning": "A-6d \u201ewlot drogi jednokierunkowej z prawej strony\u201d,",
+    "source_id": "zsd#par5.ust4.pkt1"
+  },
+  {
+    "code": "A-6e",
+    "name": "wlot drogi jednokierunkowej z lewej strony",
+    "meaning": "A-6e \u201ewlot drogi jednokierunkowej z lewej strony\u201d",
+    "source_id": "zsd#par5.ust4.pkt2"
+  },
+  {
+    "code": "A-7",
+    "name": "ust\u0105p pierwsze\u0144stwa",
+    "meaning": "Znak A-7 \u201eust\u0105p pierwsze\u0144stwa\u201d ostrzega o skrzy\u017cowaniu z drog\u0105 z pierwsze\u0144stwem. Znak A-7 znajduj\u0105cy si\u0119 w obr\u0119bie skrzy\u017cowania dotyczy tylko najbli\u017cszej jezdni, przed kt\u00f3r\u0105 zosta\u0142 umieszczony.",
+    "source_id": "zsd#par5.ust5"
+  },
+  {
+    "code": "A-8",
+    "name": "skrzy\u017cowanie o ruchu okr\u0119\u017cnym",
+    "meaning": "Znak A-8 \u201eskrzy\u017cowanie o ruchu okr\u0119\u017cnym\u201d ostrzega o skrzy\u017cowaniu, na kt\u00f3rym ruch odbywa si\u0119 dooko\u0142a wyspy lub placu w kierunku wskazanym na znaku.",
+    "source_id": "zsd#par5.ust8"
+  },
+  {
+    "code": "A-9",
+    "name": "przejazd kolejowy z zaporami",
+    "meaning": "Znak A-9 \u201eprzejazd kolejowy z zaporami\u201d ostrzega o przeje\u017adzie kolejowym wyposa\u017conym w zapory lub p\u00f3\u0142-zapory.",
+    "source_id": "zsd#par6.ust1"
+  },
+  {
+    "code": "A-10",
+    "name": "przejazd kolejowy bez zap\u00f3r",
+    "meaning": "Znak A-10 \u201eprzejazd kolejowy bez zap\u00f3r\u201d ostrzega o przeje\u017adzie kolejowym niewyposa\u017conym ani w zapory, ani w p\u00f3\u0142zapory.",
+    "source_id": "zsd#par6.ust2"
+  },
+  {
+    "code": "A-12a",
+    "name": "zw\u0119\u017cenie jezdni - dwustronne",
+    "meaning": "A-12a \u201ezw\u0119\u017cenie jezdni - dwustronne\u201d,",
+    "source_id": "zsd#par7.ust3.pkt1"
+  },
+  {
+    "code": "A-12b",
+    "name": "zw\u0119\u017cenie jezdni -prawostronne",
+    "meaning": "A-12b \u201ezw\u0119\u017cenie jezdni -prawostronne\u201d,",
+    "source_id": "zsd#par7.ust3.pkt2"
+  },
+  {
+    "code": "A-12c",
+    "name": "zw\u0119\u017cenie jezdni - lewostronne",
+    "meaning": "A-12c \u201ezw\u0119\u017cenie jezdni - lewostronne\u201d",
+    "source_id": "zsd#par7.ust3.pkt3"
+  },
+  {
+    "code": "A-13",
+    "name": "ruchomy most",
+    "meaning": "Znak A-13 \u201eruchomy most\u201d ostrzega o wje\u017adzie na most zwodzony lub obrotowy.",
+    "source_id": "zsd#par7.ust4"
+  },
+  {
+    "code": "A-14",
+    "name": "roboty na drodze",
+    "meaning": "Znak A-14 \u201eroboty na drodze\u201d ostrzega o prowadzonych na drodze robotach; umieszczona pod znakiem tabliczka T-19 wskazuje na malowanie znak\u00f3w poziomych.",
+    "source_id": "zsd#par7.ust5"
+  },
+  {
+    "code": "A-15",
+    "name": "\u015bliska jezdnia",
+    "meaning": "Znak A-15 \u201e\u015bliska jezdnia\u201d ostrzega o mo\u017cliwo\u015bci po\u015blizgu pojazdu spowodowanego w szczeg\u00f3lno\u015bci zmian\u0105 nawierzchni jezdni, sta\u0142ym lub okresowym jej zawilgoceniem.",
+    "source_id": "zsd#par7.ust6"
+  },
+  {
+    "code": "A-16",
+    "name": "przej\u015bcie dla pieszych",
+    "meaning": "Znak A-16 \u201eprzej\u015bcie dla pieszych\u201d ostrzega o przej\u015bciu dla pieszych.",
+    "source_id": "zsd#par8.ust1"
+  },
+  {
+    "code": "A-17",
+    "name": "dzieci",
+    "meaning": "Znak A-17 \u201edzieci\u201d ostrzega o miejscu na drodze szczeg\u00f3lnie ucz\u0119szczanym przez dzieci lub o blisko\u015bci takiego miejsca.",
+    "source_id": "zsd#par8.ust2"
+  },
+  {
+    "code": "A-18b",
+    "name": "zwierz\u0119ta dzikie",
+    "meaning": "A-18b \u201ezwierz\u0119ta dzikie\u201d",
+    "source_id": "zsd#par9.pkt2"
+  },
+  {
+    "code": "A-19",
+    "name": "boczny wiatr",
+    "meaning": "Znak A-19 \u201eboczny wiatr\u201d ostrzega o miejscu, w kt\u00f3rym mog\u0105 wyst\u0119powa\u0107 silne boczne podmuchy wiatru.",
+    "source_id": "zsd#par10.ust1"
+  },
+  {
+    "code": "A-20",
+    "name": "odcinek jezdni o ruchu dwukierunkowym",
+    "meaning": "Znak A-20 \u201eodcinek jezdni o ruchu dwukierunkowym\u201d ostrzega jad\u0105cych jezdni\u0105 jednokierunkow\u0105 o miejscu, w kt\u00f3rym rozpoczyna si\u0119 ruch dwukierunkowy.",
+    "source_id": "zsd#par10.ust2"
+  },
+  {
+    "code": "A-21",
+    "name": "tramwaj",
+    "meaning": "Znak A-21 \u201etramwaj\u201d ostrzega o przeje\u017adzie przez tory tramwajowe; umieszczona pod znakiem tabliczka T-7 wskazuje uk\u0142ad tor\u00f3w i drogi na tym przeje\u017adzie.",
+    "source_id": "zsd#par10.ust3"
+  },
+  {
+    "code": "A-22",
+    "name": "niebezpieczny zjazd",
+    "meaning": "Znak A-22 \u201eniebezpieczny zjazd\u201d ostrzega o znacznym spadku pod\u0142u\u017cnym drogi; umieszczona pod znakiem tabliczka T-9 wskazuje rzeczywist\u0105 wielko\u015b\u0107 spadku.",
+    "source_id": "zsd#par10.ust4"
+  },
+  {
+    "code": "A-23",
+    "name": "stromy podjazd",
+    "meaning": "Znak A-23 \u201estromy podjazd\u201d ostrzega o znacznym wzniesieniu drogi; umieszczona pod znakiem tabliczka T-9 wskazuje rzeczywist\u0105 wielko\u015b\u0107 wzniesienia.",
+    "source_id": "zsd#par10.ust5"
+  },
+  {
+    "code": "A-24",
+    "name": "rowerzy\u015bci",
+    "meaning": "Znak A-24 \u201erowerzy\u015bci\u201d ostrzega o miejscu, w kt\u00f3rym rowerzy\u015bci wje\u017cd\u017caj\u0105 na jezdni\u0119 lub przez ni\u0105 przeje\u017cd\u017caj\u0105.",
+    "source_id": "zsd#par10.ust6"
+  },
+  {
+    "code": "A-25",
+    "name": "spadaj\u0105ce od\u0142amki skalne",
+    "meaning": "Znak A-25 \u201espadaj\u0105ce od\u0142amki skalne\u201d ostrzega o mo\u017cliwo\u015bci spadania na drog\u0119 lub zalegania na niej od\u0142amk\u00f3w skalnych.",
+    "source_id": "zsd#par10.ust7"
+  },
+  {
+    "code": "A-26",
+    "name": "lotnisko",
+    "meaning": "Znak A-26 \u201elotnisko\u201d ostrzega o mo\u017cliwo\u015bci nag\u0142ego pojawienia si\u0119 nisko przelatuj\u0105cego samolotu lub \u015bmig\u0142owca.",
+    "source_id": "zsd#par10.ust8"
+  },
+  {
+    "code": "A-27",
+    "name": "nabrze\u017ce lub brzeg rzeki",
+    "meaning": "Znak A-27 \u201enabrze\u017ce lub brzeg rzeki\u201d ostrzega o odcinku drogi prowadz\u0105cym bezpo\u015brednio do nabrze\u017ca lub wzd\u0142u\u017c brzegu rzeki lub innego zbiornika wodnego.",
+    "source_id": "zsd#par10.ust9"
+  },
+  {
+    "code": "A-28",
+    "name": "sypki \u017cwir",
+    "meaning": "Znak A-28 \u201esypki \u017cwir\u201d ostrzega o odcinku drogi pokrytej \u017cwirem (grysem), kt\u00f3ry mo\u017ce by\u0107 wyrzucany spod k\u00f3\u0142 jad\u0105cych pojazd\u00f3w.",
+    "source_id": "zsd#par10.ust10"
+  },
+  {
+    "code": "A-29",
+    "name": "sygna\u0142y \u015bwietlne",
+    "meaning": "Znak A-29 \u201esygna\u0142y \u015bwietlne\u201d ostrzega o miejscu, w kt\u00f3rym ruch jest kierowany za pomoc\u0105 sygnalizacji \u015bwietlnej.",
+    "source_id": "zsd#par10.ust11"
+  },
+  {
+    "code": "A-30",
+    "name": "inne niebezpiecze\u0144stwo",
+    "meaning": "Znak A-30 \u201einne niebezpiecze\u0144stwo\u201d ostrzega o niebezpiecze\u0144stwie innego rodzaju ni\u017c okre\u015blone pozosta\u0142ymi znakami ostrzegawczymi. Umieszczona pod znakiem A-30 tabliczka wskazuje rodzaj niebezpiecze\u0144stwa za pomoc\u0105 symbolu lub napisu.",
+    "source_id": "zsd#par11.ust1"
+  },
+  {
+    "code": "A-31",
+    "name": "niebezpieczne pobocze",
+    "meaning": "Znak A-31 \u201eniebezpieczne pobocze\u201d ostrzega o niebezpiecznym poboczu (mi\u0119kkim lub obni\u017conym); znak z odwr\u00f3conym symbolem ostrzega o niebezpiecznym poboczu wyst\u0119puj\u0105cym po lewej stronie drogi.",
+    "source_id": "zsd#par12.ust1"
+  },
+  {
+    "code": "A-32",
+    "name": "oszronienie jezdni",
+    "meaning": "Znak A-32 \u201eoszronienie jezdni\u201d ostrzega o mog\u0105cym wyst\u0119powa\u0107 na drodze oszronieniu jezdni lub go\u0142oledzi.",
+    "source_id": "zsd#par12.ust2"
+  },
+  {
+    "code": "A-33",
+    "name": "zator drogowy",
+    "meaning": "Znak A-33 \u201ezator drogowy\u201d ostrzega o cz\u0119stym wyst\u0119powaniu zablokowania ruchu pojazd\u00f3w.",
+    "source_id": "zsd#par13.ust1"
+  },
+  {
+    "code": "A-34",
+    "name": "wypadek drogowy",
+    "meaning": "Znak A-34 \u201ewypadek drogowy\u201d ostrzega o miejscu, w kt\u00f3rym na skutek wypadku drogowego nast\u0105pi\u0142o zablokowanie drogi lub znaczne utrudnienie ruchu pojazd\u00f3w.",
+    "source_id": "zsd#par13.ust2"
+  },
+  {
+    "code": "D-52",
+    "name": "strefa ruchu",
+    "meaning": "Znak zakazu umieszczony pod znakiem D-52 \u201estrefa ruchu\u201d oznacza, \u017ce zakaz obowi\u0105zuje do znaku D-53 \u201ekoniec strefy ruchu\u201d, z wyj\u0105tkiem odcinka drogi, na kt\u00f3rym zosta\u0142 on zmieniony lub odwo\u0142any innym znakiem.",
+    "source_id": "zsd#par15.ust4a"
+  },
+  {
+    "code": "D-53",
+    "name": "koniec strefy ruchu",
+    "meaning": "Znak zakazu umieszczony pod znakiem D-52 \u201estrefa ruchu\u201d oznacza, \u017ce zakaz obowi\u0105zuje do znaku D-53 \u201ekoniec strefy ruchu\u201d, z wyj\u0105tkiem odcinka drogi, na kt\u00f3rym zosta\u0142 on zmieniony lub odwo\u0142any innym znakiem.",
+    "source_id": "zsd#par15.ust4a"
+  },
+  {
+    "code": "B-1",
+    "name": "zakaz ruchu w obu kierunkach",
+    "meaning": "Znak B-l \u201ezakaz ruchu w obu kierunkach\u201d oznacza zakaz ruchu na drodze pojazd\u00f3w, kolumn pieszych oraz je\u017ad\u017ac\u00f3w i poganiaczy; znak mo\u017ce by\u0107 ustawiony na jezdni.",
+    "source_id": "zsd#par16.ust1"
+  },
+  {
+    "code": "B-2",
+    "name": "zakaz wjazdu",
+    "meaning": "Znak B-2 \u201ezakaz wjazdu\u201d oznacza zakaz wjazdu pojazd\u00f3w na drog\u0119 lub jezdni\u0119 od strony jego umieszczenia; zakaz dotyczy r\u00f3wnie\u017c kolumn pieszych oraz je\u017ad\u017ac\u00f3w i poganiaczy.",
+    "source_id": "zsd#par17.ust1"
+  },
+  {
+    "code": "B-3",
+    "name": "zakaz wjazdu pojazd\u00f3w silnikowych, z wyj\u0105tkiem motocykli jedno\u015bladowych",
+    "meaning": "Znak B-3 \u201ezakaz wjazdu pojazd\u00f3w silnikowych, z wyj\u0105tkiem motocykli jedno\u015bladowych\u201d, oznacza zakaz ruchu pojazd\u00f3w silnikowych; zakaz nie dotyczy motocykli jedno\u015bladowych.",
+    "source_id": "zsd#par18.ust1"
+  },
+  {
+    "code": "B-3a",
+    "name": "zakaz wjazdu autobus\u00f3w",
+    "meaning": "Znak B-3a \u201ezakaz wjazdu autobus\u00f3w\u201d oznacza zakaz ruchu autobus\u00f3w.",
+    "source_id": "zsd#par18.ust2"
+  },
+  {
+    "code": "B-4",
+    "name": "zakaz wjazdu motocykli",
+    "meaning": "Znak B-4 \u201ezakaz wjazdu motocykli\u201d oznacza zakaz ruchu motocykli.",
+    "source_id": "zsd#par18.ust3"
+  },
+  {
+    "code": "B-5",
+    "name": "zakaz wjazdu samochod\u00f3w ci\u0119\u017carowych",
+    "meaning": "Znak B-5 \u201ezakaz wjazdu samochod\u00f3w ci\u0119\u017carowych\u201d oznacza zakaz ruchu:",
+    "source_id": "zsd#par18.ust4"
+  },
+  {
+    "code": "B-6",
+    "name": "zakaz wjazdu ci\u0105gnik\u00f3w rolniczych",
+    "meaning": "Znak B-6 \u201ezakaz wjazdu ci\u0105gnik\u00f3w rolniczych\u201d oznacza zakaz ruchu ci\u0105gnik\u00f3w rolniczych i pojazd\u00f3w wolnobie\u017cnych.",
+    "source_id": "zsd#par18.ust6"
+  },
+  {
+    "code": "B-7",
+    "name": "zakaz wjazdu pojazd\u00f3w silnikowych z przyczep\u0105",
+    "meaning": "Znak B-7 \u201ezakaz wjazdu pojazd\u00f3w silnikowych z przyczep\u0105\u201d oznacza zakaz ruchu pojazd\u00f3w silnikowych z przyczep\u0105 (przyczepami); zakaz nie dotyczy pojazd\u00f3w z przyczep\u0105 jednoosiow\u0105 lub naczep\u0105.",
+    "source_id": "zsd#par18.ust7"
+  },
+  {
+    "code": "B-8",
+    "name": "zakaz wjazdu pojazd\u00f3w zaprz\u0119gowych",
+    "meaning": "Znak B-8 \u201ezakaz wjazdu pojazd\u00f3w zaprz\u0119gowych\u201d oznacza zakaz ruchu pojazd\u00f3w zaprz\u0119gowych oraz je\u017ad\u017ac\u00f3w i poganiaczy.",
+    "source_id": "zsd#par18.ust9"
+  },
+  {
+    "code": "B-9",
+    "name": "zakaz wjazdu rower\u00f3w",
+    "meaning": "Znak B-9 \u201ezakaz wjazdu rower\u00f3w\u201d oznacza zakaz ruchu na jezdni i poboczu rower\u00f3w.",
+    "source_id": "zsd#par18.ust10"
+  },
+  {
+    "code": "B-10",
+    "name": "zakaz wjazdu motorower\u00f3w",
+    "meaning": "Znak B-10 \u201ezakaz wjazdu motorower\u00f3w\u201d oznacza zakaz ruchu motorower\u00f3w.",
+    "source_id": "zsd#par18.ust11"
+  },
+  {
+    "code": "B-12",
+    "name": "zakaz wjazdu w\u00f3zk\u00f3w r\u0119cznych",
+    "meaning": "Znak B-12 \u201ezakaz wjazdu w\u00f3zk\u00f3w r\u0119cznych\u201d oznacza zakaz ruchu na jezdni i poboczu w\u00f3zk\u00f3w r\u0119cznych przeznaczonych do u\u017cywania na jezdni, prowadzonych, ci\u0105gni\u0119tych lub pchanych.",
+    "source_id": "zsd#par18.ust13"
+  },
+  {
+    "code": "B-13",
+    "name": "zakaz wjazdu pojazd\u00f3w z towarami wybuchowymi lub \u0142atwo zapalnymi",
+    "meaning": "Znak B-13 \u201ezakaz wjazdu pojazd\u00f3w z towarami wybuchowymi lub \u0142atwo zapalnymi\u201d oznacza zakaz ruchu pojazd\u00f3w przewo\u017c\u0105cych, okre\u015blone w przepisach o przewozie drogowym towar\u00f3w niebezpiecznych, towary niebezpieczne klas: 1, 3, 4.1, 4.2, 4.3, 5.1, 5.2 lub gazy palne klasy 2 w ilo\u015bciach, dla kt\u00f3rych jest wymagane oznakowanie pojazdu tablicami ostrzegawczymi barwy pomara\u0144czowej.",
+    "source_id": "zsd#par19.ust1"
+  },
+  {
+    "code": "B-13a",
+    "name": "zakaz wjazdu pojazd\u00f3w z towarami niebezpiecznymi",
+    "meaning": "Znak B-13a \u201ezakaz wjazdu pojazd\u00f3w z towarami niebezpiecznymi\u201d oznacza zakaz ruchu pojazd\u00f3w przewo\u017c\u0105cych, okre\u015blone w przepisach o przewozie drogowym towar\u00f3w niebezpiecznych, towary niebezpieczne w ilo\u015bciach, dla kt\u00f3rych jest wymagane oznakowanie pojazdu tablicami ostrzegawczymi barwy pomara\u0144czowej. Umieszczona pod znakiem tabliczka T-31 z liter\u0105 B, C, D lub E oznaczaj\u0105c\u0105 kategori\u0119 tunelu lub tabliczka z odpowiednim napisem wskazuje, \u017ce zakaz dotyczy tylko okre\u015blonych klas lub grup towar\u00f3w niebezpiecznych lub okre\u015blonego sposobu przewozu tych towar\u00f3w.",
+    "source_id": "zsd#par19.ust2"
+  },
+  {
+    "code": "B-14",
+    "name": "zakaz wjazdu pojazd\u00f3w z towarami, kt\u00f3re mog\u0105 skazi\u0107 wod\u0119",
+    "meaning": "Znak B-14 \u201ezakaz wjazdu pojazd\u00f3w z towarami, kt\u00f3re mog\u0105 skazi\u0107 wod\u0119\u201d oznacza zakaz ruchu pojazd\u00f3w przewo\u017c\u0105cych, okre\u015blone w przepisach o przewozie drogowym towar\u00f3w niebezpiecznych, towary niebezpieczne klas: 3,4.3, 6.1, 6.2, 8, gazy truj\u0105ce lub gazy \u017cr\u0105ce klasy 2, lub towary niebezpieczne zagra\u017caj\u0105ce \u015brodowisku klasy 9 w ilo\u015bciach, dla kt\u00f3rych jest wymagane oznakowanie pojazdu tablicami ostrzegawczymi barwy pomara\u0144czowej.",
+    "source_id": "zsd#par19.ust3"
+  },
+  {
+    "code": "B-15",
+    "name": "zakaz wjazdu pojazd\u00f3w o szeroko\u015bci ponad......m",
+    "meaning": "Znak B-15 \u201ezakaz wjazdu pojazd\u00f3w o szeroko\u015bci ponad......m\u201d oznacza zakaz ruchu pojazd\u00f3w, kt\u00f3rych szeroko\u015b\u0107 (r\u00f3wnie\u017c z \u0142adunkiem) jest wi\u0119ksza od warto\u015bci podanej na znaku.",
+    "source_id": "zsd#par20.ust1"
+  },
+  {
+    "code": "B-16",
+    "name": "zakaz wjazdu pojazd\u00f3w o wysoko\u015bci ponad......m",
+    "meaning": "Znak B-16 \u201ezakaz wjazdu pojazd\u00f3w o wysoko\u015bci ponad......m\u201d oznacza zakaz ruchu pojazd\u00f3w, kt\u00f3rych wysoko\u015b\u0107 (r\u00f3wnie\u017c z \u0142adunkiem) jest wi\u0119ksza od warto\u015bci podanej na znaku.",
+    "source_id": "zsd#par20.ust2"
+  },
+  {
+    "code": "B-17",
+    "name": "zakaz wjazdu pojazd\u00f3w o d\u0142ugo\u015bci ponad......m",
+    "meaning": "Znak B-17 \u201ezakaz wjazdu pojazd\u00f3w o d\u0142ugo\u015bci ponad......m\u201d oznacza zakaz ruchu pojazd\u00f3w lub zespo\u0142\u00f3w pojazd\u00f3w, kt\u00f3rych d\u0142ugo\u015b\u0107 (r\u00f3wnie\u017c z \u0142adunkiem) jest wi\u0119ksza od warto\u015bci podanej na znaku.",
+    "source_id": "zsd#par20.ust3"
+  },
+  {
+    "code": "B-18",
+    "name": "zakaz wjazdu pojazd\u00f3w o rzeczywistej masie ca\u0142kowitej ponad.....t",
+    "meaning": "Znak B-18 \u201ezakaz wjazdu pojazd\u00f3w o rzeczywistej masie ca\u0142kowitej ponad.....t\u201d oznacza zakaz ruchu pojazd\u00f3w, kt\u00f3rych rzeczywista masa ca\u0142kowita jest wi\u0119ksza od warto\u015bci podanej na znaku; w przypadku zespo\u0142u pojazd\u00f3w zakaz dotyczy ich \u0142\u0105cznej masy.",
+    "source_id": "zsd#par20.ust4"
+  },
+  {
+    "code": "B-19",
+    "name": "zakaz wjazdu pojazd\u00f3w o nacisku osi wi\u0119kszym ni\u017c.....t",
+    "meaning": "Znak B-19 \u201ezakaz wjazdu pojazd\u00f3w o nacisku osi wi\u0119kszym ni\u017c.....t\u201d oznacza zakaz ruchu pojazd\u00f3w, kt\u00f3rych nacisk osi jest wi\u0119kszy od nacisku odpowiadaj\u0105cego masie podanej na znaku; w przypadku osi wielokrotnej nacisk \u017cadnej z osi sk\u0142adowych nie mo\u017ce odpowiada\u0107 masie wi\u0119kszej ni\u017c 80% masy podanej na znaku.",
+    "source_id": "zsd#par20.ust5"
+  },
+  {
+    "code": "B-20",
+    "name": "stop",
+    "meaning": "Znak B-20 \u201estop\u201d oznacza:",
+    "source_id": "zsd#par21.ust1"
+  },
+  {
+    "code": "B-21",
+    "name": "zakaz skr\u0119cania w lewo",
+    "meaning": "B-21 \u201ezakaz skr\u0119cania w lewo\u201d,",
+    "source_id": "zsd#par22.ust1.pkt1"
+  },
+  {
+    "code": "B-22",
+    "name": "zakaz skr\u0119cania w prawo",
+    "meaning": "B-22 \u201ezakaz skr\u0119cania w prawo\u201d",
+    "source_id": "zsd#par22.ust1.pkt2"
+  },
+  {
+    "code": "B-23",
+    "name": "zakaz zawracania",
+    "meaning": "Znak B-23 \u201ezakaz zawracania\u201d zabrania kieruj\u0105cym zawracania do najbli\u017cszego skrzy\u017cowania w\u0142\u0105cznie.",
+    "source_id": "zsd#par22.ust5"
+  },
+  {
+    "code": "B-24",
+    "name": "koniec zakazu zawracania",
+    "meaning": "Znak B-24 \u201ekoniec zakazu zawracania\u201d oznacza odwo\u0142anie zakazu zawracania przed skrzy\u017cowaniem.",
+    "source_id": "zsd#par22.ust6"
+  },
+  {
+    "code": "B-25",
+    "name": "zakaz wyprzedzania",
+    "meaning": "Znak B-25 \u201ezakaz wyprzedzania\u201d zabrania kieruj\u0105cym pojazdami silnikowymi wyprzedzania pojazd\u00f3w silnikowych wielo\u015bladowych.",
+    "source_id": "zsd#par23.ust1"
+  },
+  {
+    "code": "B-26",
+    "name": "zakaz wyprzedzania przez samochody ci\u0119\u017carowe",
+    "meaning": "Znak B-26 \u201ezakaz wyprzedzania przez samochody ci\u0119\u017carowe\u201d zabrania wyprzedzania pojazd\u00f3w silnikowych wielo\u015bladowych kieruj\u0105cemu:",
+    "source_id": "zsd#par23.ust3"
+  },
+  {
+    "code": "B-27",
+    "name": "koniec zakazu wyprzedzania",
+    "meaning": "Znak B-27 \u201ekoniec zakazu wyprzedzania\u201d oznacza koniec obowi\u0105zywania zakazu okre\u015blonego znakiem B-25.",
+    "source_id": "zsd#par23.ust4"
+  },
+  {
+    "code": "B-28",
+    "name": "koniec zakazu wyprzedzania przez samochody ci\u0119\u017carowe",
+    "meaning": "Znak B-28 \u201ekoniec zakazu wyprzedzania przez samochody ci\u0119\u017carowe\u201d oznacza koniec obowi\u0105zywania zakazu okre\u015blonego znakiem B-26.",
+    "source_id": "zsd#par23.ust5"
+  },
+  {
+    "code": "B-29",
+    "name": "zakaz u\u017cywania sygna\u0142\u00f3w d\u017awi\u0119kowych",
+    "meaning": "Znak B-29 \u201ezakaz u\u017cywania sygna\u0142\u00f3w d\u017awi\u0119kowych\u201d zabrania u\u017cywania tych sygna\u0142\u00f3w, chyba \u017ce jest to konieczne w celu ostrze\u017cenia o bezpo\u015brednim zagro\u017ceniu bezpiecze\u0144stwa ruchu.",
+    "source_id": "zsd#par24.ust1"
+  },
+  {
+    "code": "B-30",
+    "name": "koniec zakazu u\u017cywania sygna\u0142\u00f3w d\u017awi\u0119kowych",
+    "meaning": "Znak B-30 \u201ekoniec zakazu u\u017cywania sygna\u0142\u00f3w d\u017awi\u0119kowych\u201d oznacza koniec obowi\u0105zywania zakazu okre\u015blonego znakiem B-29.",
+    "source_id": "zsd#par24.ust2"
+  },
+  {
+    "code": "B-31",
+    "name": "pierwsze\u0144stwo dla nadje\u017cd\u017caj\u0105cych z przeciwka",
+    "meaning": "Znak B-31 \u201epierwsze\u0144stwo dla nadje\u017cd\u017caj\u0105cych z przeciwka\u201d zabrania kieruj\u0105cym wjazdu lub wej\u015bcia na zw\u0119\u017cony odcinek jezdni, je\u017celi zmusi\u0142oby to kieruj\u0105cych znajduj\u0105cych si\u0119 na tym odcinku lub zbli\u017caj\u0105cych si\u0119 do niego z przeciwnej strony do zatrzymania si\u0119.",
+    "source_id": "zsd#par25"
+  },
+  {
+    "code": "B-32",
+    "name": "st\u00f3j - kontrola celna",
+    "meaning": "Znak B-32 \u201est\u00f3j - kontrola celna\u201d oznacza obowi\u0105zek zatrzymania si\u0119. Zamiast napisu \u201eC\u0142o-Zoll\u201d na znaku mog\u0105 by\u0107 umieszczone napisy \u201eKontrola graniczna\u201d, \u201eRogatka uszkodzona\u201d, \u201eSygnalizacja uszkodzona\u201d, \u201eWjazd na prom\u201d, \u201eKontrola drogowa\u201d lub \u201ePob\u00f3r op\u0142at\u201d - odpowiednio do przyczyny zatrzymania.",
+    "source_id": "zsd#par26.ust1"
+  },
+  {
+    "code": "B-33",
+    "name": "ograniczenie pr\u0119dko\u015bci",
+    "meaning": "Znak B-33 \u201eograniczenie pr\u0119dko\u015bci\u201d oznacza zakaz przekraczania pr\u0119dko\u015bci okre\u015blonej na znaku liczb\u0105 kilometr\u00f3w na godzin\u0119. Dopuszczalna pr\u0119dko\u015b\u0107 okre\u015blona na znaku obowi\u0105zuje, z zastrze\u017ceniem ust. 4 i \u00a7 32, do miejsca:",
+    "source_id": "zsd#par27.ust1"
+  },
+  {
+    "code": "B-34",
+    "name": "koniec ograniczenia pr\u0119dko\u015bci",
+    "meaning": "Znak B-34 \u201ekoniec ograniczenia pr\u0119dko\u015bci\u201d oznacza odwo\u0142anie ograniczenia pr\u0119dko\u015bci wprowadzonego znakiem B-33.",
+    "source_id": "zsd#par27.ust4"
+  },
+  {
+    "code": "B-35",
+    "name": "zakaz postoju",
+    "meaning": "Znak B-35 \u201ezakaz postoju\u201d oznacza zakaz postoju pojazdu; dopuszczalny czas unieruchomienia pojazdu d\u0142u\u017cszy ni\u017c jedna minuta jest wskazany napisem na znaku albo na umieszczonej pod nim tabliczce.",
+    "source_id": "zsd#par28.ust1"
+  },
+  {
+    "code": "B-36",
+    "name": "zakaz zatrzymywania si\u0119",
+    "meaning": "Znak B-36 \u201ezakaz zatrzymywania si\u0119\u201d oznacza zakaz zatrzymania pojazdu.",
+    "source_id": "zsd#par28.ust2"
+  },
+  {
+    "code": "B-37",
+    "name": "zakaz postoju w dni nieparzyste",
+    "meaning": "B-37 \u201ezakaz postoju w dni nieparzyste\u201d,",
+    "source_id": "zsd#par28.ust6.pkt1"
+  },
+  {
+    "code": "B-38",
+    "name": "zakaz postoju w dni parzyste",
+    "meaning": "B-38 \u201ezakaz postoju w dni parzyste\u201d",
+    "source_id": "zsd#par28.ust6.pkt2"
+  },
+  {
+    "code": "B-39",
+    "name": "strefa ograniczonego postoju",
+    "meaning": "Znak B-39 \u201estrefa ograniczonego postoju\u201d oznacza wjazd do strefy, w kt\u00f3rej obowi\u0105zuje zakaz postoju pojazd\u00f3w na wszystkich drogach; dopuszczalny czas unieruchomienia pojazdu d\u0142u\u017cszy ni\u017c jedna minuta jest wskazany napisem na znaku.",
+    "source_id": "zsd#par29.ust1"
+  },
+  {
+    "code": "B-40",
+    "name": "koniec strefy ograniczonego postoju",
+    "meaning": "Znak B-40 \u201ekoniec strefy ograniczonego postoju\u201d oznacza wyjazd ze strefy ograniczonego postoju.",
+    "source_id": "zsd#par29.ust3"
+  },
+  {
+    "code": "B-41",
+    "name": "zakaz ruchu pieszych",
+    "meaning": "Znak B-41 \u201ezakaz ruchu pieszych\u201d oznacza zakaz ruchu pieszych po tej stronie drogi, po kt\u00f3rej znak jest umieszczony.",
+    "source_id": "zsd#par30"
+  },
+  {
+    "code": "B-43",
+    "name": "strefa ograniczonej pr\u0119dko\u015bci",
+    "meaning": "Znak B-43 \u201estrefa ograniczonej pr\u0119dko\u015bci\u201d oznacza wjazd do strefy, w kt\u00f3rej obowi\u0105zuje zakaz przekraczania pr\u0119dko\u015bci okre\u015blonej na znaku liczb\u0105 kilometr\u00f3w na godzin\u0119.",
+    "source_id": "zsd#par31.ust1"
+  },
+  {
+    "code": "B-44",
+    "name": "koniec strefy ograniczonej pr\u0119dko\u015bci",
+    "meaning": "Znak B-44 \u201ekoniec strefy ograniczonej pr\u0119dko\u015bci\u201d oznacza wyjazd ze strefy ograniczonej pr\u0119dko\u015bci.",
+    "source_id": "zsd#par31.ust3"
+  },
+  {
+    "code": "B-42",
+    "name": "koniec zakaz\u00f3w",
+    "meaning": "Znak B-42 \u201ekoniec zakaz\u00f3w\u201d oznacza odwo\u0142anie zakaz\u00f3w wyra\u017conych znakami: B-23, B-25, B-26, B-29 i B-33.",
+    "source_id": "zsd#par32.ust1"
+  },
+  {
+    "code": "C-1",
+    "name": "nakaz jazdy w prawo przed znakiem",
+    "meaning": "C-l \u201enakaz jazdy w prawo przed znakiem\u201d,",
+    "source_id": "zsd#par35.ust1.pkt1"
+  },
+  {
+    "code": "C-2",
+    "name": "nakaz jazdy w prawo za znakiem",
+    "meaning": "C-2 \u201enakaz jazdy w prawo za znakiem\u201d,",
+    "source_id": "zsd#par35.ust1.pkt2"
+  },
+  {
+    "code": "C-3",
+    "name": "nakaz jazdy w lewo przed znakiem",
+    "meaning": "C-3 \u201enakaz jazdy w lewo przed znakiem\u201d,",
+    "source_id": "zsd#par35.ust1.pkt3"
+  },
+  {
+    "code": "C-4",
+    "name": "nakaz jazdy w lewo za znakiem",
+    "meaning": "C-4 \u201enakaz jazdy w lewo za znakiem\u201d,",
+    "source_id": "zsd#par35.ust1.pkt4"
+  },
+  {
+    "code": "C-5",
+    "name": "nakaz jazdy prosto",
+    "meaning": "C-5 \u201enakaz jazdy prosto\u201d,",
+    "source_id": "zsd#par35.ust1.pkt5"
+  },
+  {
+    "code": "C-6",
+    "name": "nakaz jazdy prosto lub w prawo",
+    "meaning": "C-6 \u201enakaz jazdy prosto lub w prawo\u201d,",
+    "source_id": "zsd#par35.ust1.pkt6"
+  },
+  {
+    "code": "C-7",
+    "name": "nakaz jazdy prosto lub w lewo",
+    "meaning": "C-7 \u201enakaz jazdy prosto lub w lewo\u201d,",
+    "source_id": "zsd#par35.ust1.pkt7"
+  },
+  {
+    "code": "C-8",
+    "name": "nakaz jazdy w prawo lub w lewo",
+    "meaning": "C-8 \u201enakaz jazdy w prawo lub w lewo\u201d,",
+    "source_id": "zsd#par35.ust1.pkt8"
+  },
+  {
+    "code": "C-9",
+    "name": "nakaz jazdy z prawej strony znaku",
+    "meaning": "C-9 \u201enakaz jazdy z prawej strony znaku\u201d,",
+    "source_id": "zsd#par35.ust1.pkt9"
+  },
+  {
+    "code": "C-10",
+    "name": "nakaz jazdy z lewej strony znaku",
+    "meaning": "C-10 \u201enakaz jazdy z lewej strony znaku\u201d,",
+    "source_id": "zsd#par35.ust1.pkt10"
+  },
+  {
+    "code": "C-12",
+    "name": "ruch okr\u0119\u017cny",
+    "meaning": "Znak C-12 \u201eruch okr\u0119\u017cny\u201d oznacza, \u017ce na skrzy\u017cowaniu ruch odbywa si\u0119 dooko\u0142a wyspy lub placu w kierunku wskazanym na znaku.",
+    "source_id": "zsd#par36.ust1"
+  },
+  {
+    "code": "C-13a",
+    "name": "koniec drogi dla rower\u00f3w",
+    "meaning": "Znak C-13a \u201ekoniec drogi dla rower\u00f3w\u201d oznacza koniec drogi przeznaczonej dla kieruj\u0105cych rowerami.",
+    "source_id": "zsd#par37.ust3"
+  },
+  {
+    "code": "C-14",
+    "name": "pr\u0119dko\u015b\u0107 minimalna",
+    "meaning": "Znak C-14 \u201epr\u0119dko\u015b\u0107 minimalna\u201d oznacza, \u017ce kieruj\u0105cy, przy zachowaniu ogranicze\u0144 pr\u0119dko\u015bci wynikaj\u0105cych z przepis\u00f3w szczeg\u00f3\u0142owych, jest obowi\u0105zany jecha\u0107 z pr\u0119dko\u015bci\u0105 nie mniejsz\u0105 ni\u017c okre\u015blona na znaku liczb\u0105 kilometr\u00f3w na godzin\u0119, chyba \u017ce warunki ruchu lub jego bezpiecze\u0144stwo wymagaj\u0105 zmniejszenia pr\u0119dko\u015bci.",
+    "source_id": "zsd#par38.ust1"
+  },
+  {
+    "code": "C-15",
+    "name": "koniec minimalnej pr\u0119dko\u015bci",
+    "meaning": "Znak C-15 \u201ekoniec minimalnej pr\u0119dko\u015bci\u201d oznacza miejsce, w kt\u00f3rym pr\u0119dko\u015b\u0107 minimalna okre\u015blona znakiem C-14 przestaje obowi\u0105zywa\u0107.",
+    "source_id": "zsd#par38.ust2"
+  },
+  {
+    "code": "C-16a",
+    "name": "koniec drogi dla pieszych",
+    "meaning": "Znak C-16a \u201ekoniec drogi dla pieszych\u201d oznacza koniec drogi przeznaczonej dla pieszych.",
+    "source_id": "zsd#par39.ust2"
+  },
+  {
+    "code": "C-17",
+    "name": "nakazany kierunek jazdy dla pojazd\u00f3w z towarami niebezpiecznymi",
+    "meaning": "Znak C-17 \u201enakazany kierunek jazdy dla pojazd\u00f3w z towarami niebezpiecznymi\u201d oznacza obowi\u0105zuj\u0105cy, wskazany znakami C-2, C-4, C-5, C-6, C-7 lub C-8, kierunek jazdy na skrzy\u017cowaniu pojazd\u00f3w przewo\u017c\u0105cych towary niebezpieczne okre\u015blone w \u00a7 19 ust. 2. Umieszczona pod znakiem tabliczka T-31 lub tabliczka z odpowiednim napisem wskazuje, \u017ce nakazany kierunek jazdy dotyczy pojazd\u00f3w przewo\u017c\u0105cych tylko okre\u015blone klasy lub grupy towar\u00f3w niebezpiecznych lub okre\u015blonego sposobu przewozu tych towar\u00f3w.",
+    "source_id": "zsd#par41"
+  },
+  {
+    "code": "C-18",
+    "name": "nakaz u\u017cywania \u0142a\u0144cuch\u00f3w przeciwpo\u015blizgowych",
+    "meaning": "Znak C-18 \u201enakaz u\u017cywania \u0142a\u0144cuch\u00f3w przeciwpo\u015blizgowych\u201d oznacza, \u017ce na drodze, na kt\u00f3rej znak zosta\u0142 umieszczony, kieruj\u0105cy pojazdem silnikowym jest obowi\u0105zany stosowa\u0107 \u0142a\u0144cuchy przeciwpo\u015blizgowe na co najmniej dw\u00f3ch ko\u0142ach nap\u0119dowych; umieszczona pod znakiem tabliczka, o kt\u00f3rej mowa w \u00a7 23 ust. 2, oznacza, \u017ce znak dotyczy pojazd\u00f3w okre\u015blonych na tabliczce.",
+    "source_id": "zsd#par42.ust1"
+  },
+  {
+    "code": "C-19",
+    "name": "koniec nakazu u\u017cywania \u0142a\u0144cuch\u00f3w przeciwpo\u015blizgowych",
+    "meaning": "Znak C-19 \u201ekoniec nakazu u\u017cywania \u0142a\u0144cuch\u00f3w przeciwpo\u015blizgowych\u201d oznacza miejsce, w kt\u00f3rym nakaz okre\u015blony znakiem C-18 przestaje obowi\u0105zywa\u0107. Znaki informacyjne",
+    "source_id": "zsd#par42.ust2"
+  },
+  {
+    "code": "D-1",
+    "name": "droga z pierwsze\u0144stwem",
+    "meaning": "Znak D-l \u201edroga z pierwsze\u0144stwem\u201d oznacza pocz\u0105tek lub kontynuacj\u0119 drogi z pierwsze\u0144stwem.",
+    "source_id": "zsd#par43.ust1"
+  },
+  {
+    "code": "D-2",
+    "name": "koniec drogi z pierwsze\u0144stwem",
+    "meaning": "Znak D-2 \u201ekoniec drogi z pierwsze\u0144stwem\u201d oznacza koniec drogi z pierwsze\u0144stwem.",
+    "source_id": "zsd#par43.ust3"
+  },
+  {
+    "code": "D-3",
+    "name": "droga jednokierunkowa",
+    "meaning": "Znak D-3 \u201edroga jednokierunkowa\u201d oznacza pocz\u0105tek lub kontynuacj\u0119 drogi lub jezdni, na kt\u00f3rej ruch odbywa si\u0119 w jednym kierunku.",
+    "source_id": "zsd#par44.ust1"
+  },
+  {
+    "code": "D-4a",
+    "name": "droga bez przejazdu",
+    "meaning": "Znak D-4a \u201edroga bez przejazdu\u201d oznacza pocz\u0105tek drogi bez przejazdu.",
+    "source_id": "zsd#par45.ust1"
+  },
+  {
+    "code": "D-4b",
+    "name": "wjazd na drog\u0119 bez przejazdu",
+    "meaning": "Znak D-4b \u201ewjazd na drog\u0119 bez przejazdu\u201d oznacza, \u017ce droga za skrzy\u017cowaniem po stronie wskazanej na znaku jest drog\u0105 bez przejazdu.",
+    "source_id": "zsd#par45.ust2"
+  },
+  {
+    "code": "D-5",
+    "name": "pierwsze\u0144stwo na zw\u0119\u017conym odcinku jezdni",
+    "meaning": "Znak D-5 \u201epierwsze\u0144stwo na zw\u0119\u017conym odcinku jezdni\u201d oznacza, \u017ce kieruj\u0105cy przeje\u017cd\u017caj\u0105 lub przechodz\u0105 przed kieruj\u0105cymi zbli\u017caj\u0105cymi si\u0119 z kierunku przeciwnego.",
+    "source_id": "zsd#par46"
+  },
+  {
+    "code": "D-6",
+    "name": "przej\u015bcie dla pieszych",
+    "meaning": "Znak D-6 \u201eprzej\u015bcie dla pieszych\u201d oznacza miejsce przeznaczone do przechodzenia pieszych w poprzek drogi.",
+    "source_id": "zsd#par47.ust1"
+  },
+  {
+    "code": "D-6a",
+    "name": "przejazd dla rowerzyst\u00f3w",
+    "meaning": "Znak D-6a \u201eprzejazd dla rowerzyst\u00f3w\u201d oznacza miejsce przeznaczone do przeje\u017cd\u017cania rowerzyst\u00f3w w poprzek drogi.",
+    "source_id": "zsd#par47.ust2"
+  },
+  {
+    "code": "D-6b",
+    "name": "przej\u015bcie dla pieszych i przejazd dla rowerzyst\u00f3w",
+    "meaning": "Znak D-6b \u201eprzej\u015bcie dla pieszych i przejazd dla rowerzyst\u00f3w\u201d oznacza wyst\u0119puj\u0105ce obok siebie miejsca, o kt\u00f3rych mowa w ust. 1 i 2.",
+    "source_id": "zsd#par47.ust3"
+  },
+  {
+    "code": "D-7",
+    "name": "droga ekspresowa",
+    "meaning": "Znak D-7 \u201edroga ekspresowa\u201d oznacza pocz\u0105tek lub kontynuacj\u0119 drogi ekspresowej; koniec drogi ekspresowej oznaczony jest znakiem D-8 \u201ekoniec drogi ekspresowej\u201d.",
+    "source_id": "zsd#par48.ust1"
+  },
+  {
+    "code": "D-8",
+    "name": "koniec drogi ekspresowej",
+    "meaning": "Znak D-7 \u201edroga ekspresowa\u201d oznacza pocz\u0105tek lub kontynuacj\u0119 drogi ekspresowej; koniec drogi ekspresowej oznaczony jest znakiem D-8 \u201ekoniec drogi ekspresowej\u201d.",
+    "source_id": "zsd#par48.ust1"
+  },
+  {
+    "code": "D-9",
+    "name": "autostrada",
+    "meaning": "Znak D-9 \u201eautostrada\u201d oznacza pocz\u0105tek lub kontynuacj\u0119 autostrady; koniec autostrady oznaczony jest znakiem D-10 \u201ekoniec autostrady\u201d.",
+    "source_id": "zsd#par48.ust2"
+  },
+  {
+    "code": "D-10",
+    "name": "koniec autostrady",
+    "meaning": "Znak D-9 \u201eautostrada\u201d oznacza pocz\u0105tek lub kontynuacj\u0119 autostrady; koniec autostrady oznaczony jest znakiem D-10 \u201ekoniec autostrady\u201d.",
+    "source_id": "zsd#par48.ust2"
+  },
+  {
+    "code": "D-13",
+    "name": "pocz\u0105tek pasa ruchu powolnego",
+    "meaning": "Znak D-13 \u201epocz\u0105tek pasa ruchu powolnego\u201d oznacza pocz\u0105tek pasa ruchu, z kt\u00f3rego s\u0105 obowi\u0105zani korzysta\u0107 kieruj\u0105cy pojazdami nieosi\u0105gaj\u0105cymi na wzniesieniu minimalnej pr\u0119dko\u015bci okre\u015blonej na znaku liczb\u0105 kilometr\u00f3w na godzin\u0119.",
+    "source_id": "zsd#par49.ust3"
+  },
+  {
+    "code": "D-13a",
+    "name": "pocz\u0105tek pasa ruchu",
+    "meaning": "Znak D-13a \u201epocz\u0105tek pasa ruchu\u201d oznacza pocz\u0105tek pasa ruchu po stronie wskazanej na znaku.",
+    "source_id": "zsd#par49.ust4"
+  },
+  {
+    "code": "D-14",
+    "name": "koniec pasa ruchu",
+    "meaning": "Znak D-14 \u201ekoniec pasa ruchu\u201d oznacza koniec skrajnego pasa ruchu, znajduj\u0105cego si\u0119 po stronie wskazanej na znaku; znak D-14 umieszczony przy pasie ruchu powolnego oznacza koniec tego pasa ruchu.",
+    "source_id": "zsd#par49.ust5"
+  },
+  {
+    "code": "D-18",
+    "name": "parking",
+    "meaning": "Znak D-18 \u201eparking\u201d oznacza miejsce przeznaczone na post\u00f3j pojazd\u00f3w (zespo\u0142\u00f3w pojazd\u00f3w), z wyj\u0105tkiem przyczep kempingowych; umieszczona pod znakiem tabliczka T-23e oznacza, \u017ce na parkingu jest dopuszczony tak\u017ce post\u00f3j przyczep kempingowych. la. Umieszczony na znaku D-18 symbol pojazdu oznacza, \u017ce parking jest przeznaczony na post\u00f3j pojazdu, kt\u00f3rego symbol znajduje si\u0119 na znaku.",
+    "source_id": "zsd#par52.ust1"
+  },
+  {
+    "code": "D-18a",
+    "name": "parking - miejsce zastrze\u017cone",
+    "meaning": "Znak D-18a \u201eparking - miejsce zastrze\u017cone\u201d oznacza miejsce przeznaczone na post\u00f3j pojazdu uprawnionej osoby.",
+    "source_id": "zsd#par52.ust4"
+  },
+  {
+    "code": "D-18b",
+    "name": "parking zadaszony",
+    "meaning": "Znak D-18b \u201eparking zadaszony\u201d oznacza miejsce przeznaczone na post\u00f3j pojazd\u00f3w znajduj\u0105ce si\u0119 w budynku lub pod wiat\u0105.",
+    "source_id": "zsd#par52.ust5"
+  },
+  {
+    "code": "D-19",
+    "name": "post\u00f3j taks\u00f3wek",
+    "meaning": "Znak D-19 \u201epost\u00f3j taks\u00f3wek\u201d oznacza miejsce przeznaczone na post\u00f3j taks\u00f3wek, z wyj\u0105tkiem taks\u00f3wek zaj\u0119tych.",
+    "source_id": "zsd#par53.ust1"
+  },
+  {
+    "code": "D-20",
+    "name": "koniec postoju taks\u00f3wek",
+    "meaning": "Znak D-20 \u201ekoniec postoju taks\u00f3wek\u201d oznacza miejsce, w kt\u00f3rym ko\u0144czy si\u0119 post\u00f3j taks\u00f3wek; je\u017celi na postoju taks\u00f3wek nie umieszczono znaku D-20, to ko\u0144czy si\u0119 on w odleg\u0142o\u015bci nie wi\u0119kszej ni\u017c 20 m przed znakiem D-19.",
+    "source_id": "zsd#par53.ust2"
+  },
+  {
+    "code": "D-21",
+    "name": "szpital",
+    "meaning": "D-21 \u201eszpital\u201d,",
+    "source_id": "zsd#par54.ust1.pkt1"
+  },
+  {
+    "code": "D-22",
+    "name": "punkt opatrunkowy",
+    "meaning": "D-22 \u201epunkt opatrunkowy\u201d,",
+    "source_id": "zsd#par54.ust1.pkt3"
+  },
+  {
+    "code": "D-23",
+    "name": "stacja paliwowa",
+    "meaning": "D-23 \u201estacja paliwowa\u201d,",
+    "source_id": "zsd#par54.ust1.pkt4"
+  },
+  {
+    "code": "D-23a",
+    "name": "stacja paliwowa tylko z gazem do nap\u0119du pojazd\u00f3w",
+    "meaning": "D-23a \u201estacja paliwowa tylko z gazem do nap\u0119du pojazd\u00f3w\u201d,",
+    "source_id": "zsd#par54.ust1.pkt5"
+  },
+  {
+    "code": "D-24",
+    "name": "telefon",
+    "meaning": "D-24 \u201etelefon\u201d,",
+    "source_id": "zsd#par54.ust1.pkt6"
+  },
+  {
+    "code": "D-25",
+    "name": "poczta",
+    "meaning": "D-25 \u201epoczta\u201d,",
+    "source_id": "zsd#par54.ust1.pkt7"
+  },
+  {
+    "code": "D-26",
+    "name": "stacja obs\u0142ugi technicznej",
+    "meaning": "D-26 \u201estacja obs\u0142ugi technicznej\u201d,",
+    "source_id": "zsd#par54.ust1.pkt8"
+  },
+  {
+    "code": "D-26a",
+    "name": "wulkanizacja",
+    "meaning": "D-26a \u201ewulkanizacja\u201d,",
+    "source_id": "zsd#par54.ust1.pkt9"
+  },
+  {
+    "code": "D-26b",
+    "name": "myjnia",
+    "meaning": "D-26b \u201emyjnia\u201d,",
+    "source_id": "zsd#par54.ust1.pkt10"
+  },
+  {
+    "code": "D-26c",
+    "name": "toaleta publiczna",
+    "meaning": "D-26c \u201etoaleta publiczna\u201d,",
+    "source_id": "zsd#par54.ust1.pkt11"
+  },
+  {
+    "code": "D-26d",
+    "name": "natrysk",
+    "meaning": "D-26d \u201enatrysk\u201d,",
+    "source_id": "zsd#par54.ust1.pkt12"
+  },
+  {
+    "code": "D-27",
+    "name": "bufet lub kawiarnia",
+    "meaning": "D-27 \u201ebufet lub kawiarnia\u201d,",
+    "source_id": "zsd#par54.ust1.pkt13"
+  },
+  {
+    "code": "D-28",
+    "name": "restauracja",
+    "meaning": "D-28 \u201erestauracja\u201d,",
+    "source_id": "zsd#par54.ust1.pkt14"
+  },
+  {
+    "code": "D-29",
+    "name": "hotel (motel)",
+    "meaning": "D-29 \u201ehotel (motel)\u201d,",
+    "source_id": "zsd#par54.ust1.pkt15"
+  },
+  {
+    "code": "D-30",
+    "name": "obozowisko (kemping)",
+    "meaning": "D-30 \u201eobozowisko (kemping)\u201d,",
+    "source_id": "zsd#par54.ust1.pkt16"
+  },
+  {
+    "code": "D-31",
+    "name": "obozowisko (kemping) wyposa\u017cone w pod\u0142\u0105czenia elektryczne do przyczep",
+    "meaning": "D-31 \u201eobozowisko (kemping) wyposa\u017cone w pod\u0142\u0105czenia elektryczne do przyczep\u201d,",
+    "source_id": "zsd#par54.ust1.pkt17"
+  },
+  {
+    "code": "D-32",
+    "name": "pole biwakowe",
+    "meaning": "D-32 \u201epole biwakowe\u201d,",
+    "source_id": "zsd#par54.ust1.pkt18"
+  },
+  {
+    "code": "D-33",
+    "name": "schronisko m\u0142odzie\u017cowe",
+    "meaning": "D-33 \u201eschronisko m\u0142odzie\u017cowe\u201d,",
+    "source_id": "zsd#par54.ust1.pkt19"
+  },
+  {
+    "code": "D-34",
+    "name": "punkt informacji turystycznej",
+    "meaning": "D-34 \u201epunkt informacji turystycznej\u201d",
+    "source_id": "zsd#par54.ust1.pkt20"
+  },
+  {
+    "code": "D-34a",
+    "name": "informacja radiowa o ruchu drogowym",
+    "meaning": "Znak D-34a \u201einformacja radiowa o ruchu drogowym\u201d informuje o stacjach radiowych podaj\u0105cych informacje o warunkach ruchu drogowego.",
+    "source_id": "zsd#par54.ust5"
+  },
+  {
+    "code": "D-35",
+    "name": "przej\u015bcie podziemne dla pieszych",
+    "meaning": "D-35 \u201eprzej\u015bcie podziemne dla pieszych\u201d,",
+    "source_id": "zsd#par55.pkt1"
+  },
+  {
+    "code": "D-35a",
+    "name": "schody ruchome w d\u00f3\u0142",
+    "meaning": "D-35a \u201eschody ruchome w d\u00f3\u0142\u201d,",
+    "source_id": "zsd#par55.pkt2"
+  },
+  {
+    "code": "D-36",
+    "name": "przej\u015bcie nadziemne dla pieszych",
+    "meaning": "D-36 \u201eprzej\u015bcie nadziemne dla pieszych\u201d,",
+    "source_id": "zsd#par55.pkt3"
+  },
+  {
+    "code": "D-36a",
+    "name": "schody ruchome w g\u00f3r\u0119",
+    "meaning": "D-36a \u201eschody ruchome w g\u00f3r\u0119\u201d",
+    "source_id": "zsd#par55.pkt4"
+  },
+  {
+    "code": "D-37",
+    "name": "tunel",
+    "meaning": "Znak D-37 \u201etunel\u201d oznacza wjazd do tunelu. Wyjazd z tunelu jest oznaczony znakiem D-38 \u201ekoniec tunelu\u201d.",
+    "source_id": "zsd#par56.ust1"
+  },
+  {
+    "code": "D-38",
+    "name": "koniec tunelu",
+    "meaning": "Znak D-37 \u201etunel\u201d oznacza wjazd do tunelu. Wyjazd z tunelu jest oznaczony znakiem D-38 \u201ekoniec tunelu\u201d.",
+    "source_id": "zsd#par56.ust1"
+  },
+  {
+    "code": "D-39",
+    "name": "dopuszczalne pr\u0119dko\u015bci",
+    "meaning": "Znak D-39 \u201edopuszczalne pr\u0119dko\u015bci\u201d informuje o dopuszczalnych pr\u0119dko\u015bciach obowi\u0105zuj\u0105cych na terytorium Rzeczypospolitej Polskiej.",
+    "source_id": "zsd#par57.ust1"
+  },
+  {
+    "code": "D-39a",
+    "name": "op\u0142aty drogowe",
+    "meaning": "Znak D-39a \u201eop\u0142aty drogowe\u201d informuje o op\u0142atach drogowych wnoszonych za przejazd po drogach publicznych na terytorium Rzeczypospolitej Polskiej.",
+    "source_id": "zsd#par57a"
+  },
+  {
+    "code": "D-40",
+    "name": "strefa zamieszkania",
+    "meaning": "Znak D-40 \u201estrefa zamieszkania\u201d oznacza wjazd do strefy zamieszkania. Znak D-41 \u201ekoniec strefy zamieszkania\u201d oznacza wyjazd ze strefy zamieszkania.",
+    "source_id": "zsd#par58.ust1"
+  },
+  {
+    "code": "D-41",
+    "name": "koniec strefy zamieszkania",
+    "meaning": "Znak D-40 \u201estrefa zamieszkania\u201d oznacza wjazd do strefy zamieszkania. Znak D-41 \u201ekoniec strefy zamieszkania\u201d oznacza wyjazd ze strefy zamieszkania.",
+    "source_id": "zsd#par58.ust1"
+  },
+  {
+    "code": "D-42",
+    "name": "obszar zabudowany",
+    "meaning": "Znak D-42 \u201eobszar zabudowany\u201d oznacza wjazd na obszar zabudowany. Znak D-43 \u201ekoniec obszaru zabudowanego\u201d oznacza wyjazd z obszaru zabudowanego.",
+    "source_id": "zsd#par58.ust3"
+  },
+  {
+    "code": "D-43",
+    "name": "koniec obszaru zabudowanego",
+    "meaning": "Znak D-42 \u201eobszar zabudowany\u201d oznacza wjazd na obszar zabudowany. Znak D-43 \u201ekoniec obszaru zabudowanego\u201d oznacza wyjazd z obszaru zabudowanego.",
+    "source_id": "zsd#par58.ust3"
+  },
+  {
+    "code": "D-44",
+    "name": "strefa p\u0142atnego parkowania",
+    "meaning": "Znak D-44 \u201estrefa p\u0142atnego parkowania\u201d oznacza wjazd do strefy, w kt\u00f3rej za post\u00f3j pojazdu samochodowego jest pobierana op\u0142ata. Znak D-45 \u201ekoniec strefy p\u0142atnego parkowania\u201d oznacza wyjazd ze strefy p\u0142atnego parkowania.",
+    "source_id": "zsd#par58.ust4"
+  },
+  {
+    "code": "D-45",
+    "name": "koniec strefy p\u0142atnego parkowania",
+    "meaning": "Znak D-44 \u201estrefa p\u0142atnego parkowania\u201d oznacza wjazd do strefy, w kt\u00f3rej za post\u00f3j pojazdu samochodowego jest pobierana op\u0142ata. Znak D-45 \u201ekoniec strefy p\u0142atnego parkowania\u201d oznacza wyjazd ze strefy p\u0142atnego parkowania.",
+    "source_id": "zsd#par58.ust4"
+  },
+  {
+    "code": "D-46",
+    "name": "droga wewn\u0119trzna",
+    "meaning": "Znak D-46 \u201edroga wewn\u0119trzna\u201d oznacza pocz\u0105tek og\u00f3lnodost\u0119pnej drogi niepublicznej; napis umieszczony na znaku wskazuje zarz\u0105dc\u0119 tej drogi. Znak D-47 \u201ekoniec drogi wewn\u0119trznej\u201d oznacza wyjazd z takiej drogi na drog\u0119 publiczn\u0105.",
+    "source_id": "zsd#par58.ust5"
+  },
+  {
+    "code": "D-47",
+    "name": "koniec drogi wewn\u0119trznej",
+    "meaning": "Znak D-46 \u201edroga wewn\u0119trzna\u201d oznacza pocz\u0105tek og\u00f3lnodost\u0119pnej drogi niepublicznej; napis umieszczony na znaku wskazuje zarz\u0105dc\u0119 tej drogi. Znak D-47 \u201ekoniec drogi wewn\u0119trznej\u201d oznacza wyjazd z takiej drogi na drog\u0119 publiczn\u0105.",
+    "source_id": "zsd#par58.ust5"
+  },
+  {
+    "code": "D-48",
+    "name": "zmiana pierwsze\u0144stwa",
+    "meaning": "Znak D-48 \u201ezmiana pierwsze\u0144stwa\u201d uprzedza o maj\u0105cej nast\u0105pi\u0107 lub niedawno wprowadzonej zmianie obowi\u0105zuj\u0105cych dotychczas zasad pierwsze\u0144stwa na najbli\u017cszym skrzy\u017cowaniu; umieszczony pod znakiem napis okre\u015bla dat\u0119 wprowadzenia nowej zasady pierwsze\u0144stwa pokazanej znakiem A-5 lub A-7.",
+    "source_id": "zsd#par59"
+  },
+  {
+    "code": "D-49",
+    "name": "pob\u00f3r op\u0142at",
+    "meaning": "Znak D-49 \u201epob\u00f3r op\u0142at\u201d uprzedza o miejscu, w kt\u00f3rym s\u0105 pobierane op\u0142aty za przejazd.",
+    "source_id": "zsd#par60"
+  },
+  {
+    "code": "D-50",
+    "name": "zatoka",
+    "meaning": "Znak D-50 \u201ezatoka\u201d informuje o zatoce wyst\u0119puj\u0105cej w tunelu.",
+    "source_id": "zsd#par60a.ust1"
+  },
+  {
+    "code": "D-51",
+    "name": "automatyczna kontrola pr\u0119dko\u015bci",
+    "meaning": "Znak D-51 \u201eautomatyczna kontrola pr\u0119dko\u015bci\u201d uprzedza o miejscu, w kt\u00f3rym pr\u0119dko\u015b\u0107 jazdy jest kontrolowana i rejestrowana przez stacjonarne urz\u0105dzenie rejestruj\u0105ce.",
+    "source_id": "zsd#par60b.ust1"
+  },
+  {
+    "code": "D-51b",
+    "name": "koniec automatycznej kontroli \u015bredniej pr\u0119dko\u015bci",
+    "meaning": "Znak D-51b \u201ekoniec automatycznej kontroli \u015bredniej pr\u0119dko\u015bci\u201d informuje o ko\u0144cu odcinka drogi, na kt\u00f3rym \u015brednia pr\u0119dko\u015b\u0107 jazdy jest kontrolowana i rejestrowana przez stacjonarne urz\u0105dzenie rejestruj\u0105ce.",
+    "source_id": "zsd#par60b.ust3"
+  },
+  {
+    "code": "D-54",
+    "name": "strefa czystego transportu",
+    "meaning": "Znak D-54 \u201estrefa czystego transportu\u201d oznacza wjazd do strefy czystego transportu. Znak D-55 \u201ekoniec strefy czystego transportu\u201d oznacza wyjazd ze strefy czystego transportu.",
+    "source_id": "zsd#par60d"
+  },
+  {
+    "code": "D-55",
+    "name": "koniec strefy czystego transportu",
+    "meaning": "Znak D-54 \u201estrefa czystego transportu\u201d oznacza wjazd do strefy czystego transportu. Znak D-55 \u201ekoniec strefy czystego transportu\u201d oznacza wyjazd ze strefy czystego transportu.",
+    "source_id": "zsd#par60d"
+  },
+  {
+    "code": "E-1",
+    "name": "tablica przeddrogowskazowa",
+    "meaning": "Znak E-l \u201etablica przeddrogowskazowa\u201d uprzedza o skrzy\u017cowaniu.",
+    "source_id": "zsd#par62.ust1"
+  },
+  {
+    "code": "E-2a",
+    "name": "drogowskaz tablicowy umieszczany obok jezdni",
+    "meaning": "E-2a \u201edrogowskaz tablicowy umieszczany obok jezdni\u201d,",
+    "source_id": "zsd#par63.ust1.pkt1"
+  },
+  {
+    "code": "E-2b",
+    "name": "drogowskaz tablicowy umieszczany nad jezdni\u0105",
+    "meaning": "E-2b \u201edrogowskaz tablicowy umieszczany nad jezdni\u0105\u201d,",
+    "source_id": "zsd#par63.ust1.pkt2"
+  },
+  {
+    "code": "E-2c",
+    "name": "drogowskaz tablicowy umieszczany obok jezdni na autostradzie",
+    "meaning": "E-2c \u201edrogowskaz tablicowy umieszczany obok jezdni na autostradzie\u201d,",
+    "source_id": "zsd#par63.ust1.pkt3"
+  },
+  {
+    "code": "E-2d",
+    "name": "drogowskaz tablicowy umieszczany nad jezdni\u0105 na autostradzie",
+    "meaning": "E-2d \u201edrogowskaz tablicowy umieszczany nad jezdni\u0105 na autostradzie\u201d,",
+    "source_id": "zsd#par63.ust1.pkt4"
+  },
+  {
+    "code": "E-2e",
+    "name": "drogowskaz tablicowy umieszczany obok jezdni przed wjazdem na autostrad\u0119",
+    "meaning": "E-2e \u201edrogowskaz tablicowy umieszczany obok jezdni przed wjazdem na autostrad\u0119\u201d,",
+    "source_id": "zsd#par63.ust1.pkt5"
+  },
+  {
+    "code": "E-2f",
+    "name": "drogowskaz tablicowy umieszczany nad jezdni\u0105 przed wjazdem na autostrad\u0119",
+    "meaning": "E-2f \u201edrogowskaz tablicowy umieszczany nad jezdni\u0105 przed wjazdem na autostrad\u0119\u201d,",
+    "source_id": "zsd#par63.ust1.pkt6"
+  },
+  {
+    "code": "E-3",
+    "name": "drogowskaz w kszta\u0142cie strza\u0142y do miejscowo\u015bci wskazuj\u0105cy numer drogi",
+    "meaning": "E-3 \u201edrogowskaz w kszta\u0142cie strza\u0142y do miejscowo\u015bci wskazuj\u0105cy numer drogi\u201d,",
+    "source_id": "zsd#par63.ust1.pkt7"
+  },
+  {
+    "code": "E-4",
+    "name": "drogowskaz w kszta\u0142cie strza\u0142y do miejscowo\u015bci podaj\u0105cy do niej odleg\u0142o\u015b\u0107",
+    "meaning": "E-4 \u201edrogowskaz w kszta\u0142cie strza\u0142y do miejscowo\u015bci podaj\u0105cy do niej odleg\u0142o\u015b\u0107\u201d,",
+    "source_id": "zsd#par63.ust1.pkt8"
+  },
+  {
+    "code": "E-5",
+    "name": "drogowskaz do dzielnicy miasta",
+    "meaning": "E-5 \u201edrogowskaz do dzielnicy miasta\u201d",
+    "source_id": "zsd#par63.ust1.pkt9"
+  },
+  {
+    "code": "E-6",
+    "name": "drogowskaz do lotniska",
+    "meaning": "E-6 \u201edrogowskaz do lotniska\u201d,",
+    "source_id": "zsd#par63.ust2.pkt1"
+  },
+  {
+    "code": "E-6a",
+    "name": "drogowskaz do dworca lub stacji kolejowej",
+    "meaning": "E-6a \u201edrogowskaz do dworca lub stacji kolejowej\u201d,",
+    "source_id": "zsd#par63.ust2.pkt2"
+  },
+  {
+    "code": "E-6b",
+    "name": "drogowskaz do dworca autobusowego",
+    "meaning": "E-6b \u201edrogowskaz do dworca autobusowego\u201d,",
+    "source_id": "zsd#par63.ust2.pkt3"
+  },
+  {
+    "code": "E-6c",
+    "name": "drogowskaz do przystani promowej",
+    "meaning": "E-6c \u201edrogowskaz do przystani promowej\u201d",
+    "source_id": "zsd#par63.ust2.pkt4"
+  },
+  {
+    "code": "E-7",
+    "name": "drogowskaz do przystani wodnej lub \u017ceglugi",
+    "meaning": "E-7 \u201edrogowskaz do przystani wodnej lub \u017ceglugi\u201d,",
+    "source_id": "zsd#par63.ust5.pkt1"
+  },
+  {
+    "code": "E-8",
+    "name": "drogowskaz do pla\u017cy lub miejsca k\u0105pielowego",
+    "meaning": "E-8 \u201edrogowskaz do pla\u017cy lub miejsca k\u0105pielowego\u201d,",
+    "source_id": "zsd#par63.ust5.pkt2"
+  },
+  {
+    "code": "E-9",
+    "name": "drogowskaz do muzeum",
+    "meaning": "E-9 \u201edrogowskaz do muzeum\u201d,",
+    "source_id": "zsd#par63.ust5.pkt3"
+  },
+  {
+    "code": "E-10",
+    "name": "drogowskaz do zabytku jako dobra kultury",
+    "meaning": "E-10 \u201edrogowskaz do zabytku jako dobra kultury\u201d,",
+    "source_id": "zsd#par63.ust5.pkt4"
+  },
+  {
+    "code": "E-12a",
+    "name": "drogowskaz do szlaku rowerowego",
+    "meaning": "E-12a \u201edrogowskaz do szlaku rowerowego\u201d",
+    "source_id": "zsd#par63.ust5.pkt7"
+  },
+  {
+    "code": "E-13",
+    "name": "tablica kierunkowa",
+    "meaning": "Znak E-13 \u201etablica kierunkowa\u201d wskazuje kierunek i odleg\u0142o\u015b\u0107 do g\u0142\u00f3wnych miejscowo\u015bci po\u0142o\u017conych przy danej drodze.",
+    "source_id": "zsd#par64.ust1"
+  },
+  {
+    "code": "E-14",
+    "name": "tablica szlaku drogowego",
+    "meaning": "Znaki E-14 \u201etablica szlaku drogowego\u201d, E-14a \u201etablica szlaku drogowego na autostradzie\u201d wskazuj\u0105 numer drogi i odleg\u0142o\u015b\u0107 do g\u0142\u00f3wnych miejscowo\u015bci po\u0142o\u017conych przy danym szlaku drogowym.",
+    "source_id": "zsd#par64.ust2"
+  },
+  {
+    "code": "E-14a",
+    "name": "tablica szlaku drogowego na autostradzie",
+    "meaning": "Znaki E-14 \u201etablica szlaku drogowego\u201d, E-14a \u201etablica szlaku drogowego na autostradzie\u201d wskazuj\u0105 numer drogi i odleg\u0142o\u015b\u0107 do g\u0142\u00f3wnych miejscowo\u015bci po\u0142o\u017conych przy danym szlaku drogowym.",
+    "source_id": "zsd#par64.ust2"
+  },
+  {
+    "code": "E-15a",
+    "name": "numer drogi krajowej o dopuszczalnym nacisku osi pojazdu do 11,5 t",
+    "meaning": "E-15a \u201enumer drogi krajowej o dopuszczalnym nacisku osi pojazdu do 11,5 t\u201d,",
+    "source_id": "zsd#par65.ust1.pkt1"
+  },
+  {
+    "code": "E-15b",
+    "name": "numer drogi wojew\u00f3dzkiej o dopuszczalnym nacisku osi pojazdu do 8 t",
+    "meaning": "E-15b \u201enumer drogi wojew\u00f3dzkiej o dopuszczalnym nacisku osi pojazdu do 8 t\u201d,",
+    "source_id": "zsd#par65.ust1.pkt2"
+  },
+  {
+    "code": "E-15c",
+    "name": "numer autostrady",
+    "meaning": "E-15c \u201enumer autostrady\u201d,",
+    "source_id": "zsd#par65.ust1.pkt3"
+  },
+  {
+    "code": "E-15d",
+    "name": "numer drogi ekspresowej",
+    "meaning": "E-15d \u201enumer drogi ekspresowej\u201d,",
+    "source_id": "zsd#par65.ust1.pkt4"
+  },
+  {
+    "code": "E-15e",
+    "name": "numer drogi wojew\u00f3dzkiej o dopuszczalnym nacisku osi pojazdu do 10 t",
+    "meaning": "E-15e \u201enumer drogi wojew\u00f3dzkiej o dopuszczalnym nacisku osi pojazdu do 10 t\u201d,",
+    "source_id": "zsd#par65.ust1.pkt5"
+  },
+  {
+    "code": "E-15f",
+    "name": "numer drogi krajowej o dopuszczalnym nacisku osi pojazdu do 10 t",
+    "meaning": "E-15f \u201enumer drogi krajowej o dopuszczalnym nacisku osi pojazdu do 10 t\u201d,",
+    "source_id": "zsd#par65.ust1.pkt6"
+  },
+  {
+    "code": "E-15g",
+    "name": "numer drogi krajowej o dopuszczalnym nacisku osi pojazdu do 8 t",
+    "meaning": "E-15g \u201enumer drogi krajowej o dopuszczalnym nacisku osi pojazdu do 8 t\u201d,",
+    "source_id": "zsd#par65.ust1.pkt7"
+  },
+  {
+    "code": "E-15h",
+    "name": "numer drogi wojew\u00f3dzkiej o dopuszczalnym nacisku osi pojazdu do 11,5 t",
+    "meaning": "E-15h \u201enumer drogi wojew\u00f3dzkiej o dopuszczalnym nacisku osi pojazdu do 11,5 t\u201d,",
+    "source_id": "zsd#par65.ust1.pkt8"
+  },
+  {
+    "code": "E-16",
+    "name": "numer szlaku mi\u0119dzynarodowego",
+    "meaning": "E-16 \u201enumer szlaku mi\u0119dzynarodowego\u201d wskazuj\u0105 numer i rodzaj (kategori\u0119) drogi.",
+    "source_id": "zsd#par65.ust1.pkt9"
+  },
+  {
+    "code": "E-17a",
+    "name": "miejscowo\u015b\u0107",
+    "meaning": "Znak E-17a \u201emiejscowo\u015b\u0107\u201d oznacza wjazd do miejscowo\u015bci.",
+    "source_id": "zsd#par66.ust1"
+  },
+  {
+    "code": "E-18a",
+    "name": "koniec miejscowo\u015bci",
+    "meaning": "Znak E-18a \u201ekoniec miejscowo\u015bci\u201d oznacza wyjazd z miejscowo\u015bci.",
+    "source_id": "zsd#par66.ust2"
+  },
+  {
+    "code": "E-19a",
+    "name": "obwodnica",
+    "meaning": "Znak E-19a \u201eobwodnica\u201d wskazuje na skrzy\u017cowaniu kierunek do obwodnicy miasta.",
+    "source_id": "zsd#par66.ust3"
+  },
+  {
+    "code": "E-20",
+    "name": "tablica w\u0119z\u0142a drogowego na autostradzie",
+    "meaning": "Znak E-20 \u201etablica w\u0119z\u0142a drogowego na autostradzie\u201d informuje o zbli\u017caniu si\u0119 do wyjazdu z autostrady; liczby umieszczone na znaku wskazuj\u0105: g\u00f3rna - numer wyjazdu, dolna - odleg\u0142o\u015b\u0107 tablicy od wyjazdu; zamiast liczby wskazuj\u0105cej numer wyjazdu na znaku mo\u017ce by\u0107 podawana nazwa w\u0119z\u0142a.",
+    "source_id": "zsd#par66.ust4"
+  },
+  {
+    "code": "E-21",
+    "name": "dzielnica (osiedle)",
+    "meaning": "Znak E-21 \u201edzielnica (osiedle)\u201d informuje o wje\u017adzie do dzielnicy lub osiedla; znak z napisem \u201eCentrum\u201d informuje o wje\u017adzie do centrum miasta.",
+    "source_id": "zsd#par66.ust5"
+  },
+  {
+    "code": "E-22a",
+    "name": "samochodowy szlak turystyczny",
+    "meaning": "Znak E-22a \u201esamochodowy szlak turystyczny\u201d wskazuje pocz\u0105tek wyznaczonego samochodowego szlaku turystycznego; na znaku obok nazwy szlaku mog\u0105 by\u0107 umieszczone symbol szlaku oraz symbol organizacji turystycznej wytyczaj\u0105cej szlak.",
+    "source_id": "zsd#par67.ust1"
+  },
+  {
+    "code": "E-22b",
+    "name": "obiekt na samochodowym szlaku turystycznym",
+    "meaning": "Znak E-22b \u201eobiekt na samochodowym szlaku turystycznym\u201d wskazuje obiekt turystyczny na samochodowym szlaku turystycznym; na znaku umieszcza si\u0119 symbol obiektu turystycznego lub wypoczynkowego.",
+    "source_id": "zsd#par67.ust2"
+  },
+  {
+    "code": "E-22c",
+    "name": "informacja o obiektach turystycznych",
+    "meaning": "Znak E-22c \u201einformacja o obiektach turystycznych\u201d informuje o wyst\u0119puj\u0105cych obiektach turystycznych na terenie wskazanym na znaku.",
+    "source_id": "zsd#par67.ust3"
+  },
+  {
+    "code": "F-1",
+    "name": "przej\u015bcie graniczne",
+    "meaning": "Znak F-l \u201eprzej\u015bcie graniczne\u201d informuje o czynnym przej\u015bciu granicznym.",
+    "source_id": "zsd#par69.ust1"
+  },
+  {
+    "code": "F-2",
+    "name": "przekraczanie granicy zabronione",
+    "meaning": "Znak F-2 \u201eprzekraczanie granicy zabronione\u201d informuje, \u017ce ruch przez granic\u0119 jest zamkni\u0119ty.",
+    "source_id": "zsd#par69.ust2"
+  },
+  {
+    "code": "F-2a",
+    "name": "granica pa\u0144stwa",
+    "meaning": "Znak F-2a \u201egranica pa\u0144stwa\u201d informuje o miejscu przekroczenia granicy Rzeczypospolitej Polskiej.",
+    "source_id": "zsd#par69.ust2a"
+  },
+  {
+    "code": "F-3",
+    "name": "granica obszaru administracyjnego",
+    "meaning": "Znak F-3 \u201egranica obszaru administracyjnego\u201d z napisami \u201ewojew\u00f3dztwo\u201d, \u201epowiat\u201d lub \u201egmina\u201d i umieszczonymi nazwami informuje o wje\u017adzie odpowiednio na obszar wojew\u00f3dztwa, powiatu i gminy, powiatu i gminy albo gminy.",
+    "source_id": "zsd#par69.ust3"
+  },
+  {
+    "code": "F-4",
+    "name": "nazwa rzeki",
+    "meaning": "Znak F-4 \u201enazwa rzeki\u201d podaje nazw\u0119 rzeki lub innego cieku wodnego, nad kt\u00f3rym przebiega droga.",
+    "source_id": "zsd#par69.ust4"
+  },
+  {
+    "code": "F-5",
+    "name": "uprzedzenie o zakazie",
+    "meaning": "Znak F-5 \u201euprzedzenie o zakazie\u201d uprzedza o znaku zakazu umieszczonym na drodze w odleg\u0142o\u015bci wskazanej na znaku.",
+    "source_id": "zsd#par70.ust1"
+  },
+  {
+    "code": "F-6",
+    "name": "znak uprzedzaj\u0105cy umieszczany przed skrzy\u017cowaniem",
+    "meaning": "Znak F-6 \u201eznak uprzedzaj\u0105cy umieszczany przed skrzy\u017cowaniem\u201d uprzedza o wskazanym na nim odpowiednim znakiem niebezpiecze\u0144stwie lub zakazie wyst\u0119puj\u0105cym za skrzy\u017cowaniem na wskazanej drodze.",
+    "source_id": "zsd#par70.ust2"
+  },
+  {
+    "code": "F-7",
+    "name": "spos\u00f3b jazdy w zwi\u0105zku z zakazem skr\u0119cania w lewo",
+    "meaning": "Znak F-7 \u201espos\u00f3b jazdy w zwi\u0105zku z zakazem skr\u0119cania w lewo\u201d wskazuje dojazd do drogi, w kt\u00f3r\u0105 skr\u0119canie w lewo jest zabronione.",
+    "source_id": "zsd#par71.ust1"
+  },
+  {
+    "code": "F-8",
+    "name": "objazd w zwi\u0105zku z zamkni\u0119ciem drogi",
+    "meaning": "Znak F-8 \u201eobjazd w zwi\u0105zku z zamkni\u0119ciem drogi\u201d wskazuje wyznaczony objazd; je\u017celi na znaku F-8 umieszczono znak zakazuj\u0105cy wjazdu okre\u015blonych pojazd\u00f3w, oznacza to, \u017ce objazd dotyczy pojazd\u00f3w wskazanych na znaku zakazu.",
+    "source_id": "zsd#par71.ust2"
+  },
+  {
+    "code": "F-9",
+    "name": "znak prowadz\u0105cy na drodze objazdowej",
+    "meaning": "Znak F-9 \u201eznak prowadz\u0105cy na drodze objazdowej\u201d wskazuje kierunek ruchu pojazd\u00f3w na wyznaczonym obje\u017adzie.",
+    "source_id": "zsd#par71.ust3"
+  },
+  {
+    "code": "F-10",
+    "name": "kierunki na pasach ruchu",
+    "meaning": "Umieszczony obok jezdni znak F-10 \u201ekierunki na pasach ruchu\u201d wskazuje dozwolone, zgodnie ze strza\u0142kami umieszczonymi na znaku, kierunki jazdy z poszczeg\u00f3lnych pas\u00f3w ruchu.",
+    "source_id": "zsd#par72.ust1"
+  },
+  {
+    "code": "F-11",
+    "name": "kierunki na pasie ruchu",
+    "meaning": "Umieszczony nad pasem ruchu znak F-11 \u201ekierunki na pasie ruchu\u201d wskazuje dozwolone, zgodnie ze strza\u0142kami umieszczonymi na znaku, kierunki jazdy z pasa ruchu, nad kt\u00f3rym znak zosta\u0142 umieszczony.",
+    "source_id": "zsd#par72.ust2"
+  },
+  {
+    "code": "F-12",
+    "name": "znak wskazuj\u0105cy przejazd tranzytowy umieszczany przed skrzy\u017cowaniem",
+    "meaning": "F-12 \u201eznak wskazuj\u0105cy przejazd tranzytowy umieszczany przed skrzy\u017cowaniem\u201d,",
+    "source_id": "zsd#par73.pkt1"
+  },
+  {
+    "code": "F-13",
+    "name": "przejazd tranzytowy",
+    "meaning": "F-13 \u201eprzejazd tranzytowy\u201d",
+    "source_id": "zsd#par73.pkt2"
+  },
+  {
+    "code": "F-14a",
+    "name": "tablica wska\u017anikowa na autostradzie umieszczana w odleg\u0142o\u015bci 300 m przed pasem wy\u0142\u0105czania",
+    "meaning": "F-14a \u201etablica wska\u017anikowa na autostradzie umieszczana w odleg\u0142o\u015bci 300 m przed pasem wy\u0142\u0105czania\u201d,",
+    "source_id": "zsd#par74.pkt1"
+  },
+  {
+    "code": "F-15",
+    "name": "niesymetryczny podzia\u0142 jezdni dla przeciwnych kierunk\u00f3w ruchu",
+    "meaning": "Znak F-15 \u201eniesymetryczny podzia\u0142 jezdni dla przeciwnych kierunk\u00f3w ruchu\u201d wskazuje pasy ruchu przeznaczone do jazdy w podanych kierunkach.",
+    "source_id": "zsd#par75.ust1"
+  },
+  {
+    "code": "F-16",
+    "name": "koniec pasa ruchu na jezdni dwukierunkowej",
+    "meaning": "F-16 \u201ekoniec pasa ruchu na jezdni dwukierunkowej\u201d,",
+    "source_id": "zsd#par75.ust2.pkt1"
+  },
+  {
+    "code": "F-17",
+    "name": "koniec pasa ruchu na jezdni jednokierunkowej",
+    "meaning": "F-17 \u201ekoniec pasa ruchu na jezdni jednokierunkowej\u201d",
+    "source_id": "zsd#par75.ust2.pkt2"
+  },
+  {
+    "code": "F-18",
+    "name": "przeciwny kierunek dla okre\u015blonych pojazd\u00f3w",
+    "meaning": "Znak F-18 \u201eprzeciwny kierunek dla okre\u015blonych pojazd\u00f3w\u201d wskazuje lewy pas ruchu przeznaczony tylko dla pojazd\u00f3w okre\u015blonych na znaku, poruszaj\u0105cych si\u0119 w kierunku przeciwnym.",
+    "source_id": "zsd#par75.ust3"
+  },
+  {
+    "code": "F-19",
+    "name": "pas ruchu dla okre\u015blonych pojazd\u00f3w",
+    "meaning": "Znak F-19 \u201epas ruchu dla okre\u015blonych pojazd\u00f3w\u201d wskazuje wyznaczony na jezdni pas ruchu przeznaczony dla pojazd\u00f3w wskazanych na znaku.",
+    "source_id": "zsd#par75.ust4"
+  },
+  {
+    "code": "F-20",
+    "name": "cz\u0119\u015b\u0107 drogi (pas ruchu) dla okre\u015blonych pojazd\u00f3w",
+    "meaning": "Znak F-20 \u201ecz\u0119\u015b\u0107 drogi (pas ruchu) dla okre\u015blonych pojazd\u00f3w\u201d wskazuje drog\u0119 lub jej cz\u0119\u015b\u0107 przeznaczon\u0105 dla pojazd\u00f3w, kt\u00f3rych symbol zosta\u0142 umieszczony na znaku. Zamiast symbolu pojazdu o dopuszczalnej masie ca\u0142kowitej do 3,5 t na znaku mo\u017ce by\u0107 umieszczony symbol pojazdu stosowany na tabliczkach, o kt\u00f3rych mowa w \u00a7 23 ust. 2, odpowiednio do sposobu przeznaczenia drogi lub jej cz\u0119\u015bci.",
+    "source_id": "zsd#par76"
+  },
+  {
+    "code": "F-21",
+    "name": "ruch skierowany na s\u0105siedni\u0105 jezdni\u0119",
+    "meaning": "Znak F-21 \u201eruch skierowany na s\u0105siedni\u0105 jezdni\u0119\u201d wskazuje zjazd na s\u0105siedni\u0105 jezdni\u0119 w zwi\u0105zku z tymczasow\u0105 organizacj\u0105 ruchu.",
+    "source_id": "zsd#par77.ust1"
+  },
+  {
+    "code": "F-22",
+    "name": "ograniczenia na pasie ruchu",
+    "meaning": "Znak F-22 \u201eograniczenia na pasie ruchu\u201d wskazuje pas ruchu, na kt\u00f3rym jest zabroniony ruch pojazd\u00f3w okre\u015blonych symbolem znaku zakazu.",
+    "source_id": "zsd#par77.ust2"
+  },
+  {
+    "code": "G-1a",
+    "name": "s\u0142upek wska\u017anikowy z trzema kreskami umieszczany po prawej stronie jezdni",
+    "meaning": "G-1a \u201es\u0142upek wska\u017anikowy z trzema kreskami umieszczany po prawej stronie jezdni\u201d,",
+    "source_id": "zsd#par78.ust1.pkt1"
+  },
+  {
+    "code": "G-1c",
+    "name": "s\u0142upek wska\u017anikowy z jedn\u0105 kresk\u0105 umieszczany po prawej stronie jezdni",
+    "meaning": "G-1c \u201es\u0142upek wska\u017anikowy z jedn\u0105 kresk\u0105 umieszczany po prawej stronie jezdni\u201d,",
+    "source_id": "zsd#par78.ust1.pkt3"
+  },
+  {
+    "code": "G-1d",
+    "name": "s\u0142upek wska\u017anikowy z trzema kreskami umieszczany po lewej stronie jezdni",
+    "meaning": "G-1d \u201es\u0142upek wska\u017anikowy z trzema kreskami umieszczany po lewej stronie jezdni\u201d,",
+    "source_id": "zsd#par78.ust1.pkt4"
+  },
+  {
+    "code": "G-1e",
+    "name": "s\u0142upek wska\u017anikowy z dwiema kreskami umieszczany po lewej stronie jezdni",
+    "meaning": "G-1e \u201es\u0142upek wska\u017anikowy z dwiema kreskami umieszczany po lewej stronie jezdni\u201d,",
+    "source_id": "zsd#par78.ust1.pkt5"
+  },
+  {
+    "code": "G-1f",
+    "name": "s\u0142upek wska\u017anikowy z jedn\u0105 kresk\u0105 umieszczany po lewej stronie jezdni",
+    "meaning": "G-1f \u201es\u0142upek wska\u017anikowy z jedn\u0105 kresk\u0105 umieszczany po lewej stronie jezdni\u201d informuj\u0105 o zbli\u017caniu si\u0119 do przejazdu kolejowego.",
+    "source_id": "zsd#par78.ust1.pkt6"
+  },
+  {
+    "code": "G-2",
+    "name": "sie\u0107 pod napi\u0119ciem",
+    "meaning": "Znak G-2 \u201esie\u0107 pod napi\u0119ciem\u201d oznacza, \u017ce nad przejazdem kolejowym jest zawieszona sie\u0107 trakcyjna pod napi\u0119ciem.",
+    "source_id": "zsd#par78.ust4"
+  },
+  {
+    "code": "G-3",
+    "name": "krzy\u017c \u015bw. Andrzeja przed przejazdem kolejowym jednotorowym",
+    "meaning": "G-3 \u201ekrzy\u017c \u015bw. Andrzeja przed przejazdem kolejowym jednotorowym\u201d,",
+    "source_id": "zsd#par78.ust5.pkt1"
+  },
+  {
+    "code": "G-4",
+    "name": "krzy\u017c \u015bw. Andrzeja przed przejazdem kolejowym wielotorowym",
+    "meaning": "G-4 \u201ekrzy\u017c \u015bw. Andrzeja przed przejazdem kolejowym wielotorowym\u201d",
+    "source_id": "zsd#par78.ust5.pkt2"
+  },
+  {
+    "code": "AT-1",
+    "name": "sygnalizacja \u015bwietlna",
+    "meaning": "Znak AT-1 \u201esygnalizacja \u015bwietlna\u201d ostrzega o zbli\u017caniu si\u0119 do miejsca, w kt\u00f3rym ruch tramwaj\u00f3w jest kierowany za pomoc\u0105 tr\u00f3jbarwnej sygnalizacji \u015bwietlnej.",
+    "source_id": "zsd#par79.ust1"
+  },
+  {
+    "code": "AT-2",
+    "name": "sygnalizacja \u015bwietlna wzbudzana",
+    "meaning": "Znak AT-2 \u201esygnalizacja \u015bwietlna wzbudzana\u201d ostrzega o zbli\u017caniu si\u0119 do skrzy\u017cowania, na kt\u00f3rym tramwaj wzbudza wydzielon\u0105 dla siebie faz\u0119.",
+    "source_id": "zsd#par79.ust2"
+  },
+  {
+    "code": "AT-3",
+    "name": "niebezpieczny zjazd",
+    "meaning": "Znak AT-3 \u201eniebezpieczny zjazd\u201d ostrzega o znacznym spadku pod\u0142u\u017cnym toru tramwajowego, o warto\u015bci podanej na znaku.",
+    "source_id": "zsd#par79.ust3"
+  },
+  {
+    "code": "AT-4",
+    "name": "stromy podjazd",
+    "meaning": "Znak AT-4 \u201estromy podjazd\u201d ostrzega o znacznym wzniesieniu toru tramwajowego, o warto\u015bci podanej na znaku.",
+    "source_id": "zsd#par79.ust4"
+  },
+  {
+    "code": "AT-5",
+    "name": "ruch kolizyjny",
+    "meaning": "Znak AT-5 \u201eruch kolizyjny\u201d ostrzega o zbli\u017caniu si\u0119 do skrzy\u017cowania z sygnalizacj\u0105 \u015bwietln\u0105, na kt\u00f3rym skr\u0119caj\u0105cy motorniczy, opuszczaj\u0105c skrzy\u017cowanie, jest obowi\u0105zany ust\u0105pi\u0107 pierwsze\u0144stwa uczestnikom ruchu poruszaj\u0105cym si\u0119 w kierunku na wprost.",
+    "source_id": "zsd#par79.ust5"
+  },
+  {
+    "code": "BT-1",
+    "name": "ograniczenie pr\u0119dko\u015bci",
+    "meaning": "Znak BT-1 \u201eograniczenie pr\u0119dko\u015bci\u201d oznacza zakaz przekraczania pr\u0119dko\u015bci okre\u015blonej na znaku liczb\u0105 kilometr\u00f3w na godzin\u0119 przez kieruj\u0105cego tramwajem jad\u0105cego torem, przy kt\u00f3rym jest on umieszczony.",
+    "source_id": "zsd#par81.ust1"
+  },
+  {
+    "code": "BT-2",
+    "name": "koniec ograniczenia pr\u0119dko\u015bci",
+    "meaning": "Zakaz wyra\u017cony znakiem BT-1 obowi\u0105zuje od miejsca umieszczenia znaku do najbli\u017cszego skrzy\u017cowania (rozwidlenia) tor\u00f3w lub miejsca ustawienia znaku BT-2 \u201ekoniec ograniczenia pr\u0119dko\u015bci\u201d.",
+    "source_id": "zsd#par81.ust2"
+  },
+  {
+    "code": "BT-3",
+    "name": "blokada zwrotnicy",
+    "meaning": "Znak BT-3 \u201eblokada zwrotnicy\u201d oznacza zakaz wjazdu kieruj\u0105cego tramwajem pod urz\u0105dzenie steruj\u0105ce zwrotnic\u0105, a\u017c poprzedni tramwaj nie opu\u015bci zwrotnicy.",
+    "source_id": "zsd#par81.ust3"
+  },
+  {
+    "code": "BT-4",
+    "name": "stop - zwrotnica eksploatowana jednostronnie",
+    "meaning": "Znak BT-4 \u201estop - zwrotnica eksploatowana jednostronnie\u201d oznacza zakaz wjazdu kieruj\u0105cego tramwajem na zwrotnic\u0119 bez zatrzymania si\u0119 przed zwrotnic\u0105 i obowi\u0105zek sprawdzenia, czy po\u0142o\u017cenie iglicy jest prawid\u0142owe.",
+    "source_id": "zsd#par81.ust4"
+  },
+  {
+    "code": "R-1",
+    "name": "szlak rowerowy lokalny",
+    "meaning": "R-1 \u201eszlak rowerowy lokalny\u201d,",
+    "source_id": "zsd#par83.ust1.pkt1"
+  },
+  {
+    "code": "R-1a",
+    "name": "pocz\u0105tek (koniec) szlaku rowerowego lokalnego",
+    "meaning": "R-1a \u201epocz\u0105tek (koniec) szlaku rowerowego lokalnego\u201d,",
+    "source_id": "zsd#par83.ust1.pkt2"
+  },
+  {
+    "code": "R-1b",
+    "name": "zmiana kierunku szlaku rowerowego lokalnego",
+    "meaning": "R-1b \u201ezmiana kierunku szlaku rowerowego lokalnego\u201d oznaczaj\u0105 odpowiednio przebieg szlaku rowerowego lokalnego.",
+    "source_id": "zsd#par83.ust1.pkt3"
+  },
+  {
+    "code": "R-3",
+    "name": "tablica szlaku rowerowego lokalnego",
+    "meaning": "Znak R-3 \u201etablica szlaku rowerowego lokalnego\u201d wskazuje odleg\u0142o\u015b\u0107 do g\u0142\u00f3wnych miejscowo\u015bci po\u0142o\u017conych przy szlaku rowerowym lokalnym.",
+    "source_id": "zsd#par83.ust3"
+  },
+  {
+    "code": "R-4",
+    "name": "informacja o szlaku rowerowym",
+    "meaning": "Znak R-4 \u201einformacja o szlaku rowerowym\u201d wskazuje rodzaj szlaku rowerowego. Umieszczona pod znakiem R-4 tabliczka informuje o utrudnieniu wyst\u0119puj\u0105cym na szlaku rowerowym.",
+    "source_id": "zsd#par83.ust4"
+  },
+  {
+    "code": "R-4a",
+    "name": "informacja o rzeczywistym przebiegu szlaku rowerowego",
+    "meaning": "R-4a \u201einformacja o rzeczywistym przebiegu szlaku rowerowego\u201d,",
+    "source_id": "zsd#par83.ust6.pkt1"
+  },
+  {
+    "code": "R-4b",
+    "name": "zmiana kierunku szlaku rowerowego",
+    "meaning": "R-4b \u201ezmiana kierunku szlaku rowerowego\u201d,",
+    "source_id": "zsd#par83.ust6.pkt2"
+  },
+  {
+    "code": "R-4c",
+    "name": "drogowskaz tablicowy szlaku rowerowego",
+    "meaning": "R-4c \u201edrogowskaz tablicowy szlaku rowerowego\u201d,",
+    "source_id": "zsd#par83.ust6.pkt3"
+  },
+  {
+    "code": "R-4d",
+    "name": "drogowskaz szlaku rowerowego w kszta\u0142cie strza\u0142y podaj\u0105cy odleg\u0142o\u015b\u0107",
+    "meaning": "R-4d \u201edrogowskaz szlaku rowerowego w kszta\u0142cie strza\u0142y podaj\u0105cy odleg\u0142o\u015b\u0107\u201d,",
+    "source_id": "zsd#par83.ust6.pkt4"
+  },
+  {
+    "code": "R-4e",
+    "name": "tablica przeddrogowskazowa szlaku rowerowego",
+    "meaning": "R-4e \u201etablica przeddrogowskazowa szlaku rowerowego\u201d wskazuj\u0105 przebieg i kierunek szlaku rowerowego.",
+    "source_id": "zsd#par83.ust6.pkt5"
+  },
+  {
+    "code": "W-1",
+    "name": "klasa obci\u0105\u017cenia mostu o ruchu jednokierunkowym",
+    "meaning": "znak W-1 \u201eklasa obci\u0105\u017cenia mostu o ruchu jednokierunkowym\u201d;",
+    "source_id": "zsd#par84.ust1.pkt1"
+  },
+  {
+    "code": "W-2",
+    "name": "klasa obci\u0105\u017cenia mostu o ruchu dwukierunkowym",
+    "meaning": "znak W-2 \u201eklasa obci\u0105\u017cenia mostu o ruchu dwukierunkowym\u201d;",
+    "source_id": "zsd#par84.ust1.pkt2"
+  },
+  {
+    "code": "W-3",
+    "name": "klasa obci\u0105\u017cenia mostu o ruchu jednokierunkowym dla pojazd\u00f3w ko\u0142owych i g\u0105sienicowych",
+    "meaning": "znak W-3 \u201eklasa obci\u0105\u017cenia mostu o ruchu jednokierunkowym dla pojazd\u00f3w ko\u0142owych i g\u0105sienicowych\u201d;",
+    "source_id": "zsd#par84.ust1.pkt3"
+  },
+  {
+    "code": "W-4",
+    "name": "klasa obci\u0105\u017cenia mostu o ruchu dwukierunkowym dla pojazd\u00f3w ko\u0142owych",
+    "meaning": "znak W-4 \u201eklasa obci\u0105\u017cenia mostu o ruchu dwukierunkowym dla pojazd\u00f3w ko\u0142owych\u201d;",
+    "source_id": "zsd#par84.ust1.pkt4"
+  },
+  {
+    "code": "W-5",
+    "name": "klasa obci\u0105\u017cenia mostu o ruchu dwukierunkowym dla pojazd\u00f3w g\u0105sienicowych",
+    "meaning": "znak W-5 \u201eklasa obci\u0105\u017cenia mostu o ruchu dwukierunkowym dla pojazd\u00f3w g\u0105sienicowych\u201d;",
+    "source_id": "zsd#par84.ust1.pkt5"
+  },
+  {
+    "code": "W-6",
+    "name": "szeroko\u015b\u0107 mostu lub \u015brodka przeprawowego",
+    "meaning": "znak W-6 \u201eszeroko\u015b\u0107 mostu lub \u015brodka przeprawowego\u201d;",
+    "source_id": "zsd#par84.ust1.pkt6"
+  },
+  {
+    "code": "W-7",
+    "name": "wysoko\u015b\u0107 skrajni pionowej na mo\u015bcie lub w tunelu",
+    "meaning": "znak W-7 \u201ewysoko\u015b\u0107 skrajni pionowej na mo\u015bcie lub w tunelu\u201d.",
+    "source_id": "zsd#par84.ust1.pkt7"
+  },
+  {
+    "code": "P-1",
+    "name": "linia pojedyncza przerywana",
+    "meaning": "Znak P-1 \u201elinia pojedyncza przerywana\u201d, w kt\u00f3rym kreski s\u0105 kr\u00f3tsze od przerw lub r\u00f3wne przerwom, wyznacza pasy ruchu.",
+    "source_id": "zsd#par86.ust1"
+  },
+  {
+    "code": "P-2",
+    "name": "linia pojedyncza ci\u0105g\u0142a",
+    "meaning": "Znak P-2 \u201elinia pojedyncza ci\u0105g\u0142a\u201d oddziela pasy ruchu o tym samym kierunku i oznacza ponadto zakaz przeje\u017cd\u017cania przez t\u0119 lini\u0119 i naje\u017cd\u017cania na ni\u0105.",
+    "source_id": "zsd#par86.ust3"
+  },
+  {
+    "code": "P-3",
+    "name": "linia jednostronnie przekraczalna",
+    "meaning": "Znak P-3 \u201elinia jednostronnie przekraczalna\u201d oznacza zakaz przeje\u017cd\u017cania przez t\u0119 lini\u0119 od strony linii ci\u0105g\u0142ej i naje\u017cd\u017cania na ni\u0105, z wyj\u0105tkiem powrotu po wyprzedzaniu na po\u0142o\u017cony przy linii przerywanej pas ruchu zajmowany przed wyprzedzaniem.",
+    "source_id": "zsd#par86.ust4"
+  },
+  {
+    "code": "P-4",
+    "name": "linia podw\u00f3jna ci\u0105g\u0142a",
+    "meaning": "Znak P-4 \u201elinia podw\u00f3jna ci\u0105g\u0142a\u201d rozdziela pasy ruchu o kierunkach przeciwnych i oznacza zakaz przeje\u017cd\u017cania przez t\u0119 lini\u0119 i naje\u017cd\u017cania na ni\u0105.",
+    "source_id": "zsd#par86.ust5"
+  },
+  {
+    "code": "P-5",
+    "name": "linia podw\u00f3jna przerywana",
+    "meaning": "Znak P-5 \u201elinia podw\u00f3jna przerywana\u201d, znajduj\u0105ca si\u0119 mi\u0119dzy skrzy\u017cowaniami po obu stronach pasa ruchu, oznacza pas o zmiennym kierunku ruchu otwieranym i zamykanym sygna\u0142ami \u015bwietlnymi nadawanymi przez sygnalizator S-4.",
+    "source_id": "zsd#par86.ust6"
+  },
+  {
+    "code": "P-6",
+    "name": "linia ostrzegawcza",
+    "meaning": "Znak P-6 \u201elinia ostrzegawcza\u201d, w kt\u00f3rej kreski s\u0105 d\u0142u\u017csze od przerw, rozdziela pasy ruchu i uprzedza o zbli\u017caniu si\u0119 do linii, przez kt\u00f3r\u0105 przeje\u017cd\u017canie jest zabronione, lub do miejsca niebezpiecznego.",
+    "source_id": "zsd#par86.ust7"
+  },
+  {
+    "code": "P-7a",
+    "name": "linia kraw\u0119dziowa przerywana",
+    "meaning": "P-7a \u201elinia kraw\u0119dziowa przerywana\u201d,",
+    "source_id": "zsd#par86.ust8.pkt1"
+  },
+  {
+    "code": "P-7b",
+    "name": "linia kraw\u0119dziowa ci\u0105g\u0142a",
+    "meaning": "P-7b \u201elinia kraw\u0119dziowa ci\u0105g\u0142a\u201d",
+    "source_id": "zsd#par86.ust8.pkt2"
+  },
+  {
+    "code": "P-8a",
+    "name": "strza\u0142ka kierunkowa na wprost",
+    "meaning": "P-8a \u201estrza\u0142ka kierunkowa na wprost\u201d,",
+    "source_id": "zsd#par87.ust1.pkt1"
+  },
+  {
+    "code": "P-8b",
+    "name": "strza\u0142ka kierunkowa do skr\u0119cania",
+    "meaning": "P-8b \u201estrza\u0142ka kierunkowa do skr\u0119cania\u201d,",
+    "source_id": "zsd#par87.ust1.pkt2"
+  },
+  {
+    "code": "P-8c",
+    "name": "strza\u0142ka kierunkowa do zawracania",
+    "meaning": "P-8c \u201estrza\u0142ka kierunkowa do zawracania\u201d",
+    "source_id": "zsd#par87.ust1.pkt3"
+  },
+  {
+    "code": "P-9",
+    "name": "strza\u0142ka naprowadzaj\u0105ca",
+    "meaning": "Znak P-9 \u201estrza\u0142ka naprowadzaj\u0105ca\u201d oznacza nakaz wjazdu na s\u0105siedni pas ruchu wskazany strza\u0142k\u0105; nie dotyczy to kieruj\u0105cych pojazdami, dla kt\u00f3rych jest przeznaczony dalszy odcinek pasa ruchu.",
+    "source_id": "zsd#par87.ust3"
+  },
+  {
+    "code": "P-10",
+    "name": "przej\u015bcie dla pieszych",
+    "meaning": "Znak P-10 \u201eprzej\u015bcie dla pieszych\u201d oznacza miejsce przej\u015bcia dla pieszych.",
+    "source_id": "zsd#par88.ust1"
+  },
+  {
+    "code": "P-12",
+    "name": "linia bezwzgl\u0119dnego zatrzymania - stop",
+    "meaning": "Znak P-12 \u201elinia bezwzgl\u0119dnego zatrzymania - stop\u201d wskazuje miejsce zatrzymania pojazdu w zwi\u0105zku ze znakami pionowymi B-20 lub B-32.",
+    "source_id": "zsd#par89.ust1"
+  },
+  {
+    "code": "P-14",
+    "name": "linia warunkowego zatrzymania z\u0142o\u017cona z prostok\u0105t\u00f3w",
+    "meaning": "Znak P-14 \u201elinia warunkowego zatrzymania z\u0142o\u017cona z prostok\u0105t\u00f3w\u201d wskazuje miejsce zatrzymania pojazdu:",
+    "source_id": "zsd#par89.ust3"
+  },
+  {
+    "code": "P-15",
+    "name": "tr\u00f3jk\u0105t podporz\u0105dkowania",
+    "meaning": "Znaki P-15 \u201etr\u00f3jk\u0105t podporz\u0105dkowania\u201d i P-16 \u201enapis stop\u201d potwierdzaj\u0105 oznakowanie wlotu na skrzy\u017cowanie znakami pionowymi odpowiednio A-7 i B-20.",
+    "source_id": "zsd#par89.ust4"
+  },
+  {
+    "code": "P-16",
+    "name": "napis stop",
+    "meaning": "Znaki P-15 \u201etr\u00f3jk\u0105t podporz\u0105dkowania\u201d i P-16 \u201enapis stop\u201d potwierdzaj\u0105 oznakowanie wlotu na skrzy\u017cowanie znakami pionowymi odpowiednio A-7 i B-20.",
+    "source_id": "zsd#par89.ust4"
+  },
+  {
+    "code": "P-17",
+    "name": "linia przystankowa",
+    "meaning": "Znak P-17 \u201elinia przystankowa\u201d wyznacza na jezdni miejsce przystanku pojazd\u00f3w okre\u015blonych w \u00a7 51 i oznacza, \u017ce zakaz zatrzymywania si\u0119 innych pojazd\u00f3w na przystanku obowi\u0105zuje na ca\u0142ej d\u0142ugo\u015bci linii.",
+    "source_id": "zsd#par90.ust1"
+  },
+  {
+    "code": "P-18",
+    "name": "stanowisko postojowe",
+    "meaning": "Znak P-18 \u201estanowisko postojowe\u201d wyznacza miejsce przeznaczone do postoju pojazd\u00f3w.",
+    "source_id": "zsd#par90.ust2"
+  },
+  {
+    "code": "P-19",
+    "name": "linia wyznaczaj\u0105ca pas postojowy",
+    "meaning": "Znak P-19 \u201elinia wyznaczaj\u0105ca pas postojowy\u201d wyznacza pas przeznaczony na post\u00f3j pojazd\u00f3w wzd\u0142u\u017c kraw\u0119dzi jezdni lub oddziela od niej zatok\u0119 postojow\u0105.",
+    "source_id": "zsd#par90.ust3"
+  },
+  {
+    "code": "P-20",
+    "name": "koperta",
+    "meaning": "Znak P-20 \u201ekoperta\u201d wyznacza stanowisko postojowe zastrze\u017cone dla okre\u015blonego rodzaju pojazd\u00f3w.",
+    "source_id": "zsd#par90.ust4"
+  },
+  {
+    "code": "P-21",
+    "name": "powierzchnia wy\u0142\u0105czona",
+    "meaning": "Znak P-21 \u201epowierzchnia wy\u0142\u0105czona\u201d oznacza powierzchni\u0119 drogi, na kt\u00f3r\u0105 wjazd i zatrzymanie s\u0105 zabronione.",
+    "source_id": "zsd#par90.ust5"
+  },
+  {
+    "code": "P-22",
+    "name": "BUS",
+    "meaning": "Znak P-22 \u201eBUS\u201d oznacza pas ruchu przeznaczony dla ruchu pojazd\u00f3w wykonuj\u0105cych odp\u0142atny przew\u00f3z os\u00f3b na regularnych liniach.",
+    "source_id": "zsd#par91.ust1"
+  },
+  {
+    "code": "P-23",
+    "name": "rower",
+    "meaning": "Znak P-23 \u201erower\u201d oznacza drog\u0119 dla rower\u00f3w, pas ruchu dla rower\u00f3w lub \u015bluz\u0119 dla rower\u00f3w albo cz\u0119\u015b\u0107 jezdni drogi jednokierunkowej, na kt\u00f3rej ruch rower\u00f3w odbywa si\u0119 w dw\u00f3ch kierunkach; znak P-23 umieszczony \u0142\u0105cznie ze znakiem P-26 oznacza, \u017ce droga jest przeznaczona dla pieszych i kieruj\u0105cych rowerami.",
+    "source_id": "zsd#par91.ust2"
+  },
+  {
+    "code": "P-24",
+    "name": "miejsce dla pojazdu osoby niepe\u0142nosprawnej",
+    "meaning": "Znak P-24 \u201emiejsce dla pojazdu osoby niepe\u0142nosprawnej\u201d oznacza, \u017ce stanowisko postojowe, na kt\u00f3rym znak umieszczono, jest przeznaczone dla pojazdu samochodowego os\u00f3b, o kt\u00f3rych mowa w art. 8 ust. 1 i 2 ustawy.",
+    "source_id": "zsd#par92"
+  },
+  {
+    "code": "P-25",
+    "name": "pr\u00f3g zwalniaj\u0105cy",
+    "meaning": "Znak P-25 \u201epr\u00f3g zwalniaj\u0105cy\u201d oznacza wypuk\u0142o\u015b\u0107 na jezdni zastosowan\u0105 w celu spowolnienia ruchu pojazd\u00f3w.",
+    "source_id": "zsd#par93"
+  },
+  {
+    "code": "P-26",
+    "name": "piesi",
+    "meaning": "Znak P-26 \u201epiesi\u201d oznacza drog\u0119 dla pieszych; znak P-26 umieszczony \u0142\u0105cznie ze znakiem P-23 oznacza, \u017ce droga jest przeznaczona dla pieszych i kieruj\u0105cych rowerami.",
+    "source_id": "zsd#par93a"
+  },
+  {
+    "code": "P-27",
+    "name": "kierunek i tor ruchu roweru",
+    "meaning": "Znak P-27 \u201ekierunek i tor ruchu roweru\u201d wskazuje kieruj\u0105cemu rowerem tor ruchu roweru na jezdni i okre\u015bla kierunek jego ruchu.",
+    "source_id": "zsd#par93b"
+  }
+]
