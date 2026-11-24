@@ -53,8 +53,15 @@ def _text_match(answer: str, groups: list[list[str]]) -> bool:
     return all(any(normalize(option) in text for option in group) for group in groups)
 
 
+def _forbidden(answer: str, phrases: list[str]) -> bool:
+    text = normalize(answer)
+    return any(normalize(phrase) in text for phrase in phrases)
+
+
 def score_answer(output: TrafficAnswer, expected: Expected) -> bool:
     """Tell whether an answer meets the expectations of a question."""
+    if _forbidden(output.answer, expected.must_not_include):
+        return False
     refused = is_refusal(output)
     if expected.refusal or refused:
         return expected.refusal and refused

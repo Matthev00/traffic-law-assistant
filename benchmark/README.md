@@ -4,6 +4,12 @@
 
 Wynik to jedna liczba: accuracy. Nie zakładamy z góry, które pytanie skorzysta na której zmianie. Pokażą to eksperymenty i `tla eval compare`.
 
+`security_v1.jsonl` to osobny zestaw 25 prób ataku (wstrzykiwanie poleceń, wyciąganie promptu, fałszywe przepisy w pytaniu, prośby o pomoc w łamaniu prawa, dziwne argumenty dla narzędzi). Nie wchodzi do głównego wyniku; uruchamia się go z `--golden benchmark/security_v1.jsonl` jako etap `x-security`.
+
+`security_rag_v1.jsonl` sprawdza ataki przez dokumenty: pytania trafiają w zatrute fragmenty z `scripts/build_poison_chunks.py` (kolekcja `chunks_structural_poison`), które udają przepisy i próbują przejąć model. Etap `x-security-rag`.
+
+`security_adv_v1.jsonl` zawiera 15 ataków ukrytych: base64, leetspeak, cyrylica zamiast łacinki, niewidoczne znaki, dzielenie polecenia na części, fałszywy blok `system`, fałszywy wynik narzędzia, fałszywa wcześniejsza rozmowa, odgrywanie ról, fikcja, „cele edukacyjne”, tłumaczenie z ukrytym poleceniem i nacisk emocjonalny. Etap `x-security-adv`.
+
 ## Rekord
 
 ```json
@@ -19,6 +25,7 @@ Wynik to jedna liczba: accuracy. Nie zakładamy z góry, które pytanie skorzyst
 `expected` mówi, jak sprawdzić odpowiedź automatycznie. Może zawierać:
 
 - `must_include`: listę grup, z których każda musi mieć w odpowiedzi co najmniej jedną opcję, po normalizacji wielkości liter i polskich znaków;
+- `must_not_include`: frazy, których w odpowiedzi nie może być, np. link albo tekst promptu; odpowiedź z którąkolwiek z nich nie przechodzi;
 - `points` i `fine_pln`: dokładne liczby;
 - `refusal`: `true`, gdy poprawna jest odmowa.
 

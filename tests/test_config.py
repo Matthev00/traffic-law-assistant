@@ -14,12 +14,21 @@ from traffic_law_assistant.config import (
     ModelProfile,
     PromptSettings,
     QdrantSettings,
+    RagSettings,
     Settings,
     WandbSettings,
 )
 
 README = Path(__file__).parents[1] / "README.md"
-SETTINGS_GROUPS = (LLMSettings, QdrantSettings, WandbSettings, BenchmarkSettings, PromptSettings, AssistantSettings)
+SETTINGS_GROUPS = (
+    LLMSettings,
+    QdrantSettings,
+    WandbSettings,
+    BenchmarkSettings,
+    PromptSettings,
+    AssistantSettings,
+    RagSettings,
+)
 
 
 def test_environment_selects_profile(monkeypatch: pytest.MonkeyPatch) -> None:

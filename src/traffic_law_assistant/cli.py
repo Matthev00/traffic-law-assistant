@@ -12,6 +12,7 @@ from rich.console import Console
 from rich.table import Table
 
 from traffic_law_assistant.agents.factory import DEFAULT_STAGES, build_assistant, mode_for_stage
+from traffic_law_assistant.agents.vision import SignReader, normalize_sign, question_with_sign
 from traffic_law_assistant.benchmark.compare import compare_runs, print_comparison
 from traffic_law_assistant.benchmark.dataset import GoldenQuestion, load_golden
 from traffic_law_assistant.benchmark.report import QuestionResult, load_run, print_summary, save_run
@@ -41,6 +42,7 @@ ModeOption = Annotated[
     ),
 ]
 MODES: tuple[AssistantMode, ...] = ("e1", "e2", "e3")
+IMAGE_QUESTION = "Co oznacza ten znak i co grozi za niestosowanie się do niego?"
 
 
 def parse_mode(value: str | None) -> AssistantMode | None:
@@ -59,14 +61,19 @@ def parse_mode(value: str | None) -> AssistantMode | None:
 
 @app.command()
 def ask(
-    question: str,
+    question: Annotated[str, typer.Argument(help="Question; with --image it may be left out.")] = IMAGE_QUESTION,
     model: ProfileOption = None,
     mode: ModeOption = None,
+    image: Annotated[Path | None, typer.Option(help="Photo of a road sign to recognize first.")] = None,
 ) -> None:
-    """Ask the assistant a question."""
+    """Ask the assistant a question, optionally about a photo of a road sign."""
     settings = get_settings()
     configure_tracing(settings.wandb)
     try:
+        if image is not None:
+            reading = asyncio.run(SignReader(settings, model).read_file(image))
+            console.print(f"[cyan]Sign in the photo:[/] {normalize_sign(reading.code) or '?'} ({reading.description})")
+            question = question_with_sign(question, reading)
         response = asyncio.run(
             build_assistant(settings, parse_mode(mode) or settings.assistant.mode, model).answer(question)
         )

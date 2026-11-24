@@ -45,6 +45,7 @@ def build_config(assistant: Assistant, settings: Settings, stage: str, golden_pa
     if tools is not None:
         config["tools"] = tools
         config["output_mode"] = getattr(assistant, "output_mode", assistant.profile.output_mode)
+        config["run_limits"] = getattr(assistant, "run_limits", None)
     return config
 
 

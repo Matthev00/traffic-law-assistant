@@ -1,6 +1,7 @@
 """Tests of the E3 assistant and of choosing the assistant for a stage, with a fake model and retriever."""
 
 import pytest
+from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
@@ -55,3 +56,37 @@ def test_stage_prefix_picks_the_mode(stage: str, mode: str) -> None:
 def test_every_mode_has_a_default_stage_with_its_prefix() -> None:
     assert all(stage.startswith(mode) for mode, stage in DEFAULT_STAGES.items())
     assert DEFAULT_STAGES["e3"] == "e3-tools"
+
+
+@pytest.mark.anyio
+async def test_server_error_is_retried_with_another_seed(settings) -> None:
+    seeds: list[int | None] = []
+
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        seeds.append((info.model_settings or {}).get("seed"))
+        if len(seeds) == 1:
+            raise ModelHTTPError(status_code=500, model_name="m", body={"message": "bad tool call"})
+        return ModelResponse(parts=[ToolCallPart("final_result", {"status": "answered", "answer": "50 km/h"})])
+
+    assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
+
+    response = await assistant.answer("Jaki limit w mieście?")
+
+    assert response.output.answer == "50 km/h"
+    assert seeds == [42, 43]
+    assert assistant.run_limits == {"request_limit": 8, "server_error_retries": 2}
+
+
+@pytest.mark.anyio
+async def test_client_errors_are_not_retried(settings) -> None:
+    calls: list[int] = []
+
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        calls.append(1)
+        raise ModelHTTPError(status_code=400, model_name="m", body={"message": "bad request"})
+
+    assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
+
+    with pytest.raises(ModelHTTPError):
+        await assistant.answer("Jaki limit w mieście?")
+    assert len(calls) == 1

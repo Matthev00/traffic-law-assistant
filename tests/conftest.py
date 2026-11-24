@@ -8,7 +8,7 @@ from traffic_law_assistant.benchmark.dataset import Expected, GoldenQuestion
 from traffic_law_assistant.config import Settings
 from traffic_law_assistant.schemas import AnswerStatus, TrafficAnswer
 
-SETTINGS_PREFIXES = ("LLM_", "QDRANT_", "BENCHMARK_", "PROMPT_", "ASSISTANT_")
+SETTINGS_PREFIXES = ("LLM_", "QDRANT_", "BENCHMARK_", "PROMPT_", "ASSISTANT_", "RAG_")
 
 
 @pytest.fixture(autouse=True)

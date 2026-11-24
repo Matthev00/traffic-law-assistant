@@ -4,13 +4,14 @@ import asyncio
 from collections.abc import Sequence
 from time import perf_counter
 
-from pydantic_ai import Agent
+from pydantic_ai import Agent, AgentRunResult
 from pydantic_ai.models import Model
 
 from traffic_law_assistant.agents.models import OutputSpec, build_model, build_model_settings, build_output_spec
 from traffic_law_assistant.config import ModelProfile, Settings
 from traffic_law_assistant.prompts.registry import load_prompt
 from traffic_law_assistant.retrieval.embeddings import build_embedder
+from traffic_law_assistant.retrieval.extras import with_extras
 from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChunk, Retriever, qdrant_client, uses_dense
 from traffic_law_assistant.schemas import AssistantResponse, TokenUsage, TrafficAnswer
 
@@ -66,12 +67,23 @@ class RagAssistant:
             "embed_model": settings.qdrant.embed_model if uses_dense(self.search_mode) else None,
             "sign_filter": settings.qdrant.sign_filter,
         }
-        self.retriever = retriever or QdrantRetriever(
-            qdrant_client(settings.qdrant.url),
-            self.collection,
-            self.search_mode,
-            build_embedder(settings) if uses_dense(self.search_mode) else None,
-            settings.qdrant.sign_filter,
+        if settings.rag.query_rewrite:
+            self.retrieval_settings["query_rewrite"] = True
+        if settings.rag.rerank != "none":
+            self.retrieval_settings |= {
+                "rerank": settings.rag.rerank,
+                "rerank_candidates": settings.rag.rerank_candidates,
+            }
+        self.retriever = retriever or with_extras(
+            QdrantRetriever(
+                qdrant_client(settings.qdrant.url),
+                self.collection,
+                self.search_mode,
+                build_embedder(settings) if uses_dense(self.search_mode) else None,
+                settings.qdrant.sign_filter,
+            ),
+            settings,
+            self.profile_name,
         )
         self._agent: Agent[None, TrafficAnswer] = Agent(
             model or build_model(self.profile, settings),
@@ -85,11 +97,15 @@ class RagAssistant:
         """Return how the structured answer is obtained; the profile decides by default."""
         return build_output_spec(profile)
 
+    async def run_agent(self, prompt: str) -> AgentRunResult[TrafficAnswer]:
+        """Ask the model once."""
+        return await self._agent.run(prompt)
+
     async def answer(self, question: str) -> AssistantResponse:
         """Search, answer from the fragments and record the cost."""
         started = perf_counter()
         chunks = await asyncio.to_thread(self.retriever.search, question, self.top_k)
-        result = await self._agent.run(format_context(question, chunks))
+        result = await self.run_agent(format_context(question, chunks))
         usage = result.usage
         return AssistantResponse(
             output=result.output,

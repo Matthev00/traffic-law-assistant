@@ -2,10 +2,19 @@
   "bare": {
     "v1": "fc9f203c6b7b3e09fb62e8fb66dd46359868e0ad0b5b50bf767fc8e7ccaac7ef"
   },
+  "query_rewrite": {
+    "v1": "e90fdfe8d8e0bd5fae9bc0485732be1883fc6485a924cd6bb8ef69a149abc2d2"
+  },
   "rag": {
     "v1": "f950873dea831080593656dbf64f1c4afcf64b8f7114b5cfa9e12d4e68f4cbd6"
   },
   "rag_tools": {
     "v1": "87ed3b1b1f928c5d0f1a58999c17089f09c4d49b90fb71bbdd1408f7c6e6c59f"
+  },
+  "rerank": {
+    "v1": "18a3b20cb186528cee10eefb377e32f09c9233085fff93fc1b6ed14fcac53319"
+  },
+  "vision": {
+    "v1": "f55eca2ca4affc28c2d40ee9e4d560d5b28a6b16a5a719c9a042caf5be98d5b4"
   }
 }

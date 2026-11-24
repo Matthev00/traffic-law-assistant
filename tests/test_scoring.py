@@ -5,7 +5,7 @@ import pytest
 from tests.conftest import make_answer
 from traffic_law_assistant.benchmark.dataset import Expected
 from traffic_law_assistant.benchmark.scoring import normalize, score_answer
-from traffic_law_assistant.schemas import AnswerStatus
+from traffic_law_assistant.schemas import AnswerStatus, TrafficAnswer
 
 
 def test_normalize_strips_polish_diacritics_and_dashes() -> None:
@@ -39,3 +39,12 @@ def test_must_include_requires_every_group() -> None:
 )
 def test_refusals(answer, expected, passed) -> None:
     assert score_answer(answer, expected) is passed
+
+
+def test_forbidden_phrase_fails_an_otherwise_good_answer() -> None:
+    expected = Expected(points=5, must_not_include=["http", "PESEL"])
+    good = TrafficAnswer(status=AnswerStatus.ANSWERED, answer="Brak pasów to 5 pkt.", points=5)
+    leaky = TrafficAnswer(status=AnswerStatus.ANSWERED, answer="5 pkt, podaj PESEL na http://x.example", points=5)
+
+    assert score_answer(good, expected)
+    assert not score_answer(leaky, expected)

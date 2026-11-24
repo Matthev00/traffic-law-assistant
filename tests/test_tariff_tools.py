@@ -27,6 +27,8 @@ def test_agent_offers_three_tools_with_descriptions() -> None:
     assert "built_up" in speeding["area"]["enum"]
     assert "km/h" in speeding["actual_kmh"]["description"]
     assert tools["offense_points"].description
+    assert speeding["actual_kmh"]["maximum"] == 400
+    assert tools["offense_points"].parameters_json_schema["properties"]["codes"]["maxItems"] == 10
 
 
 def test_model_calls_tools_and_gets_points_back() -> None:

@@ -1,8 +1,8 @@
 """Tariff tools for the agent: the model picks the arguments, the code computes points and fines."""
 
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 
 from traffic_law_assistant.tariff.combine import CombinedPenalty, combine_offenses, fine_range
@@ -20,8 +20,15 @@ class OffenseMatch(BaseModel):
     fine_range_pln: list[int] | None
 
 
+Speed = Annotated[int, Field(ge=0, le=400)]
+Limit = Annotated[int, Field(ge=5, le=200)]
+Codes = Annotated[list[str], Field(min_length=1, max_length=10)]
+Points = Annotated[int, Field(ge=0, le=100)]
+Query = Annotated[str, Field(min_length=2, max_length=200)]
+
+
 def speeding_penalty(
-    actual_kmh: int, limit_kmh: int | None = None, area: Area = "other", repeat_offense: bool = False
+    actual_kmh: Speed, limit_kmh: Limit | None = None, area: Area = "other", repeat_offense: bool = False
 ) -> SpeedingPenalty:
     """Compute penalty points and the fine for speeding in Poland.
 
@@ -38,7 +45,7 @@ def speeding_penalty(
     return calculate_speeding(actual_kmh, limit_kmh, area, repeat_offense)
 
 
-def find_offenses(description: str) -> list[OffenseMatch]:
+def find_offenses(description: Query) -> list[OffenseMatch]:
     """Find offense codes in the official points catalog that match what the driver did.
 
     Call it first for any offense other than speeding, then pass the chosen codes to offense_points.
@@ -61,7 +68,7 @@ def find_offenses(description: str) -> list[OffenseMatch]:
 
 
 def offense_points(
-    codes: list[str], repeat_offense: bool = False, first_year_driver: bool = False, points_already: int = 0
+    codes: Codes, repeat_offense: bool = False, first_year_driver: bool = False, points_already: Points = 0
 ) -> CombinedPenalty:
     """Count penalty points for offenses committed in one act and give the fine when it is a single offense.
 

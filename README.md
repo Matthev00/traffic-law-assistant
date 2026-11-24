@@ -91,6 +91,9 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `QDRANT_SEARCH` | `bm25` | Wyszukiwanie: `bm25`, `bm25_pl` (z lematyzacją), `dense`, `hybrid` albo `hybrid_pl` (BM25 i dense połączone przez RRF) |
 | `QDRANT_EMBED_MODEL` | `bge-m3` | Model embeddingów serwowany pod `LLM_BASE_URL`, np. w Ollamie |
 | `QDRANT_SIGN_FILTER` | `false` | Gdy w pytaniu jest kod znaku (np. `B-25`), najpierw fragmenty opisujące ten znak |
+| `RAG_QUERY_REWRITE` | `false` | Model przepisuje pytanie na język ustawy przed wyszukiwaniem |
+| `RAG_RERANK` | `none` | `llm`: model układa od nowa kandydatów z Qdranta |
+| `RAG_RERANK_CANDIDATES` | `30` | Ilu kandydatów z Qdranta dostaje reranking |
 | `WANDB_ENTITY` | `IDM-26Z` | Właściciel runów |
 | `WANDB_PROJECT` | `traffic-law-assistant` | Projekt W&B |
 | `WANDB_MODE` | `online` | `online`, `offline` albo `disabled` |
