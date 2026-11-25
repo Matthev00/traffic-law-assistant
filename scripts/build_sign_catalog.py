@@ -8,10 +8,10 @@ from typing import Annotated
 import typer
 from rich.console import Console
 
+from traffic_law_assistant.corpus.units import fix_misread_one
 from traffic_law_assistant.signs.catalog import CATALOG_PATH
 
-SIGN_NAME = re.compile(r"\b([A-Z]{1,2}-(?:\d+[a-z]?|l))\s*„([^”]+)”")
-MISREAD_ONE = re.compile(r"-l$")
+SIGN_NAME = re.compile(r"\b([A-Z]{1,2}-[\dl]+[a-z]?)\s*„([^”]+)”")
 NUMBERING = re.compile(r"^(?:§\s*\d+[a-z]?\.\s*)?(?:\d+[a-z]?\.\s*)?(?:\d+\)\s*)?")
 
 console = Console()
@@ -24,7 +24,7 @@ def extract_signs(units: list[dict]) -> list[dict]:
     >>> extract_signs([unit])
     [{'code': 'A-17', 'name': 'dzieci', 'meaning': 'Znak A-17 „dzieci” ostrzega o dzieciach.', 'source_id': 'zsd#par8.ust2'}]
 
-    The text sometimes has the letter l instead of the digit 1, as in `D-l`; such codes are written with the digit.
+    The text sometimes has the letter l instead of the digit 1, as in `D-l2`; such codes are written with the digit.
     """
     signs: dict[str, dict] = {}
     for unit in units:
@@ -32,7 +32,7 @@ def extract_signs(units: list[dict]) -> list[dict]:
             continue
         meaning = NUMBERING.sub("", unit["text"]).strip()
         for found, name in SIGN_NAME.findall(unit["text"]):
-            code = MISREAD_ONE.sub("-1", found)
+            code = fix_misread_one(found)
             signs.setdefault(code, {"code": code, "name": name, "meaning": meaning, "source_id": unit["source_id"]})
     return list(signs.values())
 

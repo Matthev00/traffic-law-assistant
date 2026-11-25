@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
-from traffic_law_assistant.corpus.units import LegalUnit, UnitType, sign_source_id, unit_source_id
+from traffic_law_assistant.corpus.units import LegalUnit, UnitType, fix_misread_one, sign_source_id, unit_source_id
 
 ACT_SECTION = "part_2"
 VOID_TAGS = frozenset({"br", "img", "hr", "meta", "link", "input", "wbr"})
@@ -20,7 +20,7 @@ UNIT_KINDS: dict[str, UnitType | None] = {
 }
 LEAF_KINDS = (UnitType.POINT, UnitType.LETTER)
 REPEALED = ("(uchylony)", "(uchylona)", "(uchylone)", "(pominięty)", "(pominięta)", "(pominięte)")
-SIGN_CODE = r"[A-Z]{1,2}-\d+[a-z]?"
+SIGN_CODE = r"[A-Z]{1,2}-[\dl]+[a-z]?(?![a-ząćęłńóśźż])"
 SIGN_LIST = rf"{SIGN_CODE}(?:(?:,\s*|\s+(?:lub|i|oraz)\s+){SIGN_CODE})*"
 SIGN_AT_START = re.compile(rf"^(?:Znaki?|Tabliczki?)\s+({SIGN_LIST})")
 SIGN_NAMED = re.compile(rf"Znak\s+({SIGN_CODE})\s+„")
@@ -126,14 +126,17 @@ class ActHTMLParser(HTMLParser):
 
 
 def defined_signs(text: str) -> list[str]:
-    """Return codes of signs that the text defines, not just mentions."""
+    """Return codes of signs that the text defines, not just mentions.
+
+    The published text sometimes has the letter l instead of the digit 1 (`D-l2`); such codes come back as `D-12`.
+    """
     codes: list[str] = []
     for pattern in (SIGN_AT_START, SIGN_LIST_ITEM):
         match = pattern.match(text)
         if match:
             codes.extend(CODE.findall(match.group(1)))
     codes.extend(SIGN_NAMED.findall(text))
-    return list(dict.fromkeys(codes))
+    return list(dict.fromkeys(fix_misread_one(code) for code in codes))
 
 
 def is_block_root(node: Node) -> bool:

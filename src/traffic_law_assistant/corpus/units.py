@@ -1,7 +1,10 @@
 """Legal units produced by parsers and their source identifiers."""
 
+import re
 from dataclasses import dataclass, field
 from enum import StrEnum
+
+MISREAD_NUMBER = re.compile(r"([0-9l]+)(.*)")
 
 
 class UnitType(StrEnum):
@@ -62,3 +65,16 @@ def sign_source_id(act_id: str, code: str) -> str:
     """
     letters, _, rest = code.strip().partition("-")
     return f"{act_id}#{letters.upper()}-{rest.lower()}"
+
+
+def fix_misread_one(code: str) -> str:
+    """Write the digit 1 where the published text has the letter l in a sign number.
+
+    >>> fix_misread_one("D-l2"), fix_misread_one("T-lb"), fix_misread_one("A-l"), fix_misread_one("B-25")
+    ('D-12', 'T-1b', 'A-1', 'B-25')
+    """
+    letters, _, rest = code.partition("-")
+    number = MISREAD_NUMBER.match(rest)
+    if number is None:
+        return code
+    return f"{letters}-{number.group(1).replace('l', '1')}{number.group(2)}"

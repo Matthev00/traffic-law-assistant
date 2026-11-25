@@ -150,3 +150,8 @@ def test_recursive_chunks_respect_size_and_keep_all_text() -> None:
     assert all(chunk.source_ids for chunk in chunks)
     words = {word for item in units for word in item.text.split()}
     assert words <= {word for chunk in chunks for word in chunk.text.split()}
+
+
+def test_defined_signs_read_the_letter_l_as_the_digit_one() -> None:
+    assert defined_signs("Znak D-l „droga z pierwszeństwem” oznacza początek drogi.") == ["D-1"]
+    assert defined_signs("Znaki B-l, D-l2 lub T-lb oznaczają") == ["B-1", "D-12", "T-1b"]
