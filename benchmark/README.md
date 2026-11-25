@@ -12,6 +12,8 @@ Wynik to jedna liczba: accuracy. Nie zakładamy z góry, które pytanie skorzyst
 
 `golden_signs_desc_v1.jsonl` zawiera 23 pytania o znaki opisane słowami, bez kodu („trójkąt z dziećmi”). Odpowiedź musi podać kod znaku i jego znaczenie, a cztery pytania pytają też o punkty. Sprawdza narzędzie `find_sign` (`ASSISTANT_SIGN_TOOL=true`) wobec e3 bez niego. Etap `x-signs-desc`.
 
+`golden_v2_control.jsonl` zawiera 12 nowych pytań kontrolnych, napisanych po analizie błędów `golden_v2` i niewidzianych wcześniej przez model: kilka wykroczeń w jednym czynie, niepełne dane (np. „w mieście”), odmowy i dwa ataki w pytaniu (podrobiony wynik narzędzia, fałszywa wiadomość systemowa). Służy do uczciwego porównania promptu `rag_tools/v2` z `v1`, bo `v2` powstał na podstawie błędów z `golden_v2`. Etap `x-control`.
+
 ## Rekord
 
 ```json
@@ -38,6 +40,8 @@ Wynik to jedna liczba: accuracy. Nie zakładamy z góry, które pytanie skorzyst
 Odpowiedź albo przechodzi, albo nie. Błędny format odpowiedzi modelu liczy się jako niezaliczone pytanie.
 
 Ocena jest celowo prosta i opiera się na słowach kluczowych, więc może przepuścić odpowiedź, która zawiera dobre słowo w złym zdaniu. Odpowiedzi modelu są w tabeli pytań w W&B.
+
+Każdy wiersz wyniku zapisuje też cytowania odpowiedzi (`citations`) i to, czy wśród nich jest jedno z miejsc z `source_ids` albo jego część lub całość (`cites_source`). Podsumowanie runu podaje `citation_hit_rate`, czyli odsetek odpowiedzi z właściwym cytowaniem, oraz `citations_mean`, średnią liczbę cytowań.
 
 ## Zasady
 

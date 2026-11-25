@@ -166,25 +166,37 @@ class FakeAssistant:
 
 
 def test_api_answers_with_disclaimer(monkeypatch) -> None:
-    monkeypatch.setattr(api, "BareAssistant", lambda _: FakeAssistant())
+    created: list[str] = []
+
+    def fake_build(_, mode: str) -> FakeAssistant:
+        created.append(mode)
+        return FakeAssistant()
+
+    monkeypatch.setattr(api, "build_assistant", fake_build)
 
     with TestClient(api.app) as client:
         response = client.post("/ask", json={"question": "Co oznacza B-25?"})
+        client.post("/ask", json={"question": "Co oznacza B-25?"})
+        bare = client.post("/ask", json={"question": "Co oznacza B-25?", "mode": "e1"})
 
     assert response.status_code == 200
     assert response.json()["output"]["answer"] == "Echo: Co oznacza B-25?"
+    assert response.json()["mode"] == "e3"
+    assert bare.json()["mode"] == "e1"
+    assert created == ["e3", "e1"]
     assert "not legal advice" in response.json()["disclaimer"]
 
 
-def test_api_rejects_short_question(monkeypatch) -> None:
-    monkeypatch.setattr(api, "BareAssistant", lambda _: FakeAssistant())
+def test_api_rejects_short_question_and_unknown_mode(monkeypatch) -> None:
+    monkeypatch.setattr(api, "build_assistant", lambda *_: FakeAssistant())
 
     with TestClient(api.app) as client:
         assert client.post("/ask", json={"question": "?"}).status_code == 422
+        assert client.post("/ask", json={"question": "Co oznacza B-25?", "mode": "e9"}).status_code == 422
 
 
 def test_health_reports_degraded_dependencies(monkeypatch) -> None:
-    monkeypatch.setattr(api, "BareAssistant", lambda _: FakeAssistant())
+    monkeypatch.setattr(api, "build_assistant", lambda *_: FakeAssistant())
     transport = httpx.MockTransport(lambda _: httpx.Response(503))
     real_client = httpx.AsyncClient
     monkeypatch.setattr(api.httpx, "AsyncClient", lambda: real_client(transport=transport))

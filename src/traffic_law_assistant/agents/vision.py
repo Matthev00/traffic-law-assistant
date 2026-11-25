@@ -24,7 +24,7 @@ class SignReading(BaseModel):
 
     code: str | None = Field(description="Sign code such as B-25, or empty when no sign can be recognized.")
     description: str = Field(description="Short description of the sign: shape, colour, symbol, number.")
-    meaning: str = Field(default="", description="What the sign tells the driver, in a few Polish words.")
+    meaning: str = Field(description="What the sign tells the driver, in a few Polish words, e.g. zakaz wyprzedzania.")
     confidence: Literal["high", "low"] = "low"
 
 

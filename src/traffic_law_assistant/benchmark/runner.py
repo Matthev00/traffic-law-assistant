@@ -11,7 +11,7 @@ from traffic_law_assistant.agents.base import Assistant
 from traffic_law_assistant.benchmark.dataset import GoldenQuestion, golden_hash, golden_label
 from traffic_law_assistant.benchmark.provenance import git_commit, model_digest
 from traffic_law_assistant.benchmark.report import BenchmarkRun, QuestionResult, summarize
-from traffic_law_assistant.benchmark.scoring import score_answer
+from traffic_law_assistant.benchmark.scoring import cites_source, score_answer
 from traffic_law_assistant.config import Settings
 
 ProgressCallback = Callable[[QuestionResult], None]
@@ -62,6 +62,8 @@ async def score_question(assistant: Assistant, question: GoldenQuestion) -> Ques
             "status": response.output.status,
             "points": response.output.points,
             "fine_pln": response.output.fine_pln,
+            "citations": response.output.citations,
+            "cites_source": cites_source(response.output.citations, question.source_ids),
             "passed": score_answer(response.output, question.expected),
             "latency_s": response.latency_s,
             "input_tokens": response.usage.input_tokens,

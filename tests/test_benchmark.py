@@ -87,3 +87,26 @@ async def test_model_server_error_fails_the_question_instead_of_the_run(settings
     assert not result.passed
     assert result.error is not None
     assert "500" in result.error
+
+
+@pytest.mark.anyio
+async def test_run_records_citations_and_whether_they_hit_the_source(settings, speeding_question, tmp_path) -> None:
+    question = speeding_question.model_copy(update={"source_ids": ["ewid#zal1.E05", "grz#lp75"]})
+
+    def respond(_: list[ModelMessage], __: AgentInfo) -> ModelResponse:
+        payload = {
+            "status": "answered",
+            "answer": "9 punktów, 800 zł",
+            "points": 9,
+            "fine_pln": 800,
+            "citations": ["ewid#zal1.E05", "prd#art20.ust1"],
+        }
+        return ModelResponse(parts=[TextPart(json.dumps(payload))])
+
+    assistant = BareAssistant(settings, model=FunctionModel(respond))
+    run = await run_benchmark(assistant, [question], settings, "e0-bare", write_golden(tmp_path / "g.jsonl", question))
+
+    assert run.rows[0].citations == ["ewid#zal1.E05", "prd#art20.ust1"]
+    assert run.rows[0].cites_source is True
+    assert run.summary["citation_hit_rate"] == 1.0
+    assert run.summary["citations_mean"] == 2.0

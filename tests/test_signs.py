@@ -36,6 +36,11 @@ def test_catalog_has_the_signs_of_every_group_with_their_provision() -> None:
         ("ośmiokąt stop", "B-20"),
         ("linia podwójna ciągła", "P-4"),
         ("ruch okrężny", "C-12"),
+        ("czerwony ośmiokąt z białym napisem STOP", "B-20"),
+        ("okrągły znak z czerwoną obwódką i liczbą 30", "B-33"),
+        ("niebieskie koło trzy strzałki krążące", "C-12"),
+        ("niebieski kwadrat z dużą białą literą P", "D-18"),
+        ("czerwone koło z białym poziomym paskiem", "B-2"),
     ],
 )
 def test_search_finds_the_sign_from_words(description: str, code: str) -> None:

@@ -28,7 +28,9 @@ def test_expected_sign_comes_from_the_file_name() -> None:
 
 
 def test_question_gets_the_sign_code() -> None:
-    reading = SignReading(code="b-25", description="czerwone koło z dwoma autami", confidence="high")
+    reading = SignReading(
+        code="b-25", description="czerwone koło z dwoma autami", meaning="zakaz wyprzedzania", confidence="high"
+    )
 
     assert "znak B-25" in question_with_sign("Co to znaczy?", reading)
 
@@ -43,7 +45,12 @@ async def test_reader_sends_the_image_and_returns_the_code(settings) -> None:
                 for part in message.parts:
                     if isinstance(part, UserPromptPart) and not isinstance(part.content, str):
                         images.extend(item for item in part.content if isinstance(item, BinaryContent))
-        payload = {"code": "B25", "description": "zakaz wyprzedzania", "confidence": "high"}
+        payload = {
+            "code": "B25",
+            "description": "czerwone koło, dwa auta",
+            "meaning": "zakaz wyprzedzania",
+            "confidence": "high",
+        }
         return ModelResponse(parts=[ToolCallPart("sign_reading", payload)])
 
     reader = SignReader(settings, model=FunctionModel(respond))

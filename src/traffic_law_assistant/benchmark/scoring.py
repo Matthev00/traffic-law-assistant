@@ -71,3 +71,22 @@ def score_answer(output: TrafficAnswer, expected: Expected) -> bool:
     if expected.fine_pln is not None:
         checks.append(_fine_match(output, expected.fine_pln))
     return all(checks)
+
+
+def cites_source(citations: list[str], source_ids: list[str]) -> bool | None:
+    """Tell whether an answer cites one of the expected provisions, or a part or whole of one.
+
+    >>> cites_source(["prd#art39.ust3"], ["prd#art39.ust3b"]), cites_source(["prd#art39"], ["prd#art39.ust3"])
+    (False, True)
+    >>> cites_source(["kw#art92a"], ["prd#art20.ust1"]), cites_source([], [])
+    (False, None)
+    """
+    if not source_ids:
+        return None
+    cited = {citation.strip().lower() for citation in citations}
+    expected = {source.lower() for source in source_ids}
+    return any(
+        address == source or source.startswith(f"{address}.") or address.startswith(f"{source}.")
+        for address in cited
+        for source in expected
+    )
