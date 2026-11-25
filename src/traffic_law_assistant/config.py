@@ -104,6 +104,7 @@ class AssistantSettings(_EnvSettings):
 
     mode: AssistantMode = "e3"
     sign_tool: bool = False
+    guards: bool = False
 
 
 class RagSettings(_EnvSettings):

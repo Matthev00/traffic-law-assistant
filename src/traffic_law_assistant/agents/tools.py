@@ -9,6 +9,7 @@ from pydantic_ai.models import Model
 from pydantic_ai.settings import ModelSettings
 from pydantic_ai.usage import UsageLimits
 
+from traffic_law_assistant.agents.guarded_tools import ToolGuard
 from traffic_law_assistant.agents.models import OUTPUT_TOOL_NAME, OutputSpec
 from traffic_law_assistant.agents.rag import AgentAnswer, RagAssistant, token_usage
 from traffic_law_assistant.agents.sign_tools import SIGN_TOOL_NAME, register_sign_tool
@@ -67,7 +68,11 @@ class ToolAssistant(RagAssistant):
         retriever: Retriever | None = None,
     ) -> None:
         super().__init__(settings, profile_name, model, retriever)
-        register_tariff_tools(self._agent)
+        self.tool_guard = ToolGuard()
+        if self.guards:
+            self.tool_guard.register(self._agent)
+        else:
+            register_tariff_tools(self._agent)
         self.tool_names = list(TOOL_NAMES)
         if settings.assistant.sign_tool:
             register_sign_tool(self._agent)
@@ -88,6 +93,7 @@ class ToolAssistant(RagAssistant):
         with the next seed as well.
         """
         limits = UsageLimits(request_limit=REQUEST_LIMIT)
+        self.tool_guard.reset()
         for attempt in range(SERVER_ERROR_RETRIES + 1):
             seed = ModelSettings(seed=self.seed + attempt) if attempt else None
             with capture_run_messages() as messages:
@@ -104,6 +110,10 @@ class ToolAssistant(RagAssistant):
                     if attempt == SERVER_ERROR_RETRIES:
                         raise
         raise AssertionError
+
+    def tool_points(self) -> int | None:
+        """Return the points the tariff tools computed for the last answer, when the guards track them."""
+        return self.tool_guard.points if self.guards else None
 
     def output_spec(self, profile: ModelProfile) -> OutputSpec:
         """Take the answer through a tool, so that it is one more tool next to the tariff tools."""

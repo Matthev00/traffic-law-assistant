@@ -16,6 +16,14 @@ from traffic_law_assistant.retrieval.embeddings import build_embedder
 from traffic_law_assistant.retrieval.extras import with_extras
 from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChunk, Retriever, qdrant_client, uses_dense
 from traffic_law_assistant.schemas import AssistantResponse, TokenUsage, TrafficAnswer
+from traffic_law_assistant.security.guards import (
+    GuardReport,
+    guard_answer,
+    guard_fragments,
+    guard_question,
+    normalize_text,
+    official_corpus,
+)
 
 PROMPT_NAME = "rag"
 
@@ -82,6 +90,11 @@ class RagAssistant:
             "embed_model": settings.qdrant.embed_model if uses_dense(self.search_mode) else None,
             "sign_filter": settings.qdrant.sign_filter,
         }
+        self.guards = settings.assistant.guards
+        if self.guards:
+            self.retrieval_settings["guards"] = True
+        self.last_chunks: list[RetrievedChunk] = []
+        self.last_guard_report = GuardReport()
         if settings.rag.query_rewrite:
             self.retrieval_settings["query_rewrite"] = True
         if settings.rag.rerank != "none":
@@ -117,13 +130,26 @@ class RagAssistant:
         result = await self._agent.run(prompt)
         return AgentAnswer(result.output, token_usage(result.usage))
 
+    def tool_points(self) -> int | None:
+        """Return the points the tools computed for the last answer; this assistant has no tools."""
+        return None
+
     async def answer(self, question: str) -> AssistantResponse:
-        """Search, answer from the fragments and record the cost."""
+        """Search, answer from the fragments and record the cost; with guards on, check each step."""
         started = perf_counter()
-        chunks = await asyncio.to_thread(self.retriever.search, question, self.top_k)
-        result = await self.run_agent(format_context(question, chunks))
+        report = GuardReport()
+        asked = guard_question(question, report) if self.guards else question
+        query = normalize_text(question) if self.guards else question
+        chunks = await asyncio.to_thread(self.retriever.search, query, self.top_k)
+        hashes, addresses = official_corpus() if self.guards else (frozenset(), frozenset())
+        if self.guards:
+            chunks = guard_fragments(chunks, report, hashes)
+        result = await self.run_agent(format_context(asked, chunks))
+        output = guard_answer(result.output, report, addresses, self.tool_points()) if self.guards else result.output
+        self.last_chunks = list(chunks)
+        self.last_guard_report = report
         return AssistantResponse(
-            output=result.output,
+            output=output,
             usage=result.usage,
             latency_s=perf_counter() - started,
             model_profile=self.profile_name,

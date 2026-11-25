@@ -103,6 +103,7 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `PROMPT_VERSION` | ostatnia wersja | Wersja promptu, np. `v1` |
 | `ASSISTANT_MODE` | `e3` | Wariant asystenta: `e1` sam model, `e2` z RAG, `e3` z RAG i narzędziami taryfikatora |
 | `ASSISTANT_SIGN_TOOL` | `false` | `true`: w `e3` model dostaje też `find_sign`, które zamienia opis znaku słowami na jego kod |
+| `ASSISTANT_GUARDS` | `false` | `true`: barierki w kodzie w `e2` i `e3`: oznaczanie podejrzanego tekstu w pytaniu, tylko fragmenty z oficjalnego korpusu, `offense_points` tylko z kodami z narzędzi, sprawdzenie cytowań, linków i punktów w odpowiedzi |
 
 Klucz W&B zapisuje `wandb login`, więc nie ma go w ustawieniach projektu.
 
@@ -171,3 +172,12 @@ src/traffic_law_assistant/
 ## Źródła
 
 Układ pipeline'u, targety i format `source_ids` wywodzą się z [idm-rag-starter](https://github.com/kzbikowski/idm-rag-starter). Szkielet repo pochodzi z [cookiecutter-uv](https://github.com/osprey-oss/cookiecutter-uv). Teksty aktów prawnych pochodzą z [API ELI Sejmu](https://api.sejm.gov.pl/eli).
+
+## Strona do pokazu
+
+Strona w Streamlit pozwala zadać pytanie w trybie `e1`, `e2` albo `e3`, dodać zdjęcie znaku, włączyć barierki bezpieczeństwa i narzędzie `find_sign` oraz zobaczyć fragmenty z Qdranta i to, co zrobiły barierki. Wymaga działającej Ollamy i Qdranta (`make up`).
+
+```bash
+uv add streamlit
+uv run streamlit run src/traffic_law_assistant/ui/app.py
+```
