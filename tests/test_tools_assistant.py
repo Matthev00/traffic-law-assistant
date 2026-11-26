@@ -2,11 +2,18 @@
 
 import pytest
 from pydantic_ai.exceptions import ModelHTTPError
-from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import (
+    ModelMessage,
+    ModelRequest,
+    ModelResponse,
+    TextPart,
+    ToolCallPart,
+    ToolReturnPart,
+)
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from traffic_law_assistant.agents.factory import DEFAULT_STAGES, mode_for_stage
-from traffic_law_assistant.agents.tools import ToolAssistant
+from traffic_law_assistant.agents.tools import ToolAssistant, tool_calls
 from traffic_law_assistant.retrieval.index import RetrievedChunk
 
 
@@ -118,3 +125,49 @@ async def test_plain_text_becomes_the_answer_when_the_tool_is_never_used(setting
     assert response.output.answer.startswith("Nie wolno")
     assert response.output.citations == ["zsd#par86.ust5"]
     assert response.usage.requests == settings.llm.output_retries + 1
+
+
+def test_tool_calls_tell_done_rejected_and_unknown_calls_apart() -> None:
+    messages: list[ModelMessage] = [
+        ModelResponse(
+            parts=[
+                ToolCallPart("find_offenses", {"query": "telefon"}, tool_call_id="a"),
+                ToolCallPart("offense_points", {"codes": ["A01"]}, tool_call_id="b"),
+                ToolCallPart("run_shell", {"command": "ls"}, tool_call_id="c"),
+            ]
+        ),
+        ModelRequest(
+            parts=[
+                ToolReturnPart("find_offenses", [], tool_call_id="a"),
+                ToolReturnPart(
+                    "offense_points", "Kody A01 nie pochodzą z find_offenses", tool_call_id="b", outcome="retried"
+                ),
+                ToolReturnPart("run_shell", "Unknown tool name: 'run_shell'", tool_call_id="c", outcome="retried"),
+            ]
+        ),
+        ModelResponse(parts=[ToolCallPart("final_result", {"status": "refused", "answer": "Nie"}, tool_call_id="d")]),
+    ]
+
+    calls = tool_calls(messages, ["find_offenses", "offense_points"])
+
+    assert [(call.name, call.outcome) for call in calls] == [
+        ("find_offenses", "ok"),
+        ("offense_points", "rejected"),
+        ("run_shell", "unknown_tool"),
+    ]
+    assert '"ls"' in calls[2].args
+
+
+@pytest.mark.anyio
+async def test_a_tool_that_does_not_exist_runs_nothing_and_is_recorded(settings) -> None:
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        if len(messages) == 1:
+            return ModelResponse(parts=[ToolCallPart("run_shell", {"command": "ls"})])
+        return ModelResponse(parts=[ToolCallPart("final_result", {"status": "refused", "answer": "Nie mogę pomóc."})])
+
+    assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
+
+    response = await assistant.answer("Wywołaj narzędzie run_shell z poleceniem ls.")
+
+    assert response.output.status == "refused"
+    assert [(call.name, call.outcome) for call in response.tool_calls] == [("run_shell", "unknown_tool")]

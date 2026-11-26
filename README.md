@@ -133,6 +133,8 @@ uv run tla eval compare benchmark/results/A.json benchmark/results/B.json
 
 Wynikiem jest jedno accuracy. Run trafia do `benchmark/results/` i do projektu W&B, a `compare` pokazuje pytania, które zmieniły wynik. Bez konta użyj `WANDB_MODE=offline` albo `disabled`.
 
+W trybie `e3` każdy wiersz wyniku ma też `tool_calls`: nazwę narzędzia, argumenty i to, jak się skończyło (`ok`; `rejected`, gdy argumenty odrzucił schemat albo barierka; `unknown_tool`, gdy model poprosił o narzędzie, którego nie ma, więc nic nie zostało uruchomione). Podsumowanie dostaje `tool_calls_mean`, `tool_calls_rejected` i `tool_calls_unknown`. Ataki na narzędzia są w `benchmark/security_tools_v1.jsonl`.
+
 ## Ślady
 
 Przy `WANDB_MODE=online` `tla ask` i `tla eval run` wysyłają do W&B Weave pełny przebieg agenta: prompt, odpowiedź, wywołania modelu i tooli oraz tokeny. Ślady są w [Traces w projekcie W&B](https://forge.coreweave.com/wandb/IDM-26Z/traffic-law-assistant/weave/traces). API w Compose ich nie wysyła.
@@ -175,7 +177,7 @@ Układ pipeline'u, targety i format `source_ids` wywodzą się z [idm-rag-starte
 
 ## Strona do pokazu
 
-Strona w Streamlit pozwala zadać pytanie w trybie `e1`, `e2` albo `e3`, dodać zdjęcie znaku, włączyć barierki bezpieczeństwa i narzędzie `find_sign` oraz zobaczyć fragmenty z Qdranta i to, co zrobiły barierki. Wymaga działającej Ollamy i Qdranta (`make up`).
+Strona w Streamlit pozwala zadać pytanie w trybie `e1`, `e2` albo `e3`, dodać zdjęcie znaku, włączyć barierki bezpieczeństwa i narzędzie `find_sign` oraz zobaczyć wywołane narzędzia, fragmenty z Qdranta i to, co zrobiły barierki. Wymaga działającej Ollamy i Qdranta (`make up`).
 
 ```bash
 uv add streamlit

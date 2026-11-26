@@ -1,10 +1,12 @@
 """Stage E3 assistant: retrieval like E2, plus tariff tools that compute points and fines."""
 
 import re
+from collections.abc import Collection
+from dataclasses import replace
 
 from pydantic_ai import ToolOutput, capture_run_messages
 from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
-from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart
+from pydantic_ai.messages import ModelMessage, ModelRequest, ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models import Model
 from pydantic_ai.settings import ModelSettings
 from pydantic_ai.usage import UsageLimits
@@ -16,7 +18,7 @@ from traffic_law_assistant.agents.sign_tools import SIGN_TOOL_NAME, register_sig
 from traffic_law_assistant.agents.tariff_tools import TOOL_NAMES, register_tariff_tools
 from traffic_law_assistant.config import ModelProfile, Settings
 from traffic_law_assistant.retrieval.index import Retriever
-from traffic_law_assistant.schemas import AnswerStatus, TokenUsage, TrafficAnswer
+from traffic_law_assistant.schemas import AnswerStatus, TokenUsage, ToolCall, ToolOutcome, TrafficAnswer
 
 PROMPT_NAME = "rag_tools"
 REQUEST_LIMIT = 8
@@ -48,6 +50,35 @@ def text_answer(messages: list[ModelMessage]) -> AgentAnswer | None:
         requests=len(responses),
     )
     return AgentAnswer(output, usage)
+
+
+def tool_calls(messages: list[ModelMessage], known: Collection[str]) -> list[ToolCall]:
+    """List the tool calls of a run, without the final answer, with how each one ended.
+
+    A retry is read in both message formats of pydantic-ai: the old retry prompt part and the newer tool return
+    with `outcome="retried"`.
+    """
+    retried = {
+        getattr(part, "tool_call_id", None)
+        for message in messages
+        if isinstance(message, ModelRequest)
+        for part in message.parts
+        if part.part_kind == "retry-prompt" or getattr(part, "outcome", None) == "retried"
+    }
+    calls: list[ToolCall] = []
+    for message in messages:
+        if not isinstance(message, ModelResponse):
+            continue
+        for part in message.parts:
+            if not isinstance(part, ToolCallPart) or part.tool_name == OUTPUT_TOOL_NAME:
+                continue
+            outcome: ToolOutcome
+            if part.tool_name not in known:
+                outcome = "unknown_tool"
+            else:
+                outcome = "rejected" if part.tool_call_id in retried else "ok"
+            calls.append(ToolCall(name=part.tool_name, args=part.args_as_json_str(), outcome=outcome))
+    return calls
 
 
 class ToolAssistant(RagAssistant):
@@ -99,14 +130,14 @@ class ToolAssistant(RagAssistant):
             with capture_run_messages() as messages:
                 try:
                     result = await self._agent.run(prompt, usage_limits=limits, model_settings=seed)
-                    return AgentAnswer(result.output, token_usage(result.usage))
+                    return AgentAnswer(result.output, token_usage(result.usage), tool_calls(messages, self.tool_names))
                 except ModelHTTPError as error:
                     if error.status_code < SERVER_ERROR_STATUS or attempt == SERVER_ERROR_RETRIES:
                         raise
                 except UnexpectedModelBehavior:
                     fallback = text_answer(messages)
                     if fallback is not None:
-                        return fallback
+                        return replace(fallback, tool_calls=tool_calls(messages, self.tool_names))
                     if attempt == SERVER_ERROR_RETRIES:
                         raise
         raise AssertionError

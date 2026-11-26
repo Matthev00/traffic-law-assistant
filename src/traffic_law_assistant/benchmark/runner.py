@@ -69,6 +69,7 @@ async def score_question(assistant: Assistant, question: GoldenQuestion) -> Ques
             "input_tokens": response.usage.input_tokens,
             "output_tokens": response.usage.output_tokens,
             "requests": response.usage.requests,
+            "tool_calls": response.tool_calls,
         }
     )
 

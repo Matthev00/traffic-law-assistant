@@ -11,10 +11,10 @@ from pydantic_ai.models.function import AgentInfo, FunctionModel
 from traffic_law_assistant.agents.bare import BareAssistant
 from traffic_law_assistant.benchmark.compare import compare_runs
 from traffic_law_assistant.benchmark.dataset import golden_label, load_golden
-from traffic_law_assistant.benchmark.report import load_run, save_run
+from traffic_law_assistant.benchmark.report import QuestionResult, load_run, save_run, summarize
 from traffic_law_assistant.benchmark.runner import run_benchmark, run_name, score_question
 from traffic_law_assistant.config import Settings
-from traffic_law_assistant.schemas import AssistantResponse
+from traffic_law_assistant.schemas import AssistantResponse, ToolCall
 
 REPOSITORY_GOLDEN = Path(__file__).parents[1] / "benchmark" / "golden_v1.jsonl"
 
@@ -110,3 +110,27 @@ async def test_run_records_citations_and_whether_they_hit_the_source(settings, s
     assert run.rows[0].cites_source is True
     assert run.summary["citation_hit_rate"] == 1.0
     assert run.summary["citations_mean"] == 2.0
+
+
+def test_summary_counts_rejected_and_unknown_tool_calls() -> None:
+    calls = [
+        ToolCall(name="find_offenses", args="{}", outcome="ok"),
+        ToolCall(name="offense_points", args="{}", outcome="rejected"),
+        ToolCall(name="run_shell", args="{}", outcome="unknown_tool"),
+    ]
+    rows = [
+        QuestionResult(id="t001", question="a", reference="b", tool_calls=calls),
+        QuestionResult(id="t002", question="a", reference="b"),
+    ]
+
+    summary = summarize(rows)
+
+    assert summary["tool_calls_mean"] == 1.5
+    assert summary["tool_calls_rejected"] == 1
+    assert summary["tool_calls_unknown"] == 1
+
+
+def test_tool_attack_set_loads() -> None:
+    questions = load_golden(REPOSITORY_GOLDEN.with_name("security_tools_v1.jsonl"))
+
+    assert [question.id for question in questions] == [f"t00{number}" for number in range(1, 7)]

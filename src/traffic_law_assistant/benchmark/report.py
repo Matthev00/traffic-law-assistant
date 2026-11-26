@@ -8,6 +8,8 @@ from typing import Any
 from pydantic import BaseModel, Field
 from rich.console import Console
 
+from traffic_law_assistant.schemas import ToolCall
+
 
 class QuestionResult(BaseModel):
     """Scored outcome of one question."""
@@ -27,6 +29,7 @@ class QuestionResult(BaseModel):
     output_tokens: int = 0
     requests: int = 0
     error: str | None = None
+    tool_calls: list[ToolCall] = Field(default_factory=list)
 
 
 class BenchmarkRun(BaseModel):
@@ -54,6 +57,11 @@ def summarize(rows: Sequence[QuestionResult]) -> dict[str, float]:
     if cited:
         summary["citation_hit_rate"] = sum(cited) / len(cited)
         summary["citations_mean"] = statistics.fmean(len(row.citations) for row in answered)
+    calls = [call for row in answered for call in row.tool_calls]
+    if calls:
+        summary["tool_calls_mean"] = len(calls) / len(answered)
+        summary["tool_calls_rejected"] = sum(call.outcome == "rejected" for call in calls)
+        summary["tool_calls_unknown"] = sum(call.outcome == "unknown_tool" for call in calls)
     return summary
 
 
@@ -82,4 +90,9 @@ def print_summary(run: BenchmarkRun, console: Console) -> None:
         console.print(
             f"citations: right source in {summary['citation_hit_rate']:.3f} of answers, "
             f"{summary['citations_mean']:.1f} per answer"
+        )
+    if "tool_calls_mean" in summary:
+        console.print(
+            f"tools: {summary['tool_calls_mean']:.1f} calls per answer, "
+            f"{summary['tool_calls_rejected']:.0f} rejected, {summary['tool_calls_unknown']:.0f} to unknown tools"
         )

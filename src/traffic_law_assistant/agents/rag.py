@@ -2,7 +2,7 @@
 
 import asyncio
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from time import perf_counter
 
 from pydantic_ai import Agent
@@ -15,7 +15,7 @@ from traffic_law_assistant.prompts.registry import load_prompt
 from traffic_law_assistant.retrieval.embeddings import build_embedder
 from traffic_law_assistant.retrieval.extras import with_extras
 from traffic_law_assistant.retrieval.index import QdrantRetriever, RetrievedChunk, Retriever, qdrant_client, uses_dense
-from traffic_law_assistant.schemas import AssistantResponse, TokenUsage, TrafficAnswer
+from traffic_law_assistant.schemas import AssistantResponse, TokenUsage, ToolCall, TrafficAnswer
 from traffic_law_assistant.security.guards import (
     GuardReport,
     guard_answer,
@@ -30,10 +30,11 @@ PROMPT_NAME = "rag"
 
 @dataclass(frozen=True)
 class AgentAnswer:
-    """Answer of one model run with its token usage."""
+    """Answer of one model run with its token usage and the tools it called."""
 
     output: TrafficAnswer
     usage: TokenUsage
+    tool_calls: list[ToolCall] = field(default_factory=list)
 
 
 def token_usage(usage: RunUsage) -> TokenUsage:
@@ -154,4 +155,5 @@ class RagAssistant:
             latency_s=perf_counter() - started,
             model_profile=self.profile_name,
             prompt=self.prompt_ref,
+            tool_calls=result.tool_calls,
         )

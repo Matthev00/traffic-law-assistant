@@ -2,6 +2,7 @@
 
 import re
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -64,6 +65,21 @@ class TokenUsage(BaseModel):
     requests: int = 0
 
 
+ToolOutcome = Literal["ok", "rejected", "unknown_tool"]
+
+
+class ToolCall(BaseModel):
+    """One tool call the model asked for while answering, and how it ended.
+
+    `rejected` means the arguments failed the schema or the guard and the model was asked to try again;
+    `unknown_tool` means the model asked for a tool that does not exist, so nothing was run.
+    """
+
+    name: str
+    args: str
+    outcome: ToolOutcome
+
+
 class AssistantResponse(BaseModel):
     """Answer together with its provenance and cost."""
 
@@ -72,3 +88,4 @@ class AssistantResponse(BaseModel):
     latency_s: float
     model_profile: str
     prompt: PromptRef
+    tool_calls: list[ToolCall] = Field(default_factory=list)
