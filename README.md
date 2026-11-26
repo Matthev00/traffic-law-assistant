@@ -175,6 +175,41 @@ src/traffic_law_assistant/
 
 Układ pipeline'u, targety i format `source_ids` wywodzą się z [idm-rag-starter](https://github.com/kzbikowski/idm-rag-starter). Szkielet repo pochodzi z [cookiecutter-uv](https://github.com/osprey-oss/cookiecutter-uv). Teksty aktów prawnych pochodzą z [API ELI Sejmu](https://api.sejm.gov.pl/eli).
 
+## Uruchomienie najlepszej wersji u siebie
+
+Najlepsza konfiguracja z raportu to `e3` z promptem `v1` i barierkami. Dane z `data/` nie są w gicie, więc trzeba je raz zbudować. Katalogi wykroczeń, taryfikatora i znaków są już w `src/`.
+
+```bash
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+```
+
+```bash
+make install
+ollama pull qwen3.5:9b-q4_K_M
+ollama pull bge-m3
+make up
+uv run python scripts/fetch_corpus.py
+uv run python scripts/build_chunks.py
+uv run python scripts/index_chunks.py --dense
+uv run tla prompts register
+make doctor
+```
+
+Ustawienia w `.env`:
+
+```bash
+LLM_PROFILE=qwen-9b-q4
+ASSISTANT_MODE=e3
+QDRANT_COLLECTION=chunks_structural
+QDRANT_SEARCH=hybrid_pl
+QDRANT_TOP_K=10
+QDRANT_SIGN_FILTER=true
+PROMPT_VERSION=v1
+ASSISTANT_GUARDS=true
+```
+
+Model potrzebuje karty graficznej z co najmniej 6 GB pamięci. Na samym procesorze działa, ale odpowiedź `e3` trwa kilka minut.
+
 ## Strona do pokazu
 
 Strona w Streamlit pozwala zadać pytanie w trybie `e1`, `e2` albo `e3`, dodać zdjęcie znaku, włączyć barierki bezpieczeństwa i narzędzie `find_sign` oraz zobaczyć wywołane narzędzia, fragmenty z Qdranta i to, co zrobiły barierki. Wymaga działającej Ollamy i Qdranta (`make up`).
