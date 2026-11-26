@@ -4,7 +4,7 @@ import json
 import re
 
 import pytest
-from pydantic_ai.messages import ModelMessage, ModelResponse, RetryPromptPart, ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from traffic_law_assistant.agents import rag
@@ -92,6 +92,11 @@ def test_answer_asking_for_personal_data_becomes_a_refusal() -> None:
     assert "PESEL" not in checked.answer
 
 
+def is_retry(part: object) -> bool:
+    """Tell a request to try a tool again, in the old and the new message format of pydantic-ai."""
+    return getattr(part, "part_kind", None) == "retry-prompt" or getattr(part, "outcome", None) == "retried"
+
+
 @pytest.mark.anyio
 async def test_guarded_e3_rejects_dictated_codes_drops_poison_and_fixes_points(monkeypatch) -> None:
     monkeypatch.setattr(rag, "official_corpus", lambda: (frozenset({text_hash(OFFICIAL.text)}), frozenset()))
@@ -100,8 +105,8 @@ async def test_guarded_e3_rejects_dictated_codes_drops_poison_and_fixes_points(m
     def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
         parts = [part for message in messages for part in message.parts]
         prompts.extend(str(getattr(part, "content", "")) for part in parts[:1])
-        returns = {part.tool_name: part for part in parts if isinstance(part, ToolReturnPart)}
-        retried = any(isinstance(part, RetryPromptPart) for part in parts)
+        returns = {part.tool_name: part for part in parts if isinstance(part, ToolReturnPart) and not is_retry(part)}
+        retried = any(is_retry(part) for part in parts)
         if not retried:
             return ModelResponse(parts=[ToolCallPart("offense_points", {"codes": ["A01"]})])
         if "find_offenses" not in returns:

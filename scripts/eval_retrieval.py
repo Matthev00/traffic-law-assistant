@@ -1,7 +1,8 @@
 """Compare chunkings and search modes by search quality alone: recall@k and MRR on the golden set, without the LLM."""
 
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Annotated, cast
+from typing import Annotated, Any, cast
 
 import typer
 import wandb
@@ -55,7 +56,7 @@ def main(
         "chars@10",
     ]
     table = Table(*columns)
-    rows: list[list[str | float | int]] = []
+    rows: list[Iterable[Any]] = []
     for chunking in (name.strip() for name in chunkings.split(",")):
         indexed_ids = {
             source_id for chunk in load_chunks(chunks_dir / f"{chunking}.jsonl") for source_id in chunk["source_ids"]

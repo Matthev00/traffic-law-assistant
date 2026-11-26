@@ -54,6 +54,6 @@ class ToolGuard:
             guard.points = result.points
             return result
 
-        agent.tool_plain(guarded_speeding, retries=TOOL_RETRIES)
-        agent.tool_plain(guarded_find, retries=TOOL_RETRIES)
-        agent.tool_plain(guarded_points, retries=TOOL_RETRIES)
+        agent.tool_plain(retries=TOOL_RETRIES)(guarded_speeding)
+        agent.tool_plain(retries=TOOL_RETRIES)(guarded_find)
+        agent.tool_plain(retries=TOOL_RETRIES)(guarded_points)
