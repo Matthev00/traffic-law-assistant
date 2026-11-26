@@ -16,7 +16,7 @@ from traffic_law_assistant.agents.rag import RagAssistant
 from traffic_law_assistant.agents.vision import SignReader, normalize_sign, question_with_sign, sign_from_description
 from traffic_law_assistant.config import AssistantMode, get_settings
 from traffic_law_assistant.corpus.citations import describe_source_id
-from traffic_law_assistant.schemas import DISCLAIMER, AnswerStatus
+from traffic_law_assistant.schemas import AnswerStatus
 
 MODES: dict[str, str] = {
     "e3": "e3 · przepisy i narzędzia (około minuty)",
@@ -46,7 +46,7 @@ TOOL_OUTCOMES: dict[str, str] = {
 PHOTO_QUESTION = "Co oznacza ten znak i co grozi za jego złamanie?"
 STYLE = """
 <style>
-#MainMenu, footer, header [data-testid="stToolbar"] {visibility: hidden;}
+#MainMenu, footer, [data-testid="stAppDeployButton"] {visibility: hidden;}
 .block-container {max-width: 820px; padding-top: 2rem; padding-bottom: 6rem;}
 [data-testid="stChatMessage"] {border-radius: 18px; padding: 0.9rem 1.1rem; margin-bottom: 0.6rem;}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {background: rgba(127, 127, 127, 0.10);}
@@ -194,7 +194,9 @@ def show_question(message: dict[str, Any]) -> None:
         st.markdown(message["text"])
 
 
-st.set_page_config(page_title="Asystent prawa drogowego", page_icon="🚦", layout="centered")
+st.set_page_config(
+    page_title="Asystent prawa drogowego", page_icon="🚦", layout="centered", initial_sidebar_state="expanded"
+)
 st.markdown(STYLE, unsafe_allow_html=True)
 history: list[dict[str, Any]] = st.session_state.setdefault("history", [])
 
@@ -237,4 +239,4 @@ if text or photo is not None:
         show_answer(reply)
     history.append(reply)
 
-st.caption(DISCLAIMER)
+st.caption("Odpowiedzi mają charakter informacyjny i nie są poradą prawną.")
