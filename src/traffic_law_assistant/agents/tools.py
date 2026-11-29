@@ -25,6 +25,7 @@ REQUEST_LIMIT = 8
 SERVER_ERROR_RETRIES = 2
 SERVER_ERROR_STATUS = 500
 CITATION_PATTERN = re.compile(r"\b[a-z]+#[\w.\-]+")
+ONE_TOOL_NOTE = "\n\n[Wywołuj narzędzia pojedynczo: w jednej odpowiedzi tylko jedno wywołanie narzędzia.]"
 
 
 def text_answer(messages: list[ModelMessage]) -> AgentAnswer | None:
@@ -112,24 +113,26 @@ class ToolAssistant(RagAssistant):
         self.run_limits = {
             "request_limit": REQUEST_LIMIT,
             "server_error_retries": SERVER_ERROR_RETRIES,
+            "retry_one_tool_call": True,
             "text_fallback": True,
         }
 
     async def run_agent(self, prompt: str) -> AgentAnswer:
         """Ask the model, with at most `REQUEST_LIMIT` model calls per question.
 
-        A local server sometimes fails to read a tool call the model wrote (HTTP 500). With a fixed seed the
-        model would write the same call again, so each retry uses the next seed. When the model keeps writing
-        plain text instead of the answer tool, its last text is the answer; without any text the run is retried
-        with the next seed as well.
+        Ollama answers HTTP 500 when Qwen writes several tool calls in one reply, for example one `find_offenses`
+        per offense, because its parser cannot read them. At temperature 0 the model writes the same reply again,
+        so each retry asks for one tool call per reply and uses the next seed. When the model keeps writing plain
+        text instead of the answer tool, its last text is the answer; without any text the run is retried as well.
         """
         limits = UsageLimits(request_limit=REQUEST_LIMIT)
-        self.tool_guard.reset()
         for attempt in range(SERVER_ERROR_RETRIES + 1):
+            self.tool_guard.reset()
+            asked = f"{prompt}{ONE_TOOL_NOTE}" if attempt else prompt
             seed = ModelSettings(seed=self.seed + attempt) if attempt else None
             with capture_run_messages() as messages:
                 try:
-                    result = await self._agent.run(prompt, usage_limits=limits, model_settings=seed)
+                    result = await self._agent.run(asked, usage_limits=limits, model_settings=seed)
                     return AgentAnswer(result.output, token_usage(result.usage), tool_calls(messages, self.tool_names))
                 except ModelHTTPError as error:
                     if error.status_code < SERVER_ERROR_STATUS or attempt == SERVER_ERROR_RETRIES:

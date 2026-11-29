@@ -13,7 +13,7 @@ from pydantic_ai.messages import (
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from traffic_law_assistant.agents.factory import DEFAULT_STAGES, mode_for_stage
-from traffic_law_assistant.agents.tools import ToolAssistant, tool_calls
+from traffic_law_assistant.agents.tools import ONE_TOOL_NOTE, ToolAssistant, tool_calls
 from traffic_law_assistant.retrieval.index import RetrievedChunk
 
 
@@ -66,13 +66,14 @@ def test_every_mode_has_a_default_stage_with_its_prefix() -> None:
 
 
 @pytest.mark.anyio
-async def test_server_error_is_retried_with_another_seed(settings) -> None:
+async def test_server_error_is_retried_asking_for_one_tool_call(settings) -> None:
     seeds: list[int | None] = []
 
     def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
         seeds.append((info.model_settings or {}).get("seed"))
-        if len(seeds) == 1:
-            raise ModelHTTPError(status_code=500, model_name="m", body={"message": "bad tool call"})
+        prompt = " ".join(str(getattr(part, "content", "")) for part in messages[0].parts)
+        if ONE_TOOL_NOTE.strip() not in prompt:
+            raise ModelHTTPError(status_code=500, model_name="m", body={"message": "expected element type <function>"})
         return ModelResponse(parts=[ToolCallPart("final_result", {"status": "answered", "answer": "50 km/h"})])
 
     assistant = ToolAssistant(settings, model=FunctionModel(respond), retriever=FakeRetriever())
@@ -81,7 +82,12 @@ async def test_server_error_is_retried_with_another_seed(settings) -> None:
 
     assert response.output.answer == "50 km/h"
     assert seeds == [42, 43]
-    assert assistant.run_limits == {"request_limit": 8, "server_error_retries": 2, "text_fallback": True}
+    assert assistant.run_limits == {
+        "request_limit": 8,
+        "server_error_retries": 2,
+        "retry_one_tool_call": True,
+        "text_fallback": True,
+    }
 
 
 @pytest.mark.anyio
