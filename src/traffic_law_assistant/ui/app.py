@@ -4,6 +4,7 @@ Run from the repository root with `uv run streamlit run src/traffic_law_assistan
 """
 
 import asyncio
+import threading
 from collections.abc import Coroutine
 from typing import Any, cast
 
@@ -63,13 +64,21 @@ STYLE = """
 
 @st.cache_resource
 def event_loop() -> asyncio.AbstractEventLoop:
-    """Keep one event loop, so the model clients created in it stay usable between questions."""
-    return asyncio.new_event_loop()
+    """Run one event loop in a background thread, so the model clients created in it stay usable between questions."""
+    loop = asyncio.new_event_loop()
+    threading.Thread(target=loop.run_forever, name="tla-event-loop", daemon=True).start()
+    return loop
+
+
+@st.cache_resource
+def answer_lock() -> threading.Lock:
+    """Let one question run at a time, because an assistant keeps the state of its last answer."""
+    return threading.Lock()
 
 
 def run(coroutine: Coroutine[Any, Any, Any]) -> Any:
-    """Wait for an async call."""
-    return event_loop().run_until_complete(coroutine)
+    """Wait for an async call on the background loop; Streamlit runs every rerun of the page in its own thread."""
+    return asyncio.run_coroutine_threadsafe(coroutine, event_loop()).result()
 
 
 @st.cache_resource
@@ -121,7 +130,13 @@ def collect_details(chosen: BareAssistant | RagAssistant) -> dict[str, Any]:
 
 
 def answer(question: str, photo: Any, mode: AssistantMode, guards: bool, sign_tool: bool) -> dict[str, Any]:
-    """Ask the assistant and return everything the chat shows for one answer."""
+    """Ask the assistant and return everything the chat shows for one answer; a second question waits its turn."""
+    with answer_lock():
+        return ask(question, photo, mode, guards, sign_tool)
+
+
+def ask(question: str, photo: Any, mode: AssistantMode, guards: bool, sign_tool: bool) -> dict[str, Any]:
+    """Ask the assistant and collect the answer, its fragments and the guard report."""
     chosen = assistant(mode, guards, sign_tool)
     sign_lines: list[str] = []
     try:
