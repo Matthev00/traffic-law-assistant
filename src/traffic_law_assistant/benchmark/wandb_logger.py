@@ -1,7 +1,9 @@
 """Reporting of benchmark runs to Weights & Biases."""
 
+import json
 from collections.abc import Iterable
 from pathlib import Path
+from typing import Any
 
 import wandb
 
@@ -11,10 +13,17 @@ from traffic_law_assistant.config import WandbSettings
 TABLE_COLUMNS = tuple(QuestionResult.model_fields)
 
 
+def _row_values(row: QuestionResult) -> list[Any]:
+    """Return the values of a table row, with tool calls as JSON text, because W&B cannot serialize models."""
+    values = row.model_dump(mode="json")
+    values["tool_calls"] = json.dumps(values["tool_calls"], ensure_ascii=False)
+    return [values[column] for column in TABLE_COLUMNS]
+
+
 def _build_table(run: BenchmarkRun) -> wandb.Table:
     table = wandb.Table(columns=list(TABLE_COLUMNS))
     for row in run.rows:
-        table.add_data(*(getattr(row, column) for column in TABLE_COLUMNS))
+        table.add_data(*_row_values(row))
     return table
 
 

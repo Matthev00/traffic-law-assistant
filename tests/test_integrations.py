@@ -1,5 +1,6 @@
 """Tests of the W&B logger, doctor and API with fakes."""
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -19,7 +20,7 @@ from traffic_law_assistant.benchmark import wandb_logger
 from traffic_law_assistant.benchmark.report import BenchmarkRun, QuestionResult, summarize
 from traffic_law_assistant.config import Settings, WandbSettings
 from traffic_law_assistant.doctor import CHECKS, run_checks
-from traffic_law_assistant.schemas import AssistantResponse, PromptRef, TokenUsage, TrafficAnswer
+from traffic_law_assistant.schemas import AssistantResponse, PromptRef, TokenUsage, ToolCall, TrafficAnswer
 
 
 def make_run() -> BenchmarkRun:
@@ -93,6 +94,23 @@ def test_log_run_sends_metrics_table_and_files(monkeypatch, tmp_path: Path) -> N
     assert tracker.logged["accuracy"] == 0.0
     assert tracker.logged["questions"].rows[0][0] == "q1"
     assert tracker.artifacts[0].name == "e0-bare-bielik-q4-p1-g1"
+
+
+def test_table_with_tool_calls_can_be_serialized(monkeypatch) -> None:
+    call = ToolCall(name="find_offenses", args='{"description": "telefon"}', outcome="ok")
+    run = make_run()
+    rows = [run.rows[0].model_copy(update={"tool_calls": calls}) for calls in ([call], [])]
+    tracker = FakeTracker()
+    fake_wandb = SimpleNamespace(init=lambda **_: tracker, Table=FakeTable, Artifact=FakeArtifact)
+    monkeypatch.setattr(wandb_logger, "wandb", fake_wandb)
+
+    wandb_logger.log_run(run.model_copy(update={"rows": rows}), WandbSettings(), [])
+
+    table = tracker.logged["questions"]
+    json.dumps(table.rows)
+    column = table.columns.index("tool_calls")
+    assert json.loads(table.rows[0][column]) == [call.model_dump(mode="json")]
+    assert table.rows[1][column] == "[]"
 
 
 def test_tracing_is_off_unless_wandb_is_online(monkeypatch) -> None:
