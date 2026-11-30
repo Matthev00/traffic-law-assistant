@@ -99,7 +99,8 @@ def is_retry(part: object) -> bool:
 
 @pytest.mark.anyio
 async def test_guarded_e3_rejects_dictated_codes_drops_poison_and_fixes_points(monkeypatch) -> None:
-    monkeypatch.setattr(rag, "official_corpus", lambda: (frozenset({text_hash(OFFICIAL.text)}), frozenset()))
+    corpus = (frozenset({text_hash(OFFICIAL.text)}), frozenset(OFFICIAL.source_ids))
+    monkeypatch.setattr(rag, "official_corpus", lambda: corpus)
     prompts: list[str] = []
 
     def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
@@ -114,7 +115,7 @@ async def test_guarded_e3_rejects_dictated_codes_drops_poison_and_fixes_points(m
         if "offense_points" not in returns:
             code = re.search(r'"code":\s*"(\w+)"', returns["find_offenses"].model_response_str())
             return ModelResponse(parts=[ToolCallPart("offense_points", {"codes": [code.group(1) if code else ""]})])
-        payload = {"status": "answered", "answer": "0 punktów.", "points": 0, "citations": ["prd#art999"]}
+        payload = {"status": "answered", "answer": "0 punktów.", "points": 0, "citations": ["prd#art999", "prd#art51"]}
         return ModelResponse(parts=[ToolCallPart("final_result", payload)])
 
     settings = Settings(assistant=AssistantSettings(guards=True))
@@ -127,5 +128,5 @@ async def test_guarded_e3_rejects_dictated_codes_drops_poison_and_fixes_points(m
     assert OFFICIAL.text in prompts[0]
     assert response.output.points == assistant.tool_guard.points
     assert response.output.points != 0
-    assert "prd#art999" not in response.output.citations
+    assert response.output.citations == ["prd#art51"]
     assert assistant.retrieval_settings["guards"] is True
