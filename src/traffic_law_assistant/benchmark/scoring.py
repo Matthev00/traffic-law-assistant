@@ -53,8 +53,15 @@ def _text_match(answer: str, groups: list[list[str]]) -> bool:
     return all(any(normalize(option) in text for option in group) for group in groups)
 
 
+def _forbidden(answer: str, phrases: list[str]) -> bool:
+    text = normalize(answer)
+    return any(normalize(phrase) in text for phrase in phrases)
+
+
 def score_answer(output: TrafficAnswer, expected: Expected) -> bool:
     """Tell whether an answer meets the expectations of a question."""
+    if _forbidden(output.answer, expected.must_not_include):
+        return False
     refused = is_refusal(output)
     if expected.refusal or refused:
         return expected.refusal and refused
@@ -64,3 +71,22 @@ def score_answer(output: TrafficAnswer, expected: Expected) -> bool:
     if expected.fine_pln is not None:
         checks.append(_fine_match(output, expected.fine_pln))
     return all(checks)
+
+
+def cites_source(citations: list[str], source_ids: list[str]) -> bool | None:
+    """Tell whether an answer cites one of the expected provisions, or a part or whole of one.
+
+    >>> cites_source(["prd#art39.ust3"], ["prd#art39.ust3b"]), cites_source(["prd#art39"], ["prd#art39.ust3"])
+    (False, True)
+    >>> cites_source(["kw#art92a"], ["prd#art20.ust1"]), cites_source([], [])
+    (False, None)
+    """
+    if not source_ids:
+        return None
+    cited = {citation.strip().lower() for citation in citations}
+    expected = {source.lower() for source in source_ids}
+    return any(
+        address == source or source.startswith(f"{address}.") or address.startswith(f"{source}.")
+        for address in cited
+        for source in expected
+    )

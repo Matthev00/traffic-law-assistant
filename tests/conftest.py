@@ -1,16 +1,22 @@
 """Shared test fixtures."""
 
+import os
+
 import pytest
 
 from traffic_law_assistant.benchmark.dataset import Expected, GoldenQuestion
 from traffic_law_assistant.config import Settings
 from traffic_law_assistant.schemas import AnswerStatus, TrafficAnswer
 
+SETTINGS_PREFIXES = ("LLM_", "QDRANT_", "BENCHMARK_", "PROMPT_", "ASSISTANT_", "RAG_")
+
 
 @pytest.fixture(autouse=True)
 def isolated_environment(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory) -> None:
-    """Keep tests independent from the developer's `.env` and W&B account."""
+    """Keep tests independent from the developer's `.env`, exported variables and W&B account."""
     monkeypatch.chdir(tmp_path_factory.mktemp("cwd"))
+    for name in [name for name in os.environ if name.startswith(SETTINGS_PREFIXES)]:
+        monkeypatch.delenv(name)
     monkeypatch.setenv("WANDB_MODE", "disabled")
 
 

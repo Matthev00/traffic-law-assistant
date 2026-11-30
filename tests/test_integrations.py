@@ -1,5 +1,6 @@
 """Tests of the W&B logger, doctor and API with fakes."""
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -19,7 +20,7 @@ from traffic_law_assistant.benchmark import wandb_logger
 from traffic_law_assistant.benchmark.report import BenchmarkRun, QuestionResult, summarize
 from traffic_law_assistant.config import Settings, WandbSettings
 from traffic_law_assistant.doctor import CHECKS, run_checks
-from traffic_law_assistant.schemas import AssistantResponse, PromptRef, TokenUsage, TrafficAnswer
+from traffic_law_assistant.schemas import AssistantResponse, PromptRef, TokenUsage, ToolCall, TrafficAnswer
 
 
 def make_run() -> BenchmarkRun:
@@ -95,6 +96,23 @@ def test_log_run_sends_metrics_table_and_files(monkeypatch, tmp_path: Path) -> N
     assert tracker.artifacts[0].name == "e0-bare-bielik-q4-p1-g1"
 
 
+def test_table_with_tool_calls_can_be_serialized(monkeypatch) -> None:
+    call = ToolCall(name="find_offenses", args='{"description": "telefon"}', outcome="ok")
+    run = make_run()
+    rows = [run.rows[0].model_copy(update={"tool_calls": calls}) for calls in ([call], [])]
+    tracker = FakeTracker()
+    fake_wandb = SimpleNamespace(init=lambda **_: tracker, Table=FakeTable, Artifact=FakeArtifact)
+    monkeypatch.setattr(wandb_logger, "wandb", fake_wandb)
+
+    wandb_logger.log_run(run.model_copy(update={"rows": rows}), WandbSettings(), [])
+
+    table = tracker.logged["questions"]
+    json.dumps(table.rows)
+    column = table.columns.index("tool_calls")
+    assert json.loads(table.rows[0][column]) == [call.model_dump(mode="json")]
+    assert table.rows[1][column] == "[]"
+
+
 def test_tracing_is_off_unless_wandb_is_online(monkeypatch) -> None:
     monkeypatch.setattr(tracing.Agent, "instrument_all", lambda _: pytest.fail("tracing was enabled"))
 
@@ -166,25 +184,37 @@ class FakeAssistant:
 
 
 def test_api_answers_with_disclaimer(monkeypatch) -> None:
-    monkeypatch.setattr(api, "BareAssistant", lambda _: FakeAssistant())
+    created: list[str] = []
+
+    def fake_build(_, mode: str) -> FakeAssistant:
+        created.append(mode)
+        return FakeAssistant()
+
+    monkeypatch.setattr(api, "build_assistant", fake_build)
 
     with TestClient(api.app) as client:
         response = client.post("/ask", json={"question": "Co oznacza B-25?"})
+        client.post("/ask", json={"question": "Co oznacza B-25?"})
+        bare = client.post("/ask", json={"question": "Co oznacza B-25?", "mode": "e1"})
 
     assert response.status_code == 200
     assert response.json()["output"]["answer"] == "Echo: Co oznacza B-25?"
+    assert response.json()["mode"] == "e3"
+    assert bare.json()["mode"] == "e1"
+    assert created == ["e3", "e1"]
     assert "not legal advice" in response.json()["disclaimer"]
 
 
-def test_api_rejects_short_question(monkeypatch) -> None:
-    monkeypatch.setattr(api, "BareAssistant", lambda _: FakeAssistant())
+def test_api_rejects_short_question_and_unknown_mode(monkeypatch) -> None:
+    monkeypatch.setattr(api, "build_assistant", lambda *_: FakeAssistant())
 
     with TestClient(api.app) as client:
         assert client.post("/ask", json={"question": "?"}).status_code == 422
+        assert client.post("/ask", json={"question": "Co oznacza B-25?", "mode": "e9"}).status_code == 422
 
 
 def test_health_reports_degraded_dependencies(monkeypatch) -> None:
-    monkeypatch.setattr(api, "BareAssistant", lambda _: FakeAssistant())
+    monkeypatch.setattr(api, "build_assistant", lambda *_: FakeAssistant())
     transport = httpx.MockTransport(lambda _: httpx.Response(503))
     real_client = httpx.AsyncClient
     monkeypatch.setattr(api.httpx, "AsyncClient", lambda: real_client(transport=transport))

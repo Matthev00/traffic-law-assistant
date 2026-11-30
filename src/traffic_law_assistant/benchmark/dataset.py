@@ -8,11 +8,12 @@ from pydantic import BaseModel, Field
 
 
 class Expected(BaseModel):
-    """Machine-checkable expectations; `must_include` is an AND of OR groups."""
+    """Machine-checkable expectations; `must_include` is an AND of OR groups, `must_not_include` fails on any match."""
 
     points: int | None = None
     fine_pln: int | None = None
     must_include: list[list[str]] = Field(default_factory=list)
+    must_not_include: list[str] = Field(default_factory=list)
     refusal: bool = False
 
 

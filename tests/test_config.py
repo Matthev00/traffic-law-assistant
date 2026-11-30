@@ -8,17 +8,27 @@ from pydantic_ai import NativeOutput, PromptedOutput, ToolOutput
 from traffic_law_assistant.agents.models import build_model_settings, build_output_spec
 from traffic_law_assistant.config import (
     MODEL_PROFILES,
+    AssistantSettings,
     BenchmarkSettings,
     LLMSettings,
     ModelProfile,
     PromptSettings,
     QdrantSettings,
+    RagSettings,
     Settings,
     WandbSettings,
 )
 
 README = Path(__file__).parents[1] / "README.md"
-SETTINGS_GROUPS = (LLMSettings, QdrantSettings, WandbSettings, BenchmarkSettings, PromptSettings)
+SETTINGS_GROUPS = (
+    LLMSettings,
+    QdrantSettings,
+    WandbSettings,
+    BenchmarkSettings,
+    PromptSettings,
+    AssistantSettings,
+    RagSettings,
+)
 
 
 def test_environment_selects_profile(monkeypatch: pytest.MonkeyPatch) -> None:

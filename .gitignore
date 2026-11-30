@@ -215,3 +215,4 @@ benchmark/results/*
 !benchmark/results/.gitkeep
 wandb/
 .qdrant/
+data/

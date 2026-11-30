@@ -10,6 +10,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 OutputMode = Literal["tool", "native", "prompted"]
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high"]
 WandbMode = Literal["online", "offline", "disabled"]
+SearchMode = Literal["bm25", "bm25_pl", "dense", "hybrid", "hybrid_pl"]
+AssistantMode = Literal["e1", "e2", "e3"]
+RerankMode = Literal["none", "llm"]
 
 
 class ModelProfile(BaseModel):
@@ -22,13 +25,14 @@ class ModelProfile(BaseModel):
     output_mode: OutputMode = "prompted"
     reasoning_effort: ReasoningEffort | None = None
     base_url: str | None = None
+    vision: bool = False
 
 
 MODEL_PROFILES: dict[str, ModelProfile] = {
     "bielik-q4": ModelProfile(model="SpeakLeash/bielik-11b-v3.0-instruct:Q4_K_M"),
     "bielik-q8": ModelProfile(model="SpeakLeash/bielik-11b-v3.0-instruct:Q8_0"),
-    "qwen-9b-q8": ModelProfile(model="qwen3.5:9b-q8_0", reasoning_effort="none"),
-    "qwen-9b-q4": ModelProfile(model="qwen3.5:9b-q4_K_M", reasoning_effort="none"),
+    "qwen-9b-q8": ModelProfile(model="qwen3.5:9b-q8_0", reasoning_effort="none", vision=True),
+    "qwen-9b-q4": ModelProfile(model="qwen3.5:9b-q4_K_M", reasoning_effort="none", vision=True),
 }
 
 
@@ -58,6 +62,11 @@ class QdrantSettings(_EnvSettings):
     model_config = SettingsConfigDict(env_prefix="QDRANT_", env_file=".env", extra="ignore")
 
     url: str = "http://localhost:6333"
+    collection: str = "chunks_recursive"
+    top_k: int = 5
+    search: SearchMode = "bm25"
+    embed_model: str = "bge-m3"
+    sign_filter: bool = False
 
 
 class WandbSettings(_EnvSettings):
@@ -88,6 +97,26 @@ class PromptSettings(_EnvSettings):
     version: str | None = None
 
 
+class AssistantSettings(_EnvSettings):
+    """Which assistant answers: e1 the model alone, e2 with retrieval, e3 with retrieval and tariff tools."""
+
+    model_config = SettingsConfigDict(env_prefix="ASSISTANT_", env_file=".env", extra="ignore")
+
+    mode: AssistantMode = "e3"
+    sign_tool: bool = False
+    guards: bool = False
+
+
+class RagSettings(_EnvSettings):
+    """Optional retrieval steps that ask the LLM: rewriting the question into legal language and reranking."""
+
+    model_config = SettingsConfigDict(env_prefix="RAG_", env_file=".env", extra="ignore")
+
+    query_rewrite: bool = False
+    rerank: RerankMode = "none"
+    rerank_candidates: int = 30
+
+
 class Settings(BaseModel):
     """All application settings."""
 
@@ -96,6 +125,8 @@ class Settings(BaseModel):
     wandb: WandbSettings = Field(default_factory=WandbSettings)
     benchmark: BenchmarkSettings = Field(default_factory=BenchmarkSettings)
     prompt: PromptSettings = Field(default_factory=PromptSettings)
+    assistant: AssistantSettings = Field(default_factory=AssistantSettings)
+    rag: RagSettings = Field(default_factory=RagSettings)
 
     def profile(self, name: str | None = None) -> ModelProfile:
         """Return a model profile, defaulting to `LLM_PROFILE`."""

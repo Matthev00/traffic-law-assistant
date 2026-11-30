@@ -9,7 +9,9 @@ from fastapi import Body, FastAPI, Request
 from pydantic import BaseModel, Field
 
 from traffic_law_assistant.agents.bare import BareAssistant
-from traffic_law_assistant.config import get_settings
+from traffic_law_assistant.agents.factory import build_assistant
+from traffic_law_assistant.agents.rag import RagAssistant
+from traffic_law_assistant.config import AssistantMode, get_settings
 from traffic_law_assistant.schemas import DISCLAIMER, AssistantResponse
 
 
@@ -17,11 +19,13 @@ class AskRequest(BaseModel):
     """A question sent to the assistant."""
 
     question: str = Field(min_length=3, max_length=2000)
+    mode: AssistantMode | None = Field(default=None, description="e1, e2 or e3; empty means ASSISTANT_MODE.")
 
 
 class AskResponse(AssistantResponse):
     """An answer with the legal disclaimer."""
 
+    mode: AssistantMode
     disclaimer: str = DISCLAIMER
 
 
@@ -36,9 +40,16 @@ class HealthResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
-    """Create the assistant once per process."""
-    app.state.assistant = BareAssistant(get_settings())
+    """Keep one assistant per mode, created on the first question in that mode."""
+    app.state.assistants = {}
     yield
+
+
+def assistant_for(app: FastAPI, mode: AssistantMode) -> BareAssistant | RagAssistant:
+    """Return the assistant of a mode, creating it once."""
+    if mode not in app.state.assistants:
+        app.state.assistants[mode] = build_assistant(get_settings(), mode)
+    return app.state.assistants[mode]
 
 
 app = FastAPI(title="Traffic Law Assistant", lifespan=lifespan)
@@ -69,6 +80,7 @@ async def health() -> HealthResponse:
 
 @app.post("/ask")
 async def ask(request: Request, payload: Annotated[AskRequest, Body()]) -> AskResponse:
-    """Answer a question."""
-    response = await request.app.state.assistant.answer(payload.question)
-    return AskResponse(**response.model_dump())
+    """Answer a question in the requested mode, by default the one from the settings (e3)."""
+    mode = payload.mode or get_settings().assistant.mode
+    response = await assistant_for(request.app, mode).answer(payload.question)
+    return AskResponse(**response.model_dump(), mode=mode)

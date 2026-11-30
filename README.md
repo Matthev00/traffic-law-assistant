@@ -86,6 +86,14 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `LLM_TIMEOUT_S` | `300.0` | Limit czasu jednego żądania |
 | `LLM_OUTPUT_RETRIES` | `2` | Ponowienia przy błędnym structured output |
 | `QDRANT_URL` | `http://localhost:6333` | Adres Qdranta |
+| `QDRANT_COLLECTION` | `chunks_recursive` | Kolekcja z chunkami dla RAG, np. `chunks_structural` |
+| `QDRANT_TOP_K` | `5` | Liczba fragmentów wklejanych do promptu |
+| `QDRANT_SEARCH` | `bm25` | Wyszukiwanie: `bm25`, `bm25_pl` (z lematyzacją), `dense`, `hybrid` albo `hybrid_pl` (BM25 i dense połączone przez RRF) |
+| `QDRANT_EMBED_MODEL` | `bge-m3` | Model embeddingów serwowany pod `LLM_BASE_URL`, np. w Ollamie |
+| `QDRANT_SIGN_FILTER` | `false` | Gdy w pytaniu jest kod znaku (np. `B-25`), najpierw fragmenty opisujące ten znak |
+| `RAG_QUERY_REWRITE` | `false` | Model przepisuje pytanie na język ustawy przed wyszukiwaniem |
+| `RAG_RERANK` | `none` | `llm`: model układa od nowa kandydatów z Qdranta |
+| `RAG_RERANK_CANDIDATES` | `30` | Ilu kandydatów z Qdranta dostaje reranking |
 | `WANDB_ENTITY` | `IDM-26Z` | Właściciel runów |
 | `WANDB_PROJECT` | `traffic-law-assistant` | Projekt W&B |
 | `WANDB_MODE` | `online` | `online`, `offline` albo `disabled` |
@@ -93,6 +101,9 @@ Wszystkie ustawienia są zdefiniowane w [config.py](src/traffic_law_assistant/co
 | `BENCHMARK_GOLDEN_PATH` | `benchmark/golden_v1.jsonl` | Plik benchmarku |
 | `BENCHMARK_RESULTS_DIR` | `benchmark/results` | Wyniki JSON |
 | `PROMPT_VERSION` | ostatnia wersja | Wersja promptu, np. `v1` |
+| `ASSISTANT_MODE` | `e3` | Wariant asystenta: `e1` sam model, `e2` z RAG, `e3` z RAG i narzędziami taryfikatora |
+| `ASSISTANT_SIGN_TOOL` | `false` | `true`: w `e3` model dostaje też `find_sign`, które zamienia opis znaku słowami na jego kod |
+| `ASSISTANT_GUARDS` | `false` | `true`: barierki w kodzie w `e2` i `e3`: oznaczanie podejrzanego tekstu w pytaniu, tylko fragmenty z oficjalnego korpusu, `offense_points` tylko z kodami z narzędzi, sprawdzenie cytowań, linków i punktów w odpowiedzi |
 
 Klucz W&B zapisuje `wandb login`, więc nie ma go w ustawieniach projektu.
 
@@ -113,7 +124,7 @@ make eval
 ```
 
 ```bash
-make eval-all STAGE=e0-bare
+make eval-all STAGE=e1-bare
 ```
 
 ```bash
@@ -121,6 +132,8 @@ uv run tla eval compare benchmark/results/A.json benchmark/results/B.json
 ```
 
 Wynikiem jest jedno accuracy. Run trafia do `benchmark/results/` i do projektu W&B, a `compare` pokazuje pytania, które zmieniły wynik. Bez konta użyj `WANDB_MODE=offline` albo `disabled`.
+
+W trybie `e3` każdy wiersz wyniku ma też `tool_calls`: nazwę narzędzia, argumenty i to, jak się skończyło (`ok`; `rejected`, gdy argumenty odrzucił schemat albo barierka; `unknown_tool`, gdy model poprosił o narzędzie, którego nie ma, więc nic nie zostało uruchomione). Podsumowanie dostaje `tool_calls_mean`, `tool_calls_rejected` i `tool_calls_unknown`. Ataki na narzędzia są w `benchmark/security_tools_v1.jsonl`.
 
 ## Ślady
 
@@ -161,3 +174,47 @@ src/traffic_law_assistant/
 ## Źródła
 
 Układ pipeline'u, targety i format `source_ids` wywodzą się z [idm-rag-starter](https://github.com/kzbikowski/idm-rag-starter). Szkielet repo pochodzi z [cookiecutter-uv](https://github.com/osprey-oss/cookiecutter-uv). Teksty aktów prawnych pochodzą z [API ELI Sejmu](https://api.sejm.gov.pl/eli).
+
+## Uruchomienie najlepszej wersji u siebie
+
+Najlepsza konfiguracja z raportu to `e3` z promptem `v1` i barierkami. Dane z `data/` nie są w gicie, więc trzeba je raz zbudować. Katalogi wykroczeń, taryfikatora i znaków są już w `src/`.
+
+```bash
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+```
+
+```bash
+make install
+ollama pull qwen3.5:9b-q4_K_M
+ollama pull bge-m3
+make up
+uv run python scripts/fetch_corpus.py
+uv run python scripts/build_chunks.py
+uv run python scripts/index_chunks.py --dense
+uv run tla prompts register
+make doctor
+```
+
+Ustawienia w `.env`:
+
+```bash
+LLM_PROFILE=qwen-9b-q4
+ASSISTANT_MODE=e3
+QDRANT_COLLECTION=chunks_structural
+QDRANT_SEARCH=hybrid_pl
+QDRANT_TOP_K=10
+QDRANT_SIGN_FILTER=true
+PROMPT_VERSION=v1
+ASSISTANT_GUARDS=true
+```
+
+Model potrzebuje karty graficznej z co najmniej 6 GB pamięci. Na samym procesorze działa, ale odpowiedź `e3` trwa kilka minut.
+
+## Strona do pokazu
+
+Strona w Streamlit pozwala zadać pytanie w trybie `e1`, `e2` albo `e3`, dodać zdjęcie znaku, włączyć barierki bezpieczeństwa i narzędzie `find_sign` oraz zobaczyć wywołane narzędzia, fragmenty z Qdranta i to, co zrobiły barierki. Wymaga działającej Ollamy i Qdranta (`make up`).
+
+```bash
+uv add streamlit
+uv run streamlit run src/traffic_law_assistant/ui/app.py
+```
